@@ -138,9 +138,12 @@ Generic fixes in `ps2recomp` (branch `toa-m3-boot`, tests included):
 3. **Leaf routines**: a frameless function of more than 256 instructions known only from a `lui/addiu` constant was not an entry point (`call to 0x0011bee0, which is not the start of a recompiled function`); window now 1024.
 4. **DECI2**: the SDK's tty driver loops on `Deci2Call(Poll)` until its handler sees write and write-done; the loop never ended after the title map load. Sockets now complete their sends.
 
-Black frame after `music MAIN pause fin`: the main thread is in the opening-movie player (SFD overlay, `mov:AS_001.sfd`, 91 MB in `TO7MOV.CVM`, present on the disc). The Sofdec handle stays in state 1 (prepare): its stream object never starts, no `sceCdRead` for the movie is ever issued, the IPU receives only its set-up commands (BCLR, SETIQ, SETVQ, SETTH). Pressing START (the pad word does become 0x800) does not leave the loop; why the stream is never started was not found. **Not fixed.** Experiment only (not committed): with the player's exit branch at `0x2adea0` forced (`ps2-gen --patch exe=0x2adea0:0x10000021`) the game loads `map/title.pkb`, runs `sound_setup_map`, reads more data and keeps computing for 150 s, screenshots still black.
+5. **Opening movie never started**: the engine's worker threads (one per frame phase) are suspended by their creator right after start, and the per-frame code wakes one only when `ResumeThread` returns the thread id, as the BIOS does (`SuspendThread`/`ResumeThread` answer the thread id, -1 on failure). Our kernel answered 0, so the thread that runs Sofdec's server (`mwPlyExecServer`) was never woken, the handle stayed in state 1 and no movie read was issued. Fixed with a test.
+6. **IPU channel 4 progress**: the Sofdec decoder saves and restores channel 4's MADR/QWC/TADR/CHCR mid-tag and works out from them how much of the stream the IPU has not read; with the channel showing its real progress (main `62d1f81`) the movie decodes (about 570 CSC and 350 000 BDEC in 60 s, 0 decode errors).
 
-Confirmed by the user: nothing. Verified by me: the items above on the USA Redump ISO (headless runs; ps2recomp unit tests for items 1 to 4 pass, full ctest not run). Never tested: JP, undub, audio, controller, SDL window, a title screen or menu frame (none observed).
+Observed (US retail, headless, screenshots checked by me): `AS_001.sfd` decodes and plays (character shots, letterboxed); the picture shows interlace combing (field lines), and it runs slower than real time. At 230 s it was still in the movie; no title screen or menu frame yet.
+
+Confirmed by the user: nothing. Verified by me: the items above on the USA Redump ISO (headless runs; ps2recomp unit tests for these items pass, full ctest not run). Never tested: JP, undub, audio, controller, SDL window, a title screen or menu frame (none observed).
 
 ## Order of work
 
