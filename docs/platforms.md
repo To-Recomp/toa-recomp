@@ -80,6 +80,24 @@ What remains, precisely:
 - The unresolved indirect jumps (checked in US) are in replicated library routines (three copies at `0x110xxx`, `0x116xxx`, `0x11dxxx`: `add pc,Rn,Rm`, `movle pc,Rn` over PC-relative tables) and register-indexed pointer tables (`ldr r1,[r4,r1,lsl #2]; ...; bx r1`).
 - The code is ARM only: no Thumb function is found by any rule. About 11 to 12 % of the executable segment is not reached as instructions: strings and tables inside text, and unreferenced leaf functions.
 
+### 3DS service HLE (`tools/arm11` `ctrhle`, tools PR #9)
+
+Run: `arm11-gen IMAGE OUT`, build the generated project (about 90 s, `-j2`, `nice`), `3ds-run IMAGE --lenient --timeout 10 --save-dir DIR`. US and EU run the same generated build (identical `.code`); JP its own. Function discovery gained a call-free *leaf scan*: US 13 131 to 13 931 functions (705 leaf-scan), the three named leaf functions (`0x317c00`, `0x318ccc`, `0x3e9aa4`) are found.
+
+Requested, in order of first request (US = EU = JP, names and ids identical, counts for US in a 10 s run):
+
+1. `srv:` RegisterClient, EnableNotification, GetServiceHandle (14 calls, names: `APT:U`, `fs:USER`, `gsp::Gpu`, `hid:USER`, `cfg:u`, `dsp::DSP`)
+2. `APT:U` GetLockHandle, Initialize (app id 0x300), Enable, NotifyToWait, GlanceParameter, ReceiveParameter (Wakeup; the applet reaches "running"), AppletUtility 7 and 4 (x3, undocumented)
+3. `fs:USER` Initialize, OpenFileDirectly (SelfNCCH RomFS, x2), file Read (x27, level 3 header and tables, then data), Close, OpenArchive 0x9 (SDMC: answered media not found; the title goes on)
+4. `gsp::Gpu` AcquireRight, RegisterInterruptRelayQueue, TriggerCmdReqQueue (x29), FlushDataCache, SetLcdForceBlack; `hid:USER` GetIPCHandles; `cfg:u` GetConfigInfoBlk2 (block `0x00050005` and one more)
+5. `dsp::DSP` LoadComponent (0x34bb6 bytes), RegisterInterruptEvents (interrupt 2, channel 2), GetSemaphoreEventHandle, SetSemaphoreMask, WriteProcessPipe (pipe 2, 4 zero bytes = initialize), SetSemaphore, ReadPipeIfPossible, ConvertProcessAddressFromDspDram (x30), GetHeadphoneStatus
+
+Furthest state (verified by me, US/EU/JP): the title submits 29 GX commands (10 ProcessCommandList, 9 DisplayTransfer, 10 FlushCacheRegions) and sets top and bottom framebuffers (top `0x1f300000`/`0x1f346500`, bottom `0x1f080000`/`0x1f0b8400`, format 0x321/0x301); after the DSP audio pipe handshake no further GX command and no new service request comes in 10 to 20 s: the main thread polls an address arbiter while two threads sleep-poll at 1 ms (an audio/DSP wait, cause not established). No window, nothing is drawn.
+
+What it needs next: the PICA200 command list interpreter (ProcessCommandList, memory fill, display transfer to the VRAM framebuffers), the DSP structures (frame counter and source status) that the audio threads poll, and a decision about APT AppletUtility 4/7 (undocumented, answered zero).
+
+Confirmed by the user: nothing. Verified by me: the lists above (US, EU with the US build, JP), `ctest` 20/20 in the tools worktree. Never tested: any run over 20 s, saving (no FormatSaveData request seen), input.
+
 ## M1 findings (PS2, `ps2-us`, JP and undub)
 
 Build: `toa-recomp/scripts/ps2-scratch.sh ps2-us ISO --work /var/tmp/toa-ps2-us` (config to `ps2-gen`, project, `game_run`), 62 to 100 s with `nice -n 19 ionice -c3`, `-j4`, 16-core host. Run: `game_run WORK/gen/SLUS_213.86 --iso ISO --headless --timeout 40 --iop-log --screenshot 38 out.png`.
@@ -115,7 +133,7 @@ Confirmed by the user: nothing. Verified by me: the items above on the USA ISO; 
 
 1. PS2 US (`ps2-us`): find why the CEI sound slot never completes (see M1 findings), then the first GS draw. Reference: PCSX2.
 2. PS2 JP (`ps2-jp`) and the undub: the same pipeline with per-release addresses in `config/`.
-3. 3DS: ARM11 front end done (`tools/arm11`, `.code` decompression, decoder, function discovery); next, code generation, SVC and service HLE, PICA200. Reference: Citra/Lime3DS.
+3. 3DS: front end, code generation, runtime and service HLE done (`tools/arm11`); next, the PICA200 and the DSP structures. Reference: Citra/Lime3DS.
 
 ## Not started
 
