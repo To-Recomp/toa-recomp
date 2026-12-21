@@ -1,0 +1,108 @@
+# Known dumps for Tales of the Abyss. Format 1, same shape as top-recomp/dumps.toml, read by tools/dump_identify.py.
+#
+# kind = "retail"  Original image. PS2: Redump verified (whole-file SHA-1). 3DS: the owner's decrypted cartridge dumps,
+#                  not verified against a database (no decrypted-dump database is used).
+# kind = "undub"   Fan-patched image of a retail one (USA disc with the Japanese voices and data). Listed so the prepare
+#                  step can recognise it; the patch and the base image are never distributed here.
+#
+# A release is the unit the launcher installs: one platform and one region.
+# status: "planned" (nothing done), "analysis" (header and executable inspected), "alpha" (boots).
+
+format = 1
+
+[[release]]
+id = "ps2-jp"
+platform = "playstation-2"
+region = "Japan, Asia"
+title = "Tales of the Abyss"
+serial = "SLPS-25586"
+status = "analysis"
+cpu = "R5900"
+
+[[release.dump]]
+name = "Tales of the Abyss (Japan, Asia).iso"
+kind = "retail"
+source = "Redump"
+size = 4357816320
+crc32 = "2579B644"
+sha1 = "844628e5cfb90d4357c9285c8e4dfda11954a4d9"
+
+[[release]]
+id = "ps2-us"
+platform = "playstation-2"
+region = "USA"
+title = "Tales of the Abyss"
+serial = "SLUS-21386"
+status = "analysis"
+cpu = "R5900"
+
+[[release.dump]]
+name = "Tales of the Abyss (USA).iso"
+kind = "retail"
+source = "Redump"
+size = 4048191488
+crc32 = "17988AFA"
+sha1 = "ee645c3a336cebb2a087bcbf7ef47f8d437d5533"
+
+[[release.dump]]
+name = "Tales of the Abyss (U) UNDUB v2.5.iso"
+kind = "undub"
+source = "CDRomance undub v2.5"
+size = 4436121600
+sha1 = "7d6d96139ad4f3bb372b77fa80192d7408f448aa"
+
+[[release]]
+id = "3ds-jp"
+platform = "nintendo-3ds"
+region = "Japan"
+title = "Tales of the Abyss"
+serial = "CTR-P-AABJ"
+status = "analysis"
+cpu = "ARM11"
+
+[[release.dump]]
+name = "Tales of the Abyss (Japan).3ds"
+kind = "retail"
+source = "owner library"
+size = 2147483648
+sha1 = "c090f1e9df1756f76da092a585f4329a87077972"
+
+[[release.dump]]
+name = "Tales of the Abyss (Japan) (Rev 1).3ds"
+kind = "retail"
+source = "owner library"
+revision = 1
+size = 2147483648
+sha1 = "b5d93dedec7836686a554e160d648e8636043451"
+
+[[release]]
+id = "3ds-us"
+platform = "nintendo-3ds"
+region = "USA"
+title = "Tales of the Abyss"
+serial = "CTR-P-AABE"
+status = "analysis"
+cpu = "ARM11"
+
+[[release.dump]]
+name = "Tales of the Abyss (USA).3ds"
+kind = "retail"
+source = "owner library"
+size = 2147483648
+sha1 = "d32e3e84e3a5a9b021f040c6007af688d7fe3d0f"
+
+[[release]]
+id = "3ds-eu"
+platform = "nintendo-3ds"
+region = "Europe"
+title = "Tales of the Abyss"
+serial = "CTR-P-AABP"
+status = "analysis"
+cpu = "ARM11"
+
+[[release.dump]]
+name = "Tales of the Abyss (Europe).cci"
+kind = "retail"
+source = "owner library"
+size = 2147483648
+sha1 = "25fa9081ebf076b8e5890d907ca5b89800326c54"
