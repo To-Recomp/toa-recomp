@@ -19,7 +19,8 @@ Common to the three executables (checked with `ps2-analyze info|functions|sdk`):
 
 - ELF32 little-endian MIPS, entry `0x00100008`, flags `0x20924000`, one big RWX segment from `0x00100000` plus four zero-file-size `.bss` views.
 - JP: 9781 functions, 721 490 instructions reached, 231 jump tables resolved, 9 unresolved indirect jumps, 0 invalid words reached. US and undub: 9729 functions, 716 094 instructions, 230 tables, 9 unresolved, 0 invalid. SDK evidence: 12 cdvd functions named, libc/fileio/iopheap/loadfile found by library string only.
-- `ps2-gen` translates the US executable (36 MB of C++, instruction histogram printed); not yet compiled or run.
+- `ps2-gen` translates each executable with its four overlays (`config/ps2-*.toml`): US and undub 10 072 functions, JP 10 200; about 1.3 M instructions, 41 MB of C++ in 134 files.
+- Overlays: `TO7ROOT.CVM` holds `OV_PDVD_{BTL,FIELD,SFD,SKIT}[_US].OVL` (`MWo3` header, all loaded at one address: `0x64b880` US/undub, `0x64e000` JP). The JP disc also carries debug/language variants (`OV_D_*`, `OV_FR_*`, ...); `config/ps2-jp.toml` uses the `OV_PDVD_*` set. The `field` overlay yields only 186 functions for 117 k instructions [INFERENCE: tables of pointers the analysis does not follow; will show as `not the start of a recompiled function` when reached].
 - Data: `TO7ROOT/NPC/BTL/EV/MAP/FIELD/SE/BGM/MOV.CVM` (CRI container; format not yet read) and IOP modules `SDM.IRX`, `PFM.IRX`, `CEI.IRX`, `IRXARC.BIN`, `IOPRP300.IMG`.
 - The undub keeps the USA executable layout (same segment sizes) but not its bytes; it carries Japanese data in the CVMs.
 
@@ -79,9 +80,26 @@ What remains, precisely:
 - The unresolved indirect jumps (checked in US) are in replicated library routines (three copies at `0x110xxx`, `0x116xxx`, `0x11dxxx`: `add pc,Rn,Rm`, `movle pc,Rn` over PC-relative tables) and register-indexed pointer tables (`ldr r1,[r4,r1,lsl #2]; ...; bx r1`).
 - The code is ARM only: no Thumb function is found by any rule. About 11 to 12 % of the executable segment is not reached as instructions: strings and tables inside text, and unreferenced leaf functions.
 
+## M1 findings (PS2, `ps2-us`, JP and undub)
+
+Build: `toa-recomp/scripts/ps2-scratch.sh ps2-us ISO --work /var/tmp/toa-ps2-us` (config to `ps2-gen`, project, `game_run`), 62 to 100 s with `nice -n 19 ionice -c3`, `-j4`, 16-core host. Run: `game_run WORK/gen/SLUS_213.86 --iso ISO --headless --timeout 40 --iop-log --screenshot 38 out.png`.
+
+Observed, in order (US retail; JP and undub identical up to the last line, same code path):
+
+1. The first run faulted at `0x5c9000`: the static-constructor table lies past the code the entry point reaches. Fixed in `ps2recomp` analysis (+282 functions).
+2. Start-up reaches `nuIrxLoadModules`: `IOPRP300.IMG` reset, then `sio2man`, `mtapman`, `padman`, `mcman`, `mcserv` (native), `libsd`, `cri_adxi`, `sdrdrv`, `modhsyn`, `modmidi`, `modsein` run on the IOP CPU emulation; pad opens; `sceSifAllocIopHeap`; `TO7ROOT/BGM/BTL/EV/FIELD/MAP/MOV/NPC/SE.CVM` opened through the CD service (CVM table reads); AFS tables loaded ("SYS AFS PT load end").
+3. "SE system exec": the game checks 512 KiB of free IOP memory (fixed in the IOP heap), loads `CEI.IRX`, `PFM.IRX`, `SDM.IRX` from the disc (Namco's sound/command modules, run on the IOP CPU), reads `SE/nts_SeDataTable.sdt` and `SE/sys.se2`, DMAs 2.07 MB to SPU2 core 0, exchanges CEI commands with the IOP.
+4. **Furthest state: the main thread sleeps in a poll loop waiting for sound slot 0 (`sys.se2`) to reach "loaded"; the slot stays at state 10 because bit 3 of the status word the IOP sends in command 3 (every 4 ms) is never set. No GS draw beyond the boot register writes (one primitive, VRAM all zero), screenshot black. No title screen: verdict not green; no state was reached by poke.**
+
+Blockers, in order of likelihood: (a) the CEI/SDM modules never set the slot status bit (the `sys.se2` bank is uploaded to the SPU2 but not acknowledged; cause not found); (b) the ADX driver's stream thread dies on the IOP (`exception 4`, load through a garbage vtable pointer) after `sceSifCallRpc`/`sceSifBindRpc` imports of `cri_adxi`/`sdrdrv` (IOP-to-EE RPC, not implemented in `ps2recomp`) [INFERENCE: related to (a) or not]; (c) the `field` overlay's function coverage.
+
+Generic `ps2recomp` fixes found by this run (commit `5b15e4d`, with tests): constructor tables past the reached code; IOP heap start; `sceSifSetSreg` from the EE to modules; `sceSifSendCmdIntr`; interrupt handlers that fire while every thread waits ran with `gp = 0` (the game's timer handler then read unmapped memory, which starved its periodic update thread to about 2 Hz).
+
+Confirmed by the user: nothing. Verified by me: the observations above, on the Redump USA ISO, the Redump JP ISO and the undub ISO (40 s runs, headless). Never tested: audio output, controller, the SDL window, any run longer than 40 s, the 3DS releases.
+
 ## Order of work
 
-1. PS2 US (`ps2-us`): compile the generated code against `ps2rt`, run `game_run` to the first SIF call, then the game's IOP modules and CVM protocol on the host (see `ps2recomp`'s "Limits"). Reference: PCSX2.
+1. PS2 US (`ps2-us`): find why the CEI sound slot never completes (see M1 findings), then the first GS draw. Reference: PCSX2.
 2. PS2 JP (`ps2-jp`) and the undub: the same pipeline with per-release addresses in `config/`.
 3. 3DS: ARM11 front end done (`tools/arm11`, `.code` decompression, decoder, function discovery); next, code generation, SVC and service HLE, PICA200. Reference: Citra/Lime3DS.
 

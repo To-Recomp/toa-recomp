@@ -1,0 +1,24 @@
+# Tales of the Abyss, PlayStation 2, Japan/Asia (SLPS-25586): per-game facts for ps2recomp. No game bytes here.
+# The disc carries many overlay variants (development and language builds); the retail DVD build is the OV_PDVD_* set [INFERENCE:
+# chosen by name; confirm with the runner's file-open log].
+release = "ps2-jp"
+serial = "SLPS-25586"
+
+[executable]
+path = "SLPS_255.86"
+
+[[overlay]]
+name = "btl"
+path = "TO7ROOT.CVM|/OV_PDVD_BTL.OVL"
+
+[[overlay]]
+name = "field"
+path = "TO7ROOT.CVM|/OV_PDVD_FIELD.OVL"
+
+[[overlay]]
+name = "sfd"
+path = "TO7ROOT.CVM|/OV_PDVD_SFD.OVL"
+
+[[overlay]]
+name = "skit"
+path = "TO7ROOT.CVM|/OV_PDVD_SKIT.OVL"

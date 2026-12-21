@@ -1,0 +1,24 @@
+# Tales of the Abyss, PlayStation 2, USA (SLUS-21386): per-game facts for ps2recomp. No game bytes here.
+# `|` continues a path inside a CRI .CVM archive. The undub image (UNDUB v2.5) has the same names.
+release = "ps2-us"
+serial = "SLUS-21386"
+
+[executable]
+path = "SLUS_213.86"
+
+# Code the game loads from the disc while it runs. All four share one load address; each file starts with an `MWo3` header.
+[[overlay]]
+name = "btl"
+path = "TO7ROOT.CVM|/OV_PDVD_BTL_US.OVL"
+
+[[overlay]]
+name = "field"
+path = "TO7ROOT.CVM|/OV_PDVD_FIELD_US.OVL"
+
+[[overlay]]
+name = "sfd"
+path = "TO7ROOT.CVM|/OV_PDVD_SFD_US.OVL"
+
+[[overlay]]
+name = "skit"
+path = "TO7ROOT.CVM|/OV_PDVD_SKIT_US.OVL"
