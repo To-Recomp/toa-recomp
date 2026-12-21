@@ -129,6 +129,19 @@ Open: the ADX stream thread (`CRI_ADX_Driver`, thread of prio 39) still dies som
 
 Confirmed by the user: nothing. Verified by me: the items above on the USA ISO; ps2recomp ctest 13/13 passed. Never tested: JP, undub, audio, controller, SDL window, runs over 120 s.
 
+## M3 findings (PS2, `ps2-us` only)
+
+Generic fixes in `ps2recomp` (branch `toa-m3-boot`, tests included):
+
+1. **Blank memory card**: libmc reads `formatted` from the XMCSERV end parameter; our `mcGetInfo` also answered result -2 for every call after the first, and the game's card state machine only sets its "info valid" flag on a result of 0, so the "Checking memory card" notice never ended. XMCSERV now answers 0 with `formatted = 0` (the old MCSERV numbering keeps -2). With a blank image the game proceeds like with a formatted one (it offers no format prompt at boot).
+2. **ADX stream thread `exception 4`**: two IOP kernel bugs. (a) A load in flight when an interrupt was taken landed in the handler's first instruction, so the handler returned into the thread's code on the interrupt stack (`ra`/`sp` of the thread). (b) Timed wake-ups ran while the thread had interrupts off. Eight consecutive runs after the fix: no exception (before: about half).
+3. **Leaf routines**: a frameless function of more than 256 instructions known only from a `lui/addiu` constant was not an entry point (`call to 0x0011bee0, which is not the start of a recompiled function`); window now 1024.
+4. **DECI2**: the SDK's tty driver loops on `Deci2Call(Poll)` until its handler sees write and write-done; the loop never ended after the title map load. Sockets now complete their sends.
+
+Black frame after `music MAIN pause fin`: the main thread is in the opening-movie player (SFD overlay, `mov:AS_001.sfd`, 91 MB in `TO7MOV.CVM`, present on the disc). The Sofdec handle stays in state 1 (prepare): its stream object never starts, no `sceCdRead` for the movie is ever issued, the IPU receives only its set-up commands (BCLR, SETIQ, SETVQ, SETTH). Pressing START (the pad word does become 0x800) does not leave the loop; why the stream is never started was not found. **Not fixed.** Experiment only (not committed): with the player's exit branch at `0x2adea0` forced (`ps2-gen --patch exe=0x2adea0:0x10000021`) the game loads `map/title.pkb`, runs `sound_setup_map`, reads more data and keeps computing for 150 s, screenshots still black.
+
+Confirmed by the user: nothing. Verified by me: the items above on the USA Redump ISO (headless runs; ps2recomp unit tests for items 1 to 4 pass, full ctest not run). Never tested: JP, undub, audio, controller, SDL window, a title screen or menu frame (none observed).
+
 ## Order of work
 
 1. PS2 US (`ps2-us`): find why the CEI sound slot never completes (see M1 findings), then the first GS draw. Reference: PCSX2.
