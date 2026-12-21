@@ -97,6 +97,20 @@ Generic `ps2recomp` fixes found by this run (commit `5b15e4d`, with tests): cons
 
 Confirmed by the user: nothing. Verified by me: the observations above, on the Redump USA ISO, the Redump JP ISO and the undub ISO (40 s runs, headless). Never tested: audio output, controller, the SDL window, any run longer than 40 s, the 3DS releases.
 
+## M2 findings (PS2, `ps2-us` only)
+
+Causes found, all generic and fixed in `ps2recomp` (PR `toa-m2-sound-gs`, tests included):
+
+1. **Sound slot 0 never loaded**: CEI's 4 ms timer calls `SetupHardTimer(id, 1, 0, prescale 1)`; the IOP kernel refused prescale 1, so CEI's callback thread never woke, PFM never advanced its jobs (state 1 to 2) and SDM never set bit 3 of the status word (slot loaded). The IOP modules are real code on the IOP CPU, nothing was HLE'd wrongly except that call.
+2. **EE spun forever inside the GS DMA interrupt handler**: `GIF_STAT` read 0. Sony's graphics library masks PATH3 (VIF1 `MSKPATH3`) and waits for `M3P`, then starts PATH3 and waits for `FQC != 0`. Both are modelled now.
+3. **`not the start of a recompiled function` at 0x102848**: the overlay calls an executable leaf nothing in the executable calls; `ps2-gen` now seeds the executable's analysis with the overlays' direct call targets.
+
+Observed (US retail, 40 to 120 s headless runs): boot, sound engine load (cmd 3 status now carries bit 3), "load disc.txd", the first game GS frame: the "Notice: Checking memory card (PS2) in MEMORY CARD slot 1" window (screenshot checked by me, not committed). With the default blank memory card image the game stays in that notice, polling `mcGetInfo` which answers "no format" (-2) forever; the game does not offer a format prompt [INFERENCE: the real mcserv answers differently or the game needs another reply; not found]. With a pre-formatted image (`--memcard`, formatted by `MemCard::format`, scratch tool, not committed) the game continues: memory card check, sound setup, overlay load (`ov total bin 268800`), `music MAIN pause fin`, then a black frame; it ran 120 s without stopping, so the next stage (presumably the SFD movie overlay and IPU decode, being worked on separately) is unverified.
+
+Open: the ADX stream thread (`CRI_ADX_Driver`, thread of prio 39) still dies sometimes with `exception 4` at 0x932ac (timing dependent: seen in about half of the runs). Cause narrowed: the vtable call at 0x93294 returns with `s0` (callee-saved) changed to 0xa2410 by code in `Sound_Device_Library` at 0x74a34 (libsd, a restore from a stack slot), so the loop reads a garbage object. Suspect the IOP thread switch/context save of a thread preempted inside that routine [INFERENCE]. `sceSifCallRpc`/`sceSifBindRpc` are imported by `cri_adxi`/`sdrdrv` but no call to them was observed (the import note prints at link time), so they were not implemented; the EE side registers no server that an IOP client could reach [INFERENCE]. The field overlay under-coverage was not reached. JP and undub were not re-run after these fixes.
+
+Confirmed by the user: nothing. Verified by me: the items above on the USA ISO; ps2recomp ctest 13/13 passed. Never tested: JP, undub, audio, controller, SDL window, runs over 120 s.
+
 ## Order of work
 
 1. PS2 US (`ps2-us`): find why the CEI sound slot never completes (see M1 findings), then the first GS draw. Reference: PCSX2.
