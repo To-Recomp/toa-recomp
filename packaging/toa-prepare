@@ -1,0 +1,15 @@
+#!/usr/bin/env python3
+# Entry point of the launcher's `prepare` step: runs tools/toa_prepare.py (next to this file in a release, one level up in a checkout).
+import sys
+from pathlib import Path
+
+here = Path(__file__).resolve().parent
+for cand in (here / "tools", here.parent / "tools"):
+    if (cand / "toa_prepare.py").is_file():
+        sys.path.insert(0, str(cand))
+        break
+else:
+    sys.exit("toa-prepare: tools/toa_prepare.py not found next to this file")
+import toa_prepare  # noqa: E402
+
+sys.exit(toa_prepare.main(sys.argv[1:]))

@@ -1,0 +1,10 @@
+# Tales of the Abyss, Nintendo 3DS, Europe (CTR-P-AABP): per-game facts for toa-prepare and arm11-gen. No game bytes here.
+# Only a plain (NoCrypto) cartridge image is read; `code_sha256` is the SHA-256 of the decompressed `.code` (docs/platforms.md),
+# checked against what arm11-gen translated.
+release = "3ds-eu"
+product_code = "CTR-P-AABP"
+title_id = "000400000005d700"
+
+[executable]
+partition = 0
+code_sha256 = "3a18a207070c5eb507d0ef137e48f3f5f3a1d4511d249e577aa5d969279660a1"
