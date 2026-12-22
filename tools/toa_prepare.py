@@ -59,6 +59,7 @@ STAGES = [
 ]
 # Releases tested through this program from the image to the title screen carry status alpha in dumps.toml.
 TESTED = {"alpha", "beta", "stable"}
+IS_WINDOWS = os.name == "nt"
 RUNNERS = {"ps2": ("game_run", "ps2recomp"), "3ds": ("3ds-run", "arm11")}
 
 
@@ -524,7 +525,7 @@ class Prepare:
         ident = ti.identify_image(image, releases, self.prog("verify", "Reading the image"), self.cancel)
         if a.release and a.release != ident.release_id:
             raise PrepareError(3, f"{image.name} is {ident.release_id}, not {a.release}")
-        if ident.platform == "3ds" and os.name == "nt":
+        if ident.platform == "3ds" and IS_WINDOWS:
             raise PrepareError(
                 7,
                 "the Nintendo 3DS runtime (tools/arm11) builds on Linux only for now; use the PlayStation 2 release on Windows",

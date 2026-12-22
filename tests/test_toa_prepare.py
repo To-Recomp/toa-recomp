@@ -118,6 +118,10 @@ def test_ps2_prepare_from_image_to_runner(env):
     assert (d / "generated").as_posix() in proj and "toolkit/ps2recomp" in proj
 
 
+posix_only = pytest.mark.skipif(os.name == "nt", reason="the 3DS runtime is POSIX only; prepare refuses 3DS on Windows")
+
+
+@posix_only
 def test_3ds_prepare_extracts_partition_and_checks_the_code_hash(env):
     img = env.ds_image()
     cfgdir = env.tmp / "config"
@@ -135,6 +139,7 @@ def test_3ds_prepare_extracts_partition_and_checks_the_code_hash(env):
     assert arm_cfg and "-DARM11_SDL=OFF" in arm_cfg[0] and any(a.startswith("-DARM11_ROOT=") for a in arm_cfg[0])
 
 
+@posix_only
 def test_3ds_code_hash_mismatch_fails_the_generate_stage(env):
     img = env.ds_image()
     cfgdir = env.tmp / "config"
@@ -145,6 +150,12 @@ def test_3ds_code_hash_mismatch_fails_the_generate_stage(env):
     out = env.out()
     assert "stage-end generate failed" in out and "result failed 6" in out
     assert env.state()["state"] == "failed" and not (env.data / "prepared.ok").exists()
+
+
+def test_3ds_is_refused_on_windows(env, monkeypatch):
+    monkeypatch.setattr(tp, "IS_WINDOWS", True)
+    assert tp.main(env.argv(image=env.ds_image())) == 7
+    assert "Linux only" in env.out()
 
 
 def test_encrypted_3ds_image_is_refused_with_the_collection_message(env):
