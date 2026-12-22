@@ -1,0 +1,3 @@
+# Tales of the Abyss, Nintendo 3DS (US, EU, JP): boot to the title screen for `3ds-run --script` (wall-clock seconds; a screenshot at about 90 s shows New Game / Continue / Config).
+# One START skips the opening movie; more taps would also pick New Game.
+press START 14 0.3

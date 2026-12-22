@@ -1,0 +1,3 @@
+# Tales of the Abyss, PS2 (US, undub): boot to the title screen for `game_run --script` (deterministic guest time; a screenshot at 58 s shows the menu).
+# START skips the opening movie; the press is short so that it does not also pick NEW GAME on the title.
+press start 45 0.05

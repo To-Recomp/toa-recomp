@@ -1,0 +1,45 @@
+{
+  "format": 1,
+  "repo": "To-Recomp/toa-recomp",
+  "inputs": [
+    {
+      "id": "image",
+      "role": "disc",
+      "label": "Game image (PlayStation 2 .iso, or decrypted Nintendo 3DS .3ds/.cci)",
+      "formats": [
+        {
+          "type": "file",
+          "extensions": [
+            "iso",
+            "3ds",
+            "cci"
+          ]
+        }
+      ]
+    }
+  ],
+  "prepare": {
+    "program": [
+      "toa-prepare.cmd"
+    ],
+    "args": [
+      "{input:image}",
+      "--data",
+      "{data}",
+      "--resume"
+    ],
+    "label": "Checking the image and building the game on this computer (takes a while; needs CMake and a C++ compiler)",
+    "done": [
+      "{data}/prepared.ok"
+    ],
+    "keeps_copy": true
+  },
+  "start": {
+    "program": [
+      "toa-start.cmd"
+    ]
+  },
+  "saves": [
+    "{data}/saves"
+  ]
+}

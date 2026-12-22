@@ -6,7 +6,8 @@
 #                  step can recognise it; the patch and the base image are never distributed here.
 #
 # A release is the unit the launcher installs: one platform and one region.
-# status: "planned" (nothing done), "analysis" (header and executable inspected), "alpha" (boots).
+# status: "planned" (nothing done), "analysis" (header and executable inspected), "alpha" (toa-prepare builds it from the image and the
+# prepared build reaches the title screen).
 
 format = 1
 
@@ -16,7 +17,7 @@ platform = "playstation-2"
 region = "Japan, Asia"
 title = "Tales of the Abyss"
 serial = "SLPS-25586"
-status = "analysis"
+status = "alpha"
 cpu = "R5900"
 
 [[release.dump]]
@@ -33,7 +34,7 @@ platform = "playstation-2"
 region = "USA"
 title = "Tales of the Abyss"
 serial = "SLUS-21386"
-status = "analysis"
+status = "alpha"
 cpu = "R5900"
 
 [[release.dump]]
@@ -81,7 +82,7 @@ platform = "nintendo-3ds"
 region = "USA"
 title = "Tales of the Abyss"
 serial = "CTR-P-AABE"
-status = "analysis"
+status = "alpha"
 cpu = "ARM11"
 
 [[release.dump]]
@@ -97,7 +98,7 @@ platform = "nintendo-3ds"
 region = "Europe"
 title = "Tales of the Abyss"
 serial = "CTR-P-AABP"
-status = "analysis"
+status = "alpha"
 cpu = "ARM11"
 
 [[release.dump]]
