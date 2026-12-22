@@ -145,6 +145,20 @@ Observed (US retail, headless, screenshots checked by me): `AS_001.sfd` decodes 
 
 Confirmed by the user: nothing. Verified by me: the items above on the USA Redump ISO (headless runs; ps2recomp unit tests for these items pass, full ctest not run). Never tested: JP, undub, audio, controller, SDL window, a title screen or menu frame (none observed).
 
+## M4 findings (3DS, `3ds-us` only, `tools/arm11` PR #15)
+
+Observed (US cartridge, generated with `--track-pc`, `-O0`, `3ds-run --lenient`, screenshots looked at by me, none committed):
+
+- Logos, then the opening movie (Moflex video, y2r 512x240 frames, about 28 fps now, was 13); `--press START` during the movie reaches the title (New Game / Continue / Config) at 45 to 75 s; the title then stays stable (200 s checked). Bottom screen stays black at the title: 0.0 % non-black pixels, no draw targets the bottom framebuffer in this phase (not investigated further).
+- **Exit 139 found**: at `--timeout` the thread dump read the `Cpu` of threads that had ended (freed). Fixed, test `arm11_host_thread_gone`.
+- **Guest faults (write at 0x1 or 0xc0, thread 13 or 16)**: one cause, an allocation that returns null. The game's 6 MB expanded heap (in linear memory) is full (1517 blocks, 13 of 184 832 B, 5 of 512 KiB, about 400 of 1544/1800 B) and the caller writes through the null result. The failing thread is the movie demuxer (Moflex "ReadEp" parser, 64 KiB reads from RomFS); it hits this at movie frame about 500 (about 16 s of video) in most runs and not in some, so it is timing dependent. The DSP source it feeds (source 1) keeps a queue that grows from 7 to 170 buffers in 16 s: the game hands over about 31 buffers/s, the model plays about 20/s. Cause of the difference not found (candidates: DSP model status semantics when a source runs dry, audio clock). With `--press START` at 15 s or later and the priority-aware scheduler the title was reached in the runs made (1 of 1 at 15 s, 3 of 3 at 20 s); the no-press run still faults in 3 of 4 runs.
+- Scheduling: threads now run by kernel priority (equal priorities take turns); GetThreadPriority/SetThreadPriority exist.
+- Speed: the software renderer was 75 % of the CPU time of the movie (fragment stage, texture decode). Texture units and combiner stages are decoded once per triangle, unused attributes are not interpolated, large triangles are shaded in row bands on up to 4 threads: 13.6 to 20-28 conversions per second.
+- New Game (A on the title) loads and plays another movie before any menu; not seen past it. Save data: three `OpenArchive SaveData` at boot (answered "not formatted"), no `FormatSaveData` seen before the movie.
+- EU shares the US `.code`; JP is a separate build. Neither was run (no budget left).
+
+Never tested: JP, EU, name entry or any in-game screen, FormatSaveData flow, audio output.
+
 ## Order of work
 
 1. PS2 US (`ps2-us`): find why the CEI sound slot never completes (see M1 findings), then the first GS draw. Reference: PCSX2.
