@@ -11,6 +11,9 @@
 - **NCSD / NCCH / ExeFS / RomFS**: 3DS cartridge container, content partition, executable file system (`.code`, banner, icon, logo) and read-only data file system.
 - **Executable kind**: plain ELF (PS2, `SLPS_255.86` / `SLUS_213.86`) or plain NCCH with `NoCrypto` (3DS).
 
+- **Instance**: the player's folder (`--data`) that `toa-prepare` fills for one platform: the kept game files (`game/`), the translation (`generated/`, deletable), the runner (`bin/`), saves, `prepare.json`.
+- **Toolkit**: the sources of the runtimes (`ps2recomp`, `tools/arm11`) that `toa-prepare` builds the game with; ours, nothing game-derived.
+
 ## Rules
 
 - Nothing derived from a game is committed: no ROM, no executable, no disassembly, no extracted data. Hashes in `dumps.toml` are the only game-related facts.

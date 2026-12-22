@@ -1,0 +1,28 @@
+name: Tests
+
+# The Python tests (tools/, tests/): image identification, the 3DS refusal, extraction, config generation and the
+# toa-prepare pipeline with stand-ins for cmake and the generators. No game data, no compiler needed.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install pytest
+        run: python -m pip install pytest
+      - name: Test
+        run: python -m pytest tests -q
