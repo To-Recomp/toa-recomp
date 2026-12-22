@@ -1,8 +1,9 @@
-# Timings recorded from a hand-driven run, NOT yet replayed as a script.
+# Timings recorded from a hand-driven run on the US disc; replayed as a script on the undub (screenshots at 100 and 150 s: the Load list, then Luke on the
+# save point with the "Save" prompt). JP: continue-jp.txt.
 # From a cold start on a memory card that holds a save in slot 1: START skips the opening movie, then the title (its menu is on screen from about 68 s; with a save on the
 # card the cursor starts on Continue). Confirm opens the Load list
 # ("Checking memory card"), confirm picks slot 1, "Load selected game file?" defaults to No (up, then confirm), "Load complete!", confirm
-# returns to the game: Luke is back where the save was made. Confirm is cross; on JP it is circle (see continue-jp.txt).
+# returns to the game: Luke is back where the save was made. Confirm is cross here (the undub's US executable too); on JP it is circle.
 press start 60 0.3
 press cross 96.30 0.67
 press cross 106.01 0.19
