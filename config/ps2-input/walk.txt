@@ -1,0 +1,6 @@
+# After new-game.txt (use both: --script new-game.txt --script walk.txt): from control of Luke in the bedroom (about 330 s; the courtyard is on screen by 380 s) to the
+# courtyard of the Fabre mansion. The d-pad holds repeat in cycles (down, a little right, down), because a hold that ends while a
+# map loads leaves Luke standing; the confirm taps of new-game.txt answer the "Exit" prompt at the door and the dialogue.
+press down 340 4 every 10 until 400
+press right 344 2 every 10 until 400
+press down 346 3 every 10 until 400
