@@ -80,6 +80,24 @@ What remains, precisely:
 - The unresolved indirect jumps (checked in US) are in replicated library routines (three copies at `0x110xxx`, `0x116xxx`, `0x11dxxx`: `add pc,Rn,Rm`, `movle pc,Rn` over PC-relative tables) and register-indexed pointer tables (`ldr r1,[r4,r1,lsl #2]; ...; bx r1`).
 - The code is ARM only: no Thumb function is found by any rule. About 11 to 12 % of the executable segment is not reached as instructions: strings and tables inside text, and unreferenced leaf functions.
 
+### 3DS service HLE (`tools/arm11` `ctrhle`, tools PR #9)
+
+Run: `arm11-gen IMAGE OUT`, build the generated project (about 90 s, `-j2`, `nice`), `3ds-run IMAGE --lenient --timeout 10 --save-dir DIR`. US and EU run the same generated build (identical `.code`); JP its own. Function discovery gained a call-free *leaf scan*: US 13 131 to 13 931 functions (705 leaf-scan), the three named leaf functions (`0x317c00`, `0x318ccc`, `0x3e9aa4`) are found.
+
+Requested, in order of first request (US = EU = JP, names and ids identical, counts for US in a 10 s run):
+
+1. `srv:` RegisterClient, EnableNotification, GetServiceHandle (14 calls, names: `APT:U`, `fs:USER`, `gsp::Gpu`, `hid:USER`, `cfg:u`, `dsp::DSP`)
+2. `APT:U` GetLockHandle, Initialize (app id 0x300), Enable, NotifyToWait, GlanceParameter, ReceiveParameter (Wakeup; the applet reaches "running"), AppletUtility 7 and 4 (x3, undocumented)
+3. `fs:USER` Initialize, OpenFileDirectly (SelfNCCH RomFS, x2), file Read (x27, level 3 header and tables, then data), Close, OpenArchive 0x9 (SDMC: answered media not found; the title goes on)
+4. `gsp::Gpu` AcquireRight, RegisterInterruptRelayQueue, TriggerCmdReqQueue (x29), FlushDataCache, SetLcdForceBlack; `hid:USER` GetIPCHandles; `cfg:u` GetConfigInfoBlk2 (block `0x00050005` and one more)
+5. `dsp::DSP` LoadComponent (0x34bb6 bytes), RegisterInterruptEvents (interrupt 2, channel 2), GetSemaphoreEventHandle, SetSemaphoreMask, WriteProcessPipe (pipe 2, 4 zero bytes = initialize), SetSemaphore, ReadPipeIfPossible, ConvertProcessAddressFromDspDram (x30), GetHeadphoneStatus
+
+Furthest state (verified by me, US/EU/JP): the title submits 29 GX commands (10 ProcessCommandList, 9 DisplayTransfer, 10 FlushCacheRegions) and sets top and bottom framebuffers (top `0x1f300000`/`0x1f346500`, bottom `0x1f080000`/`0x1f0b8400`, format 0x321/0x301); after the DSP audio pipe handshake no further GX command and no new service request comes in 10 to 20 s: the main thread polls an address arbiter while two threads sleep-poll at 1 ms (an audio/DSP wait, cause not established). No window, nothing is drawn.
+
+What it needs next: the PICA200 command list interpreter (ProcessCommandList, memory fill, display transfer to the VRAM framebuffers), the DSP structures (frame counter and source status) that the audio threads poll, and a decision about APT AppletUtility 4/7 (undocumented, answered zero).
+
+Confirmed by the user: nothing. Verified by me: the lists above (US, EU with the US build, JP), `ctest` 20/20 in the tools worktree. Never tested: any run over 20 s, saving (no FormatSaveData request seen), input.
+
 ## M1 findings (PS2, `ps2-us`, JP and undub)
 
 Build: `toa-recomp/scripts/ps2-scratch.sh ps2-us ISO --work /var/tmp/toa-ps2-us` (config to `ps2-gen`, project, `game_run`), 62 to 100 s with `nice -n 19 ionice -c3`, `-j4`, 16-core host. Run: `game_run WORK/gen/SLUS_213.86 --iso ISO --headless --timeout 40 --iop-log --screenshot 38 out.png`.
@@ -127,11 +145,102 @@ Observed (US retail, headless, screenshots checked by me): `AS_001.sfd` decodes 
 
 Confirmed by the user: nothing. Verified by me: the items above on the USA Redump ISO (headless runs; ps2recomp unit tests for these items pass, full ctest not run). Never tested: JP, undub, audio, controller, SDL window, a title screen or menu frame (none observed).
 
+## M4 findings (3DS, `3ds-us` only, `tools/arm11` PR #15)
+
+Observed (US cartridge, generated with `--track-pc`, `-O0`, `3ds-run --lenient`, screenshots looked at by me, none committed):
+
+- Logos, then the opening movie (Moflex video, y2r 512x240 frames, about 28 fps now, was 13); `--press START` during the movie reaches the title (New Game / Continue / Config) at 45 to 75 s; the title then stays stable (200 s checked). Bottom screen stays black at the title: 0.0 % non-black pixels, no draw targets the bottom framebuffer in this phase (not investigated further).
+- **Exit 139 found**: at `--timeout` the thread dump read the `Cpu` of threads that had ended (freed). Fixed, test `arm11_host_thread_gone`.
+- **Guest faults (write at 0x1 or 0xc0, thread 13 or 16)**: one cause, an allocation that returns null. The game's 6 MB expanded heap (in linear memory) is full (1517 blocks, 13 of 184 832 B, 5 of 512 KiB, about 400 of 1544/1800 B) and the caller writes through the null result. The failing thread is the movie demuxer (Moflex "ReadEp" parser, 64 KiB reads from RomFS); it hits this at movie frame about 500 (about 16 s of video) in most runs and not in some, so it is timing dependent. The DSP source it feeds (source 1) keeps a queue that grows from 7 to 170 buffers in 16 s: the game hands over about 31 buffers/s, the model plays about 20/s. Cause of the difference not found (candidates: DSP model status semantics when a source runs dry, audio clock). With `--press START` at 15 s or later and the priority-aware scheduler the title was reached in the runs made (1 of 1 at 15 s, 3 of 3 at 20 s); the no-press run still faults in 3 of 4 runs.
+- Scheduling: threads now run by kernel priority (equal priorities take turns); GetThreadPriority/SetThreadPriority exist.
+- Speed: the software renderer was 75 % of the CPU time of the movie (fragment stage, texture decode). Texture units and combiner stages are decoded once per triangle, unused attributes are not interpolated, large triangles are shaded in row bands on up to 4 threads: 13.6 to 20-28 conversions per second.
+- New Game (A on the title) loads and plays another movie before any menu; not seen past it. Save data: three `OpenArchive SaveData` at boot (answered "not formatted"), no `FormatSaveData` seen before the movie.
+- EU shares the US `.code`; JP is a separate build. Neither was run (no budget left).
+
+Never tested: JP, EU, name entry or any in-game screen, FormatSaveData flow, audio output.
+
+## M4 findings (PS2, `ps2-us`; JP partly)
+
+Generic fixes in `ps2recomp` (PR #12, tests included):
+
+1. **Movie picture**: the "interlace combing" was not interlace. BDEC delivered the six blocks in coding order; hardware (and PCSX2) gives luma as a 16x16 raster, field-interleaved when DT is set. Sofdec's motion compensation reads that raster, so every macroblock showed as 8-pixel stripes. The GS output (INT with frame reading, full 448-line frame) was already right; no change there.
+2. **Movie speed**: Sofdec polls the scratchpad DMA's STR bit for every block it moves. STR cleared only at the kernel's next device tick (and after the GS had drawn the GIF queue); scratchpad DMA now completes when started and only GIF-feeding channels wait for the GS. The opening movie (about 150 s) now plays at about real time (it took more than 260 s).
+3. **IPU ECD**: after a decoding command SCD is a `00 00 01` start code (sequence end code included), ECD a non-zero non-start-code value (PCSX2). ECD for `0xB7` made Sofdec log a decode error at the end of the movie.
+
+Observed (US retail, headless, screenshots checked by me): the movie is clean (character shots, ship, clouds) and ends by itself at about 167 s; START via `--press start 45 0.3` skips it. Then `Main Setup`, `setup mapfile name -> [map/title.pkb]`, `sound_setup_map(-1)`, three CD reads, and the main thread spins forever in a search of the resource tree (`npc/luk01.npc`, root of the tree at `0x5e5400`). **No title screen or menu frame (black screen); nothing reached by poke.** JP: the same sequence (`title.pkb`, `sound_setup_map`) in a 225 s run, main thread running; undub: not run.
+
+Cause of the hang: found in M6 below (a `ps2-gen` bug, not timing and not the script data). What this section recorded (a float 0.0 stored through a script-variable reference into the resource tree, `f_00224364`) was the symptom.
+
+Confirmed by the user: nothing. Verified by me: the items above on the USA Redump ISO and (JP, partly) the JP ISO, headless; ps2recomp unit tests for these items pass and the PR's Linux and Windows MSVC CI were green (I did not run the full ctest locally). Never tested: the undub, audio, controller, SDL window.
+
+## M5 findings (3DS, `tools/arm11` PR #16)
+
+Observed (US cartridge; `3ds-run --lenient`, generated with default `-O1` and no `--track-pc`; screenshots looked at by me, none committed):
+
+- **Audio queue growth and the movie-demuxer heap exhaustion: fixed.** The DSP model had three faults, all against what the title does: a play position that came with an embedded buffer rewound the buffer being played (the source played four times what it was handed while the queue kept growing); buffers were played in order of arrival, not of id (the title hands the embedded buffer and the four slots over in different frames and tracks its queue by ids: an id it does not know means "everything queued is finished", after which it hands over more and more); an empty source stayed enabled. The deeper cause of the stalls that start the runaway: the GPU model draws a command list under the lock all services share and the sending thread kept the application core, so the audio frames and the title's audio thread waited 100-200 ms at a time. The DSP now has its own lock and the core is free during `SendSyncRequest`. Result: 332 s without input, the opening movie plays scene after scene, no guest fault, source queue 5 buffers, rate 1.467 for the whole run (before: queue 7 to 170 in 16 s, fault at 16-25 s in 3 of 4 runs).
+- **Bottom screen**: not a rendering fault. Every frame the title draws the parchment background and then an opaque black quad (vertex alpha 255 written by the game) over it; the parchment shows up as soon as the game state changes (after New Game, at the first caption screen, the bottom screen is the parchment, later with an "Open Menu" button). At the title the black cover is the game's own doing; why (design, or a fade that waits for something) is not known.
+- **New Game** (A at the title, about 30 s after START): the prologue movie plays to its end without a fault (it faulted at about 20 s before), then a caption screen ("Baticul, the Capital of Light ...", text readable), then after two more A presses the field state: the bottom screen shows the parchment and "Open Menu"; the **top screen stays black** from there (checked for 100 s). The GPU model logs no unimplemented feature in that state (715 000 draws, 532 M vertices but only 257 000 triangles reach the rasterizer): next blocker, not investigated.
+- **Save data**: `OpenArchive SaveData` x3 at boot (answered "not formatted"); `FormatSaveData` or any save file request was never seen up to the field state, so no save flow was added.
+- **EU** (`--rom` of the EU cartridge, the US build, same `.code` hash): title (New Game / Continue / Config) at 45 s with START at 14 s, no fault in 50 s. **JP** (separate build, generated and compiled once): the opening movie plays (45 s screenshot looked at), no fault in 50 s; the title was not reached in that window (START at 14 s did not skip the movie; not repeated).
+
+Never tested: JP beyond 50 s, anything past the field state, audio output (still no sink), the save flow, a test for the application core being free during a service call (no blocking service to drive it).
+
+## M6 findings (PS2: root cause of the post-movie hang, first title screen)
+
+**Root cause (found with a store watch, fixed in `ps2recomp` PR #14, test `e2e` routine `t_below`)**: `ps2-gen` emitted the instructions of a routine in address order and began executing at the lowest one. When the code reached from an entry includes code at a *lower* address (the analysis had cut the script interpreter's very large function into several parts; the part entered at `0x224364` contains code from `0x21e604`, reached through a backward branch), the routine started in the middle of that code instead of at its entry. The interpreter then ran an opcode's tail (store of the result through `*[sp+1968]`) without its head, and wrote through a stale stack slot: a pointer left there by earlier calls (the container at `0x5e5400`). That is where the "script variable reference to `npc/motion.pkf`" came from; no race, no wrong script value, no kernel or FPU difference. The PS1 and PSP generators already jumped to the entry in this case; the PS2 one did not. Found by watching the container's words (a temporary store hook in `Memory::wr` with the call chain of the writer and the interpreter frame), then watching the stack slot: no write to it in the failing call. The FPU instructions in the function (`lwc1`, `cvt.w.s`, `mfc1`, `mtc1`, `cvt.s.w`, `swc1`) were read against the EE semantics (`runtime/include/ps2rt/fpu.hpp`) and nothing wrong was found; no FPU test was added. Any PS2 program generated before the fix can contain such routines; regenerate.
+
+Observed (headless, screenshots looked at by me, none committed):
+
+| Release | Furthest state |
+| --- | --- |
+| `ps2-us` retail | opening movie, START (or its end), `Main Setup`, `map/title.pkb`, then **the title screen**: "TALES OF THE ABYSS", NEW GAME / CONTINUE / CONFIG, copyright line, the room with the globe behind; the GS draws about 100 000 primitives/s there. Some background geometry shows black triangular patches (texture or GS draw issue, not investigated). With the A button (`--press cross`) NEW GAME goes `map/_custom.pkb`, then `map/cap_i06_05.pkb` (first map), black screen, then it stops (below). |
+| `ps2-jp` retail | the same title screen (logo, menu, copyright), checked at about 100 s. |
+| `ps2-us` undub | boots and plays the movie, `map/title.pkb` reached (215 s run, machine loaded: still black); in another run START moved on to NEW GAME, `_custom`, `cap_i06_05`, then the failure below. The title picture was not observed. |
+
+Timing: the title appears 95 to 130 s after the start on an idle machine and later under load (the three runs differ by up to a minute); input in a run is by wall-clock time, so a START press meant for the movie can land on the title and select NEW GAME. A run is not deterministic: the kernel clock is the host clock, and the IOP, GS and IPU run on their own host threads.
+
+**Next blocker (New Game)**: the first scene starts a second movie (the `sfd` overlay is loaded). Sofdec logs `ADXMSG:DEC ERROR(FF000F40): unknown picture sutructure(0x0)` and `slice_start_code(0x000001b3) out of range(0x0)`, and the program then runs into the end of the `sfd` overlay's code (`0x686f40`, an error report that normally never returns: `execution runs off the recompiled code`). Before it the log shows `[hw] DMA channel 1 stopped by a bus error: VIF1: unknown VIF code` (once), and IPU channel 4 chain tags that hold garbage: `qwc 514, addr 0x02020202` (a tag made of `0x02` bytes), or `TADR 0x015d1ec0` restored with `QWC 0` and `CHCR 0x30000105` for a new stream with a tag at that address that does not hold a tag; also channel 3 (from IPU) requests of 400 KB to 1 MB into the scratchpad or a few bytes below the end of RAM, which fail the whole transfer with a bus error (a real transfer would move what fits). In one run (no trace) the same step ended instead in the scenario analyser: `SCENANA: ERROR` (opcode outside the 236-entry table `0x576780`, indexed by `word - 1005`) followed by the script VM's stack overflow `break 0` at `0x228920`. [INFERENCE: a data race or memory corruption around this scene's setup, not the first movie's decoding: the first movie decodes cleanly for 150 s. Not tracked down.]
+
+Confirmed by the user: nothing. Verified by me: the items above, US retail, JP retail and undub ISOs, headless; `ps2recomp` ctest on `main` after the fix: 37 of 37 passed (full run, once). Never tested: audio output, controller, the SDL window, CONTINUE, anything past the first map load, a run with a window.
+
+## M7 findings (3DS, `tools/arm11` PR #17)
+
+**The black top screen was two faults, both in the model; the field renders now.** Found with per-reason GPU counters (exit summary and every screenshot print `gpu fate`; `--gpu-draws`, `--gpu-dump-dir`, `--trap-invalid`, `--peek *ADDR+OFF` are in the tools README).
+
+1. **`cfg:u` block `0x00050005` is the stereo display settings** (3dbrew "Config Savegame": 32 bytes of floats, screen height 46.08 mm at +0xC), not the sound output mode (that is `0x00070001`). The title builds its stereo camera from it and divides by the height; with 4 zero bytes every vertex of a 3D scene had a NaN y: of 194 M triangles in a field run 194 M were "non-finite" (the earlier "715k draws, 257k triangles" was this). Found by tracing the NaN to the uniform upload, then the first invalid VFP operation (`0x3db850`, the stereo camera) back to the block.
+2. **Stale render-target cache.** The GPU model kept the decoded colour and depth buffers between command lists and wrote them back; the title clears depth with a GX memory fill between two draws of the same scene, so the next draw ran against the old depth (it showed only where it was nearer: straight-edged slivers) and the stale copy overwrote the cleared memory. Fills, transfers, copies and DMA now drop an overlapping cached target. Found by dumping the render target after every draw of a frame (the first pass of a frame was a complete bedroom, the second a wedge).
+
+Observed (US, screenshots looked at by me): after New Game, prologue movie, caption, the field state shows Luke in his bedroom on the top screen (3D, textured, lit); the title also draws a 3D background now. Frames take about 100-150 ms in the software renderer (about 70 draws, 1-2 M fragments per frame), so the game runs at 7-10 fps; timing of presses shifts accordingly (New Game at about 100 s, caption at about 200 s, bedroom at about 330 s with A presses every 15 s). Some later screenshots are black (fades/transitions; not followed).
+
+**Bottom screen at the title is the game's own doing.** Every frame draws four things on the bottom target: a clear, a brown quad (0.49, 0.35, 0.20, alpha 1), the parchment texture, then an untextured quad with vertex colour (0, 0, 0, 255/255) blended source-alpha, i.e. opaque black over everything, nothing after it. The vertex attributes arrive as bytes (255) that the vertex shader scales by 1/255; the blend, texenv and attribute decode are the same code that draws the parchment correctly. After New Game the black quad is no longer issued (clear, brown, parchment only). So the black is a cover the game draws deliberately in the title/movie states (whether a real console shows the same cannot be checked here; no reference emulator available) [INFERENCE: intended].
+
+**JP** (own build, `--press start` every 8 s from 14 s): movie, prologue movie and the caption screen (Japanese and English text) by 150 s, no fault; the field was not waited for. EU shares the US build.
+
+New feature note: the field draws ask for **fog** (`not implemented: fog`, about 4.4 M fragments in 150 s JP); fragment lighting and procedural textures were not asked for in these runs.
+
+Next blockers: the black frames after the bedroom (a fade or a wait: not investigated; the main thread waits on the render thread's GX calls, threads show no deadlock), fog, speed of the software renderer (the game is paced by it), **controls in the field not tried** (`--press` D-pad/A exists; hid circle pad data is neutral, no touch data) and audio output (still no sink).
+
+Confirmed by the user: nothing. Verified by me: the above on US and JP, `ctest` subsets (hle, pica, invalid_op) and CI of PR #17. Never tested: walking, EU separately, saving.
+
+## M8 findings (3DS, `tools/arm11` PRs #18 and #19)
+
+Implemented (tests in the PRs): `hid:USER` shared memory per 3dbrew (pad, circle pad with the key bits 28-31, touch, accelerometer and gyroscope rings, five events, gyroscope coefficient and calibration); `3ds-run --stick/--touch` scripts and `--window` (SDL3: two screens, keyboard, game controller by button position, mouse touch; a controller never moves a pointer); GPU **fog** (linear and table, depth map output, Z flip); a DSP **audio mix** (PCM8, PCM16, ADPCM, linear resampling, stereo, mix 0 front gains) with `--wav FILE` and an SDL3 audio stream.
+
+Found and fixed with the new tools:
+
+- **Black and garbage frames: int64 overflow in the rasterizer.** A triangle with a vertex near w = 0 reaches coordinates of 1e12 pixels; the 28.4 fixed point edge functions overflowed (undefined behaviour), coverage was garbage and, with the new span loop, writes went out of the target (SIGSEGV within 20 s of a run). Triangles are now clipped to a guard band. This is also the likeliest cause of the black frames and the black wedge seen after the bedroom (the wedge was seen once, before the fix; the black frames did not come back in 780 s afterwards: [INFERENCE] that this was the cause).
+- **Stall after the bedroom scene (not solved).** Draws stop for good at about 330-400 s (counters identical afterwards, bedroom frame frozen, bottom screen "Open Menu"). Thread 7 (priority 0x18, created for processor 1) spins in a walk of a singly linked job list (`0x410660`: `r1 = [r1+0x14]` until 0) whose last node points to itself, i.e. a job was queued twice; r0 = r1 = the node, registers unchanged over several samples. First suspicion was that the system core thread starved its consumer on our single application core: threads for processor >= 1 now run beside the application core (test `arm11_host_syscore`), but the same stall happened afterwards, so that was not (the only) cause. Not found: who queues the node twice (candidates: a service answering differently from the console, an ordering assumption about the other thread, an instruction semantic).
+- **Scenes seen** (screenshots looked at, none committed): bedroom top screen from several camera angles with fog haze in the windows, Luke standing; bottom screen parchment with the "Open Menu" button once the field state is reached. Nothing past the bedroom: no walking, so touch and circle pad are untested against the game, and the title never asked for `FormatSaveData`, a save write or any save file (only `OpenArchive SaveData` x4, answered not formatted).
+- **Audio** (780 s run with `--wav`): 780 s of 32 728 Hz stereo, peak 22 380 of 32 767, RMS 988, 28 % of the 160-sample frames non-silent; measured only (levels and silence share), whether it sounds right was not judged. Filters, reverb/delay mixes and rear channels are not modelled.
+- **Speed**: `bench_pica` (synthetic 400x240 textured, fogged, blended quads, 30 draws): old rasterizer 34-39 ns per fragment, new 22-25 ns (random triangles: 43.9 -> 26.5 ns); output byte-identical on random scenes except one byte differing by 1 (log2 rounding). In the game the GPU model still took about 57 % of the wall time (176 s of draws in 330 s, then 328 s of 420 s): fps was not measured before/after on identical input (runs are timed by wall clock and the machine was shared); the draw rate in the bedroom scene stayed about 6-8 draws-lists/s.
+
+Confirmed by the user: nothing. Verified by me: ctest subsets (hle, pica, dsp, frontend, window, audio, host) and CI of PRs #18 and #19. Never tested: a real window and sound device (only the SDL dummy drivers), a gamepad, walking, saving, EU/JP with these changes.
+
 ## Order of work
 
 1. PS2 US (`ps2-us`): find why the CEI sound slot never completes (see M1 findings), then the first GS draw. Reference: PCSX2.
 2. PS2 JP (`ps2-jp`) and the undub: the same pipeline with per-release addresses in `config/`.
-3. 3DS: ARM11 front end done (`tools/arm11`, `.code` decompression, decoder, function discovery); next, code generation, SVC and service HLE, PICA200. Reference: Citra/Lime3DS.
+3. 3DS: front end, code generation, runtime and service HLE done (`tools/arm11`); next, the PICA200 and the DSP structures. Reference: Citra/Lime3DS.
 
 ## Not started
 
@@ -143,3 +252,23 @@ No recompiled program has run. `prepare` and the runtime wiring do not exist; fo
 - After the caption the run stays on it until 260 s (frame loop running, no scene): not investigated.
 - Title background black facets: the triangles are missing from the GS stream (no triangle covers those pixels); the VU1 clip microcode (guard band at -5/+517) emits them. VU1 with flag/Q latency 0 is much worse, so latencies are needed. Suspect: the clipper reads `vf07.x` one cycle after `FTOI4` writes `vf07`, which only makes sense if micro-mode FMAC reads see the old value (no interlock). An experiment with no interlock was not completed [INFERENCE, unverified].
 - JP and undub: not run. Full ps2recomp ctest: not run (only `ps2rt_ipu_tests`).
+
+## 3DS: DSP, GPU and the first frame (tools PR #10)
+
+Cause of the 10-20 s stall: the first `dsp::DSP` stub never produced audio frames and wrote the frame counter where the title owns it. The title (US/EU/JP alike) expects, per 3dbrew and the public Citra-family notes: after pipe-2 initialize, 15 structure addresses (count `0x0F`, frame counter at DSP word `0xBFFF`, source configuration `0x9E92`, status `0x8680`, ...), two regions (`+0x50000`, `+0x70000`, second = first `| 0x10000`, hence the 30 `ConvertProcessAddressFromDspDram` calls), a pipe-2 interrupt every 4.889 ms, and a 32-byte AAC init handshake on pipe 3. `ctrhle`'s `DspModel` does this (no firmware, no audio). Next blockers it exposed, in order, all fixed: `y2r:u` `PingProcess` (0x2A) and the rest of the service; OpenArchive(SaveData) must answer `0xC8A04554` (not formatted), not `0xC8804464`; SVC `GetProcessId` (0x35); kernel timers (0x1A-0x1D); one function-pointer cell inside text (`0x1218bc` US) and offset tables (`sub Rb,pc,#n; ldr; add pc`) missed by discovery; a lost lock caused by a non-atomic `ArbitrateAddress` decrement.
+
+Observed (US 3DS, software PICA200, `3ds-run --screenshot`): the title submits ~80 command lists/s, draws the Bandai Namco Games logo from a 1024x512 ETC1 texture quad (top and bottom LCD), then a black screen with the loading dots. EU (same `.code` hash as US, same binary) shows the identical frame at 6 s. JP not run in this session. Verified by me: the screenshots above (looked at). Confirmed by the user: nothing. Never tested: JP, anything after ~11 s, audio.
+
+Next blockers, in order: (1) at ~11 s the movie decoder thread (VXS2 codec, `0x11cb8c..0x11dd48`) hits `data abort read 0x2a33b418` in recompiled code reached through offset tables (a data pointer computed wrongly or a decode path still missed; 6 more unresolved indirect jumps appeared with the new functions); (2) geometry-shader draws (282 per 10 s: loading dots / sprites) are skipped; (3) SaveData stays unformatted (the title never calls FormatSaveData); (4) AppletUtility 4/7 still guessed; (5) thread priorities are ignored by the baton scheduler.
+
+## 3DS: geometry shader stage, texture filtering (tools PR #12)
+
+Finding that corrects the blocker list above: the "282 geometry-shader draws per 10 s" were **not** geometry shader draws. The title sets `GPUREG_PRIMITIVE_CONFIG` (0x25E) primitive mode 3 ("geometry primitive") with `GPUREG_GEOSTAGE_CONFIG` (0x229) = `0x100` (bits 0-1 = 0, so no geometry shader; bit 8 = triangle elements) and `GPUREG_GSH_*`/`VSH_COM_MODE` all 0, 3 indexed vertices per draw: citro3d-style plain triangle lists. The old skip (`use_gs == 2 || mode == 3`) dropped them, which left black blocks in the "NAMCO TALES STUDIO LTD." frame; drawing mode 3 like a list (Citra's primitive assembler does the same) fills them. A 14 s US run shows the Bandai Namco Games logo, its fade, the namco logo and the studio frame; no draw with `use_gs == 2` was seen before the movie thread fault (`0 geometry draws` in the exit summary), so the geometry stage below is verified by hand-assembled programs only.
+
+Implemented from the 3dbrew register pages and the Citra-family geometry pipeline: `use_gs` (0x229 bits 0-1 = 2, bit 31 variable primitive), `GSH_MISC0` (0x252: mode in bits 0-7, fixed vertex count - 1 in 8-11, stride - 1 in 12-15, start index in 16-23), `GSH_MISC1` (0x254: main vertex count - 1 for variable primitives), `VSH_COM_MODE` (0x244 bit 0, unit-exclusive configuration; while 0 the vertex shader's code and swizzle uploads also reach the geometry unit), the geometry unit's own bank at 0x280 (same layout as 0x2B0), `SH_INPUTBUFFER_CONFIG` (0x289: input attributes - 1), point mode (vertex outputs fill the input registers through the permutation 0x28B/0x28C), fixed-primitive mode (N vertices go to float uniforms from the start index), variable-primitive mode (the index buffer interleaves a vertex count and that many indices; `c0` = count, main vertices keep all outputs, the rest only the first), EMIT/SETEMIT (winding bit 22, primitive-emit bit 23, vertex id bits 24-25; every primitive emit hands over the unit's 3-vertex buffer), `b15` set after each invocation, the two output banks swapped at each EMIT (outputs not written between emits read back their value from two emits ago; reported from hardware by Azahar), and vertex shader outputs compacted by the output mask (0x2BD) before the output semantic map.
+
+Also: bilinear filtering and mipmaps (level of detail from the screen-space gradients of the coordinates in texel units plus the fixed 1.4.8 bias; magnification filter at lod <= 0, minification above; level between `min` and `max` level, nearest = rounded or blended by the mipmap filter bit), shader register writes and attribute floats rounded to 24 bits (16-bit mantissa, nearest-even, exponent range 2^-62..2^63; [INFERENCE]: the rounding mode is not documented publicly, Citra/Azahar do not round at all).
+
+Remaining unimplemented GPU features (the exit summary logs each once): fragment lighting, procedural textures (unit 3), fog, gas and shadow rendering, cube and projective texture types, user clip planes beyond near, the vertex cache, stack-depth limits of the shader unit, texture unit 1-2 coordinate quirks, GPU timing.
+
+Confirmed by the user: nothing. Verified by me: unit tests (`test_pica_shader`, `test_pica_gpu`), the US run and screenshots above (looked at). Never tested: a title draw with the geometry shader on, JP/EU runs, anything after the movie thread fault (~14-17 s).
