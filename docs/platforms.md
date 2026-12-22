@@ -254,7 +254,7 @@ Observed (US, `3ds-run --lenient`, default `-O1`, scripted input, screenshots lo
 
 | Run | Result |
 | --- | --- |
-| US, START taps then A every 15 s, 1300 s | no stall: the bedroom frame keeps changing, draws 285 000 (300 s) to 1 411 000 (1250 s), threads all waiting or running normally, 0 notifications needed; bedroom with Luke standing, bottom screen "Open Menu" at 600, 900, 1250 s |
+| US, START taps then A every 15 s, 1300 s | no stall: the bedroom frame keeps changing, draws 282 000 (300 s) to 1 411 000 (1250 s), threads all waiting or running normally, 0 notifications needed; bedroom with Luke standing, bottom screen "Open Menu" at 600, 900, 1250 s |
 | US, same, touch "Open Menu" at 330 s | the menu opens (bottom screen "Close Menu", top screen the party and Artes/Equip/Items/Battle/Cooking/Status/Library/System list); D-pad UP wraps from Artes to System, A opens Load / Config / Records; Load shows "No save data found" (`OpenArchive SaveData` answered "not formatted", no `FormatSaveData`) |
 | US, random walk with the circle pad and A, 830 s | walks in the bedroom (camera moves, Luke at the desk); at 830 s `svcBreak` (panic): see below |
 | EU (`.cci`, US build), 400 s | movie at 60 s, caption at 120 s, bedroom at 200 and 300 s, no fault |
