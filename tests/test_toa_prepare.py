@@ -118,10 +118,6 @@ def test_ps2_prepare_from_image_to_runner(env):
     assert (d / "generated").as_posix() in proj and "toolkit/ps2recomp" in proj
 
 
-posix_only = pytest.mark.skipif(os.name == "nt", reason="the 3DS runtime is POSIX only; prepare refuses 3DS on Windows")
-
-
-@posix_only
 def test_3ds_prepare_extracts_partition_and_checks_the_code_hash(env):
     img = env.ds_image()
     cfgdir = env.tmp / "config"
@@ -139,7 +135,6 @@ def test_3ds_prepare_extracts_partition_and_checks_the_code_hash(env):
     assert arm_cfg and "-DARM11_SDL=OFF" in arm_cfg[0] and any(a.startswith("-DARM11_ROOT=") for a in arm_cfg[0])
 
 
-@posix_only
 def test_3ds_code_hash_mismatch_fails_the_generate_stage(env):
     img = env.ds_image()
     cfgdir = env.tmp / "config"
@@ -152,10 +147,15 @@ def test_3ds_code_hash_mismatch_fails_the_generate_stage(env):
     assert env.state()["state"] == "failed" and not (env.data / "prepared.ok").exists()
 
 
-def test_3ds_is_refused_on_windows(env, monkeypatch):
-    monkeypatch.setattr(tp, "IS_WINDOWS", True)
-    assert tp.main(env.argv(image=env.ds_image())) == 7
-    assert "Linux only" in env.out()
+def test_3ds_fetch_sdl_asks_the_runtime_project_to_download_sdl3(env):
+    img = env.ds_image()
+    cfgdir = env.tmp / "config"
+    cfgdir.mkdir()
+    (cfgdir / "3ds-us.toml").write_text('release = "3ds-us"\nproduct_code = "CTR-P-AABE"\n[executable]\ncode_sha256 = "%s"\n' % ("ab" * 32))
+    env.mp.setenv("FAKE_CODE_SHA", "ab" * 32)
+    assert tp.main(env.argv("--config-dir", str(cfgdir), image=img, sdl="fetch")) == 0
+    arm_cfg = [c for c in env.calls() if "-DARM11_GEN_OPT=-O1" in c]
+    assert arm_cfg and "-DARM11_FETCH_SDL=ON" in arm_cfg[0] and "-DARM11_SDL=OFF" not in arm_cfg[0]
 
 
 def test_encrypted_3ds_image_is_refused_with_the_collection_message(env):
@@ -445,3 +445,11 @@ def test_make_toolkit_copies_tracked_files_only(tmp_path):
     # find_toolkit accepts the result and the fingerprint follows toolkit.json
     assert tp.find_toolkit(str(tk), "ps2") == tk / "ps2recomp" and tp.find_toolkit(str(tk), "3ds") == tk / "arm11"
     assert tp.fingerprint_tree(tk / "arm11") == tp.file_sha(tk / "toolkit.json")
+
+
+def test_long_data_folder_warning_only_on_windows(tmp_path):
+    deep = tmp_path / ("d" * 140)
+    assert tp.long_path_warning(deep, windows=False) is None
+    assert tp.long_path_warning(tmp_path, windows=True) is None or len(str(tmp_path)) > tp.WINDOWS_PATH_BUDGET
+    msg = tp.long_path_warning(deep, windows=True)
+    assert msg and "260" in msg and "--data" in msg

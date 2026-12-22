@@ -59,7 +59,6 @@ STAGES = [
 ]
 # Releases tested through this program from the image to the title screen carry status alpha in dumps.toml.
 TESTED = {"alpha", "beta", "stable"}
-IS_WINDOWS = os.name == "nt"
 RUNNERS = {"ps2": ("game_run", "ps2recomp"), "3ds": ("3ds-run", "arm11")}
 
 
@@ -244,6 +243,21 @@ def default_jobs() -> int:
     return max(1, min(os.cpu_count() or 1, available_memory() // (1500 << 20)))
 
 
+# The deepest path of a build under DIR (a fetched SDL: DIR/build/game/_deps/sdl2-build/CMakeFiles/SDL2-static.dir/src/video/windows/...) is
+# about 130 characters longer than DIR; Windows tools stop at 260 (MAX_PATH) unless the machine has long paths enabled.
+WINDOWS_PATH_BUDGET = 260 - 135
+
+
+def long_path_warning(data: Path, windows: bool = os.name == "nt") -> str | None:
+    n = len(str(data.resolve()))
+    if windows and n > WINDOWS_PATH_BUDGET:
+        return (
+            f"the folder {data} is {n} characters long: the build inside it may exceed the 260 characters Windows tools accept; "
+            f"use a shorter --data folder (about {WINDOWS_PATH_BUDGET} characters at most) or enable long paths in Windows"
+        )
+    return None
+
+
 def free_space(path: Path) -> int:
     p = path
     while not p.exists():
@@ -318,7 +332,7 @@ def find_tools(args, platform: str) -> Tools:
         raise PrepareError(
             7,
             "CMake (3.20 or later) is not installed. Install it with a C++17 compiler: Linux `apt install cmake ninja-build g++` "
-            "(or your distribution's equivalent); Windows: Visual Studio Build Tools with the C++ workload (it includes CMake)",
+            "(or your distribution's equivalent); Windows: Visual Studio Build Tools with the C++ workload (it includes CMake), or CMake and Ninja with LLVM-MinGW on PATH",
         )
     cxx = args.cxx or os.environ.get("CXX")
     gen: list[str] = []
@@ -348,7 +362,7 @@ def check_configure_failure(code: int, tail: str, what: str):
     if "CMAKE_CXX_COMPILER" in tail and ("not set" in tail or "No CMAKE_CXX_COMPILER" in tail):
         raise PrepareError(
             7,
-            "no C++ compiler found. Install one (Linux: g++ or clang++; Windows: Visual Studio Build Tools, C++ workload) "
+            "no C++ compiler found. Install one (Linux: g++ or clang++; Windows: Visual Studio Build Tools, C++ workload, or LLVM-MinGW with Ninja) "
             "or pass --cxx PATH",
         )
     raise PrepareError(5, f"configuring {what} failed (exit {code}); last lines:\n{tail}")
@@ -469,6 +483,8 @@ class Prepare:
             return self.check()
         total = len(STAGES)
         base = 0.0
+        if warning := long_path_warning(self.data):
+            self.rep.line(f"warn {warning}")
         self.state.update({"state": "preparing", "tool": f"toa-prepare {VERSION}"})
         (self.data / "prepared.ok").unlink(missing_ok=True)
         self.save()
@@ -525,11 +541,6 @@ class Prepare:
         ident = ti.identify_image(image, releases, self.prog("verify", "Reading the image"), self.cancel)
         if a.release and a.release != ident.release_id:
             raise PrepareError(3, f"{image.name} is {ident.release_id}, not {a.release}")
-        if ident.platform == "3ds" and IS_WINDOWS:
-            raise PrepareError(
-                7,
-                "the Nintendo 3DS runtime (tools/arm11) builds on Linux only for now; use the PlayStation 2 release on Windows",
-            )
         self.ident = ident
         self.state["verify_info"] = {
             "release_id": ident.release_id, "platform": ident.platform, "status": ident.release.get("status", "planned"),
@@ -709,6 +720,7 @@ class Prepare:
             (proj / "CMakeLists.txt").write_text(
                 "cmake_minimum_required(VERSION 3.20)\nproject(toa_ps2 CXX)\nset(CMAKE_CXX_STANDARD 17)\nset(CMAKE_CXX_STANDARD_REQUIRED ON)\n"
                 "if(NOT CMAKE_BUILD_TYPE)\n  set(CMAKE_BUILD_TYPE Release)\nendif()\n"
+                "if(WIN32 AND NOT MSVC)\n  add_link_options(-static)  # MinGW toolchains: no runtime DLLs next to game_run.exe\nendif()\n"
                 f'add_subdirectory("{src.as_posix()}" ps2 EXCLUDE_FROM_ALL)\nadd_subdirectory("{self.generated.as_posix()}" gen)\n',
                 encoding="utf-8",
             )
@@ -716,11 +728,9 @@ class Prepare:
             source = proj
             target, subdirs = "game_run", ["gen"]
         else:
-            flags = [f"-DARM11_ROOT={src.as_posix()}", f"-DARM11_GEN_OPT={self.a.opt}"] + ([] if sdl != "off" else ["-DARM11_SDL=OFF"])
+            flags = [f"-DARM11_ROOT={src.as_posix()}", f"-DARM11_GEN_OPT={self.a.opt}"] + {"system": [], "fetch": ["-DARM11_FETCH_SDL=ON"], "off": ["-DARM11_SDL=OFF"]}[sdl]
             source = self.generated
             target, subdirs = "3ds-run", [""]
-        if self.a.sdl == "fetch" and platform == "3ds":
-            raise PrepareError(2, "--sdl fetch exists for the PlayStation 2 runner only (the 3DS runner uses the system's SDL3)")
         code, tail = run_cmd(tools.cmake + ["-S", str(source), "-B", str(bdir)] + cmake_flags(tools) + flags, cwd=None, rep=self.rep, cancel=self.cancel)
         check_configure_failure(code, tail, "the game")
         if sdl == "system":
@@ -730,7 +740,8 @@ class Prepare:
                 hint = (
                     "install the SDL2 development files (Linux: libsdl2-dev), or pass --sdl fetch to download and build SDL2 once, "
                     "or --sdl off for a runner without a window (tests only)" if platform == "ps2"
-                    else "install the SDL3 development files (the window, audio and the OpenGL renderer need them), or pass --sdl off for a runner without a window (tests only)"
+                    else "install the SDL3 development files (the window, audio and the OpenGL renderer need them), or pass --sdl fetch to download and build SDL3 once, "
+                    "or --sdl off for a runner without a window (tests only)"
                 )
                 raise PrepareError(7, f"{lib} was not found, so the game would have no window. {hint}")
         code, tail = run_cmd(
@@ -824,7 +835,7 @@ def parser() -> argparse.ArgumentParser:
     p.add_argument("--check", action="store_true", help="exit 0 if the instance is up to date, 10 if not; builds nothing")
     p.add_argument("--link", action="store_true", help="PS2: link the image into the instance (hard or symbolic link) instead of copying 4 GB")
     p.add_argument("--clean", action="store_true", help="delete the generated code and build folders when done (they are rebuilt from game/)")
-    p.add_argument("--sdl", choices=["system", "fetch", "off"], default="system", help="window and sound: the system's SDL (default), download SDL2 once (PS2), or none")
+    p.add_argument("--sdl", choices=["system", "fetch", "off"], default="system", help="window and sound: the system's SDL (default), download and build SDL once (SDL2 for the PS2 runner, SDL3 for the 3DS runner), or none")
     p.add_argument("--opt", default="-O1", help="3DS generated code optimisation level (-O0 builds fastest)")
     p.add_argument("--cancel-file", help="stop cleanly when this file appears (it must not exist at start)")
     p.add_argument("--toolkit", help="folder with ps2recomp/ and arm11/ sources (release: toolkit/; see tools/make_toolkit.py)")
