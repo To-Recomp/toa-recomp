@@ -1,0 +1,8 @@
+# Title screen with a save present (same --save-dir as the saving run): START skips the movies and the title cursor sits on CONTINUE; A opens slot 1,
+# "Load selected data?" starts on No, so UP then A, then A on "Finishing loading." The game resumes where it was saved (seen: the entrance hall, "A Save" prompt, 45 s + ~35 s after the start).
+press START 14 0.3 every 8 until 30
+press A 45 0.2
+press A 50 0.2
+press UP 56 0.2
+press A 60 0.2
+press A 80 0.2
