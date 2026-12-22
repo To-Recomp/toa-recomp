@@ -266,11 +266,34 @@ Not reached: leaving the bedroom (the random walk did not find the door before t
 
 Confirmed by the user: nothing. Verified by me: the runs above, `ctest` subsets (`arm11_dsp`, `arm11_host_*`) and the CI of PR #20. Never tested: saving, the AAC scene, a real window or sound device, walking out of the room.
 
+## AAC findings (3DS, `tools/arm11` PR #21: the DSP AAC service)
+
+The M9 blocker is gone: the DSP model decodes the AAC the title sends, with an AAC-LC decoder of our own (`ctrhle::aac`, [ADR 0005](https://github.com/To-Recomp/tools/blob/main/docs/adr/0005-aac-decoder.md)), no dependency.
+
+What the title does (US; the clip is the same in both runs below, byte for byte):
+
+- Binary pipe (pipe 3), 32-byte messages as 3dbrew "DSP AAC Decoder" and the Citra notes describe: codec `u16` 1, command `u16` 0 (init, with the `1 / -1 / 1 / 0 / 1 / 0x20` parameters), 1 (decode), 2 (shutdown); result `u32` (the title leaves garbage there, the DSP overwrites it); decode parameters at +8: ADTS source (physical `0x21f5ba60`), size of the frame, destination of channel 0 (`0x21f600e0`) and of channel 1 (`0x21f608e0`), 0x800 apart. **One ADTS frame per request**, 61 requests for the clip; an init when the DSP starts (before any clip), a shutdown and a new init (other parameters) after the clip.
+- The stream: AAC-LC, **mono, 48 kHz**, frames of 105 to 282 bytes (1.30 s, 62 464 samples; peak at full scale, RMS about -15 dBFS). The title hands the DSP two destination buffers although the stream is mono; the model writes channel 0 only. What the firmware writes to the second buffer for a mono stream is not documented ([INFERENCE]: the title plays the first). The decoded audio is an audible burst of about 1.3 s in the final mix (both channels, RMS about 6000 in that second of the WAV, against 1000 to 5000 for the music around it).
+- Checked by me: the dumped stream (`3ds-run --dump-aac`, not stored) decodes to the same samples as FFmpeg's decoder within 0.5 LSB; the model answered all 61 requests (`AAC: 61 frames decoded, 0 requests failed` in the exit summary). This is a numeric check, not a listening test.
+
+Observed (US, `3ds-run`, scripted START/A taps then a random walk with the circle pad, screenshots looked at by me, none committed; software GPU, 7 to 10 fps):
+
+| Run | Result |
+| --- | --- |
+| seed 7, 1500 s | AAC clip about 11 minutes into the run (identical to the second run's); at 800 s Luke is on the terrace outside the bedroom, at 1000 to 1400 back in the bedroom; no `svcBreak`, no fault, no unimplemented service |
+| seed 11, 1800 s | AAC clip about 8 minutes into the run; terrace (stairs, railings, the wall of the house) from 600 s to 1350 s; at 1500 and 1650 s Luke walks in the garden with the round fountain paving; no fault |
+
+So the bedroom door was found by the walk, a second map loads and plays, and the title asks for no service it did not ask for in the bedroom (still `OpenArchive SaveData` "not formatted", no `FormatSaveData`). The clip plays when Luke leaves the room ([INFERENCE]: it follows the walk to the door in both runs; the scene was not identified).
+
+Not reached: a save point (the title still never asked for `FormatSaveData` or a save write), other AAC uses (a movie other than the opening one, EU/JP: not run), a real sound device. **No new blocker was met in 1800 s**; what limits further exploration is speed: the walk needs 8 to 10 minutes of wall time to leave the bedroom and the fields run at 7 to 10 fps.
+
+Confirmed by the user: nothing. Verified by me: `ctest` (`arm11_aac`, `arm11_dsp`, the rest of the suite is CI's: green on PR #21), the two runs above, the dump against FFmpeg. Never tested: EU/JP with AAC, saving, sound on a real device.
+
 ## Order of work
 
 1. PS2 US (`ps2-us`): find why the CEI sound slot never completes (see M1 findings), then the first GS draw. Reference: PCSX2.
 2. PS2 JP (`ps2-jp`) and the undub: the same pipeline with per-release addresses in `config/`.
-3. 3DS: front end, code generation, runtime, service HLE, PICA200 and DSP model done (`tools/arm11`); next, AAC decoding on the DSP binary pipe (M9), leaving the bedroom, a save point. Reference: Citra/Lime3DS.
+3. 3DS: front end, code generation, runtime, service HLE, PICA200 and DSP model done (`tools/arm11`); AAC decoding on the DSP binary pipe done (PR #21), the walk leaves the bedroom; next, a save point and speed. Reference: Citra/Lime3DS.
 
 ## Not started
 
