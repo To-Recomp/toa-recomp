@@ -684,9 +684,10 @@ class Prepare:
         if not want:
             return
         text = (out / "arm11_program.cpp").read_text("utf-8", "replace") if (out / "arm11_program.cpp").exists() else ""
-        have = re.findall(r"[0-9a-f]{64}", text)
+        # the program file holds the SHA-256 as a byte array: `{0x3a, 0x18, ...}` (32 entries)
+        have = ["".join(f"{int(b, 16):02x}" for b in m.split(",")) for m in re.findall(r"\{((?:\s*0x[0-9a-fA-F]{2},?){32})\s*\}", text)]
         if want not in have:
-            raise PrepareError(6, f"the generated program is not the one expected for {self.info()['release_id']} (decompressed .code SHA-256 {want} not found in arm11_program.cpp)")
+            raise PrepareError(6, f"the generated program is not the one expected for {self.info()['release_id']} (decompressed .code SHA-256 {want} not in arm11_program.cpp)")
 
     # ---- compile ----
     def stage_compile(self) -> str:

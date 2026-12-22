@@ -20,7 +20,7 @@ else:
     out = Path(args[1])
     out.mkdir(parents=True)
     (out / "arm11_gen_0000.cpp").write_text("// code\n")
-    (out / "arm11_program.cpp").write_text('const char* sha = "%s";\n' % os.environ.get("FAKE_CODE_SHA", "0" * 64))
+    (out / "arm11_program.cpp").write_text("const Program program = {\n    kFunctions, 1, 0x00100000u,\n    true, {%s},\n    \"TOA\",\n};\n" % ", ".join("0x" + os.environ.get("FAKE_CODE_SHA", "00" * 32)[i:i + 2] for i in range(0, 64, 2)))
     (out / "CMakeLists.txt").write_text("# 3ds-run\n")
     (out / "image.seen").write_text(Path(args[0]).read_bytes()[0x100:0x104].hex())
 print("generated")
