@@ -386,7 +386,7 @@ Confirmed by the user: nothing. Verified by me: the above on the US retail ISO; 
 
 ## Not started
 
-No recompiled program has run. `prepare` and the runtime wiring do not exist; for the 3DS the front end exists (decoder, discovery) but code generation and the runtime do not.
+Nothing of the milestones above is outstanding for `prepare`: see the next section. Open: audio, controller and window of the prepared builds, Windows.
 
 ## M7 findings (PS2, `ps2-us`)
 
@@ -414,3 +414,20 @@ Also: bilinear filtering and mipmaps (level of detail from the screen-space grad
 Remaining unimplemented GPU features (the exit summary logs each once): fragment lighting, procedural textures (unit 3), fog, gas and shadow rendering, cube and projective texture types, user clip planes beyond near, the vertex cache, stack-depth limits of the shader unit, texture unit 1-2 coordinate quirks, GPU timing.
 
 Confirmed by the user: nothing. Verified by me: unit tests (`test_pica_shader`, `test_pica_gpu`), the US run and screenshots above (looked at). Never tested: a title draw with the geometry shader on, JP/EU runs, anything after the movie thread fault (~14-17 s).
+
+## Prepare findings (`toa-prepare`, `docs/PREPARE.md`)
+
+Each release below was built with `toa-prepare` from the owner's image into a scratch folder (system GCC 16 and CMake with Ninja, `nice -n 19 ionice -c3`, toolkit made by `tools/make_toolkit.py` from `ps2recomp` e5e83c8 and `tools` f3d06b7, nothing else installed or downloaded except SDL2 for the PS2 runner through `--sdl fetch`; the 3DS runner used the system SDL3) and the prepared runner was started with `packaging/toa-start` to the title screen (screenshot looked at by me, none committed). PS2 runs are headless with the deterministic clock (`config/ps2-input/title.txt`: START at 45 s guest, screenshot at 58 s); 3DS runs with SDL's offscreen video driver (`config/3ds-input/title.txt`, screenshot at 90 s of wall time).
+
+| Release (image) | Prepare | Title screen |
+| --- | --- | --- |
+| `ps2-us` (Redump retail) | 185 s: verify 34 s (4 GB SHA-1), extract 0.3 s (copy_file_range, reflink), generator 11 s, generate 0.8 s, compile 139 s (541 steps, `-j4`, SDL2 built in), 139 files / 56 MB of C++, instance 4.1 GB (3.8 GB the kept disc) | yes: logo, NEW GAME / CONTINUE / CONFIG |
+| `ps2-us` (undub v2.5, recognised by hash as `ps2-us`) | ok | yes (English text, as the US build) |
+| `ps2-jp` (Redump retail) | ok | yes (Japanese copyright line) |
+| `3ds-us` | 124 s of compile at `-j2` (154 steps), partition 0 kept as `title.cxi`; the first attempt stopped in `generate` because the code-hash check read the program file wrongly (fixed, test added) | yes |
+| `3ds-eu` (`.cci`, US build) | ok | yes |
+| `3ds-jp` | ok | **not reached**: at 90 s and 150 s the opening movie is still playing (START at 14 s does not skip it on JP, as in M5); not a prepare fault, the title was not waited for |
+
+Also seen: a PS2 run with START held 0.3 s skips the movie and then picks NEW GAME on the title (second movie on screen at 70 s): the title script presses for 0.05 s. A cancel (SIGINT) during the real 3DS compile ended the build cleanly (`result cancelled 130`) and `--resume` finished it.
+
+Confirmed by the user: nothing. Verified by me: the table above (one run each, headless), the Python tests (Linux). Never tested: Windows, a window with sound and controller, `3ds-jp` to the title, `--sdl system` on PS2 (SDL2 development files are not installed here), prepare through the launcher itself, a run started by the launcher.
