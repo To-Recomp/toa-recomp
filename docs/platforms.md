@@ -430,6 +430,26 @@ Confirmed by the user: nothing. Verified by me: the numbers above, `ps2recomp` c
 
 Confirmed by the user: nothing. Verified by me: the above on the US retail disc, `ps2rt_gs_tests`, `ps2rt_memcard_tests`. **Never tested**: JP and undub (circle confirms; the route and scripts are US-only), a full-card save attempt, no card, other slots, the second card slot, real-time play.
 
+## M15 findings (Windows: `toa-prepare` for PS2 and 3DS; `ps2recomp` PR #44, `tools` PR #25)
+
+Machine: the owner's Windows 11 box (i7-6700K, 30 GB, GTX 980), reached over SSH. Nothing but Python was installed there and no user is logged in (no desktop session). Everything was put in one scratch folder (portable CMake 4.5, Ninja, Python 3.12 embeddable, LLVM-MinGW 20261215 with clang++ and libc++), so the compiler was **clang-mingw, not MSVC**; MSVC was exercised in CI only. Images were copied with rsync and never committed.
+
+Observed (screenshots looked at by me, none committed):
+
+| | Result on Windows |
+| --- | --- |
+| `ps2-us` through `toa-prepare --sdl fetch --link` (SDL2 built in) | prepared; headless run reaches the title screen (logo, NEW GAME / CONTINUE / CONFIG) at 58 s of guest time with `config/ps2-input/title.txt`; the same through `toa-start` (SDL on its dummy video and audio drivers, window code path) in a data folder with an accent in its name; the run was at the opening movie at guest 30 s |
+| `3ds-us` through `toa-prepare --sdl fetch` (SDL3 built in) | prepared (146 s compile at 6 jobs, 446 steps); `3ds-run --window 1` on the dummy drivers (software renderer) plays the movie, `START` at 14 s reaches the title (New Game / Continue / Config) by 90 s, 0 faults in 100 s |
+| cancel and resume | `--cancel-file` during the compile: `result cancelled 130`, no compiler process left; `--resume` finished |
+
+What had to change (all fixed, merged): `runtime.cpp` lacked `<cstdlib>`; the static SDL2 runner asked for `SDL_main` (SDL2main linked, the runner has its own `main`): the front ends define `SDL_MAIN_HANDLED` and call `SDL_SetMainReady()`; a data folder with a non-ASCII name broke `ps2-gen` under libc++ (narrow paths are UTF-8 there, ANSI in argv): the executables (`ps2-gen`, `ps2-analyze`, `ps2-memcard`, `game_run`, `arm11-gen`, `arm11-analyze`, `3ds-run`) embed a manifest that makes the code page UTF-8 (MSVC merges it, MinGW toolchains use windres); MinGW builds link statically (no runtime DLLs: `game_run.exe` failed with 0xC0000135 otherwise). 3DS: the runtime had only `mmap`, `posix_memalign`, `__atomic` builtins, `__int128`, `fseeko`/`off_t` (32 bits on Windows: the image is 2 GiB), `unistd.h`, `dirent.h` as POSIX parts; threads, timers and thread-local state were already `std::`. They are behind `arm11rt/platform.hpp`. The save archive closes its file streams under a path before deleting or moving it (Windows cannot) and takes UTF-8 names. `arm11-gen` output on Linux is byte-identical (the JP generated tree of another run was regenerated and compared, only `CMakeLists.txt` differs by the MSVC and static-link lines). `toa-prepare` no longer refuses 3DS on Windows, `--sdl fetch` works for 3DS (SDL3 3.4.22), a data folder longer than about 125 characters gets a `warn` (260-character limit), `toa-prepare.cmd` and `toa-start.cmd` fall back to `python` when there is no `py` launcher.
+
+CI: `tools` has a Windows job (MSVC, with and without a fetched SDL3): libraries, generator, host, 18 unit tests and `arm11_gen_cli`, which generates a program from a synthetic image, builds the CMake project with the compiler CMake chose and runs it (exit code 7). The POSIX-only end-to-end tests (`arm11_e2e_*`, `arm11_host_*`: fork, pipes, GNU command lines) are not built on Windows. `ps2recomp` already built with MSVC.
+
+Not working or not done: a real window (no desktop session on the box: SDL's dummy drivers only), sound, controller, the OpenGL backend on a real GPU, MSVC compiling the 40 MB of generated PS2 C++ or the generated 3DS code of a real game (CI builds synthetic programs only), saving and loading in the real game on Windows (the PS2 route and the 3DS `save.txt` were not run there; the save archive is covered by `arm11_hle` under MSVC), `3ds-jp`, PS2 JP and undub, a PS2 run past the title. Long paths were not tried beyond the warning. Wine runs of the mingw test binaries on Linux passed (not part of CI).
+
+Confirmed by the user: nothing. Verified by me: the table above (one run each), the CI jobs, the Python tests. Never tested: the items under "Not working or not done".
+
 ## Order of work
 
 1. PS2 US (`ps2-us`): find why the CEI sound slot never completes (see M1 findings), then the first GS draw. Reference: PCSX2.

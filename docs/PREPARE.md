@@ -10,9 +10,9 @@ Same design as `tos-recomp` (`docs/PREPARE.md` there: stages, progress protocol,
 | --- | --- | --- |
 | Image | a plain `.iso` (4 GB), Redump retail, or the USA undub (`UNDUB v2.5`) | a **decrypted** `.3ds` / `.cci` (2 GiB) |
 | Python | 3.11 or later | 3.11 or later |
-| Build tools | CMake 3.20+, a C++17 compiler (GCC, Clang, MSVC); Ninja is used when present | CMake 3.20+, GCC or Clang |
-| Window and sound | SDL2 development files (`libsdl2-dev`), or `--sdl fetch` (downloads SDL2 2.32.8 once) | SDL3 development files (window, sound, OpenGL renderer) |
-| OS | Linux; Windows (see Limits) | Linux only (the ARM11 runtime is POSIX) |
+| Build tools | CMake 3.20+, a C++17 compiler (GCC, Clang, MSVC, LLVM-MinGW); Ninja is used when present | the same |
+| Window and sound | SDL2 development files (`libsdl2-dev`), or `--sdl fetch` (downloads SDL2 2.32.8 once) | SDL3 development files (window, sound, OpenGL renderer), or `--sdl fetch` (downloads SDL3 3.4.22 once) |
+| OS | Linux; Windows (see Limits) | Linux; Windows (see Limits) |
 | Disk | image size + about 1.5 GB (`--link`: about 1.5 GB) | about 1.7 GB + about 1 GB |
 | Time | about 3 minutes with 4 jobs (16-thread desktop) | about 2 minutes with 2 jobs |
 
@@ -65,7 +65,7 @@ The launcher's: `protocol 1 toa-prepare VERSION`, `stage-start ID I/N TITLE`, `s
 | 4 | not enough free disk space (message gives need and available) |
 | 5 | configuring or building failed (message: last lines; the log has everything) |
 | 6 | the code generator failed, or it translated another program than expected |
-| 7 | CMake, a C++ compiler or SDL missing (the message says what to install), toolkit missing, 3DS on Windows |
+| 7 | CMake, a C++ compiler or SDL missing (the message says what to install), toolkit missing |
 | 8 | extraction failed (read error, not an ELF, short read) |
 | 9 | another `toa-prepare` is working on the same `--data` |
 | 10 | `--check` only: stale |
@@ -94,7 +94,7 @@ DIR/
 
 ## Limits
 
-- **Windows was not run here.** The tests run on a Windows runner in CI (synthetic images, stand-in tools); the real pipeline (MSVC, Visual Studio generator, `.exe` runner names, `py -3` shims, the `taskkill` cancel path, `msvcrt` lock) is written for it but **not run on Windows hardware**. `ps2recomp` itself builds with MSVC in its own CI; compiling the 40 MB of generated C++ with MSVC is untested. The 3DS runtime is POSIX only, so `3ds-*` stops with exit 7 on Windows.
+- **Windows** (`docs/platforms.md`, M15): `ps2-us` and `3ds-us` were prepared and reached their title screens on a Windows 11 machine with LLVM-MinGW, Ninja and CMake (portable, `--cxx clang++`, `--sdl fetch`), from a data folder with an accent in its name; the windows were SDL dummy drivers (no desktop session), so no real window, sound or controller. MSVC builds the runtime and `arm11-gen` in CI on synthetic programs; compiling a real game with MSVC, saving in the real game, JP and undub were not tried. Python 3.11+ with or without the `py` launcher.
 - **Not bundled**: CMake, a compiler, SDL, Python. A release archive (not made here) must carry `toolkit/`, `tools/`, `config/`, `dumps.toml`, `packaging/` contents at its root.
 - `status` in `dumps.toml` is `alpha` for `ps2-us` (retail and undub), `ps2-jp`, `3ds-us` and `3ds-eu`: prepared from the owner's image and run to the title screen (`docs/platforms.md`, "Prepare findings"). `3ds-jp` builds but its title screen was not reached, so it stays `analysis` and the launcher asks before building it.
 - `--sdl fetch` needs network and CMake's FetchContent; the SDL3 of the 3DS runner must be installed.
