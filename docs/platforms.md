@@ -364,6 +364,20 @@ The host runs are the title's own pace, not what the backend can do: 90 display 
 
 Confirmed by the user: nothing. Verified by me: the runs and the tests above. Never tested: see "Only on paper or untried".
 
+## M12 findings (PS2: speed, `--script`, input scripts; `ps2recomp` PR #36)
+
+**Profile** (US, deterministic clock, `perf`, whole run 0-300 s guest, before): GS rasteriser about 51 % of samples (`pixel` 27 %, `draw_triangle` 16 %, texture fetch/sample 7 %), VU1 interpreter about 29 %, the game's own DMA-wait spin loop (`0x1a4430`) 4 %, mutex locking (a lock per GS register write) 5 %; IOP CPU, IPU, SPU2 and the rest of the generated EE code each under 1 %. Everything ran on one thread (the GS drew in step on the EE thread). A capture of the GS ops of guest 245-280 s replays in 13.8 s of CPU, so that window was far less GS-bound than the title and movie.
+
+**Changes** (all output-identical): the GIF parses the stream on the submitting thread and a worker draws (SIGNAL/FINISH/LABEL take effect at once, anything that reads local memory drains first, so the program sees what it saw with the GS in step; `--gs-sync` restores that); triangles are batched and drawn in 16-row bands on the thread pool, each band in kick order (a texture that overlaps the buffers being drawn is drawn in order, unbatched); one lock per batch of register writes; VU1 lane maths templated per instruction, decoded-pair cache, inline hot lower ops, `fpu::out` without libm. Checked by GS and VU1 replays of captured streams (equal hashes: 41.5 M GS ops, 29 512 VU1 runs; VU1 replay 5.5 s to 3.7 s), by new unit tests (pipelined = synchronous, banded = immediate, `fpu::out` against the old formula) and by `--hash-at` at 100/150/200/250/300 s: RAM and GS hashes equal to main's.
+
+**Speed** (window 200-300 s guest, shared machine, load average 6-14, so wall times move): main 278, 339, 346 s; pipelined GS with banded triangles about 110 s (112.8, 109), i.e. 2.5-3.2x. The last VU1 changes were not timed over the window. The target of 3x is not reliably met: the EE thread is now the limit (100 % busy, about 75 % of it the VU1 interpreter at about 16 ns per VU cycle; the GS thread is 63 % busy; the spin loop is about 11 % of EE time and cannot be skipped without changing guest timing).
+
+**`--script`** (runner, same format as the 3DS runner: `press`, `stick`, `rstick`, `every P until E`, seconds or `300f`). Scripts: `config/ps2-input/new-game.txt` (START at 60 s skips the movie, confirm taps every 4 s answer New Game, the caption and the cutscenes) and `walk.txt` (repeating d-pad cycles down / right / down, so a hold cut short by a map load is repeated). Run with `--script new-game.txt --script walk.txt` on the US retail disc: Luke is under control in the bedroom at about 330 s and the courtyard of the Fabre mansion is on screen by 380 s (screenshot looked at, none committed); the 600 s guest run took 12 min of wall time on this machine, 400 s guest 5.7 min. Not run on JP or undub with these files (JP confirms with circle).
+
+**Window, `--realtime`** (SDL2 fetched with `-DPS2RT_FETCH_SDL=ON`; X11): a window opens, but the same scripted run is still in the bedroom at 420 s, where the deterministic run was in the courtyard at 380 s: the machine is slower than real time (loads and busy scenes), so it is not playable. No fps counter exists; I did not measure it. What blocks it: the EE thread (VU1 interpreter) as above, map and movie loads, the software rasteriser on busy scenes. Audio, controller and keyboard were not tried.
+
+Confirmed by the user: nothing. Verified by me: the above on the US retail ISO; full `ps2recomp` ctest (39 of 39, run once). Never tested: JP/undub with these scripts, audio, controller, CONTINUE, battle, Windows speed.
+
 ## Order of work
 
 1. PS2 US (`ps2-us`): find why the CEI sound slot never completes (see M1 findings), then the first GS draw. Reference: PCSX2.
