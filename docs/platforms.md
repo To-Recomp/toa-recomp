@@ -315,7 +315,7 @@ Observed (headless, deterministic clock, screenshots looked at by me, none commi
 
 Scripted input of these runs (deterministic: the inputs are guest times): START at 60 s, confirm at 100 s, confirm every 4 s from 197 s, d-pad holds from 250 s. The staircase frame did not move after the map load because the d-pad hold ended while the map was loading; I did not script further, so **the first town (Baticul) frame was not reached** (it needs the mansion hall, the stairs and the entrance, several minutes of play). No feature gap showed up on the way (no VM/SCENANA error, no unimplemented-instruction fault, no DMA/IPU errors, 0 IPU decode errors); the FPU/MMI audit was not done beyond what the code reached.
 
-Confirmed by the user: nothing. Verified by me: the above on the three ISOs; `ps2recomp` unit tests (`ps2rt_vu1_tests`) and the PR #29 CI (Linux, Windows MSVC, DCO) green; full ctest: see the PR description. Never tested: audio output, a window, CONTINUE, battle, the first town, a run past 600 s.
+Confirmed by the user: nothing. Verified by me: the above on the three ISOs; `ps2recomp` unit tests (`ps2rt_vu1_tests`) and the PR #29 CI (Linux, Windows MSVC, DCO) green; full `ps2recomp` ctest on main after the merge (93a8ec7): 38 of 38 passed (run once, locally). Never tested: audio output, a window, CONTINUE, battle, the first town, a run past 600 s.
 
 ## Order of work
 
