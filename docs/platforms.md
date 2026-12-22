@@ -203,6 +203,25 @@ Timing: the title appears 95 to 130 s after the start on an idle machine and lat
 
 Confirmed by the user: nothing. Verified by me: the items above, US retail, JP retail and undub ISOs, headless; `ps2recomp` ctest on `main` after the fix: 37 of 37 passed (full run, once). Never tested: audio output, controller, the SDL window, CONTINUE, anything past the first map load, a run with a window.
 
+## M7 findings (3DS, `tools/arm11` PR #17)
+
+**The black top screen was two faults, both in the model; the field renders now.** Found with per-reason GPU counters (exit summary and every screenshot print `gpu fate`; `--gpu-draws`, `--gpu-dump-dir`, `--trap-invalid`, `--peek *ADDR+OFF` are in the tools README).
+
+1. **`cfg:u` block `0x00050005` is the stereo display settings** (3dbrew "Config Savegame": 32 bytes of floats, screen height 46.08 mm at +0xC), not the sound output mode (that is `0x00070001`). The title builds its stereo camera from it and divides by the height; with 4 zero bytes every vertex of a 3D scene had a NaN y: of 194 M triangles in a field run 194 M were "non-finite" (the earlier "715k draws, 257k triangles" was this). Found by tracing the NaN to the uniform upload, then the first invalid VFP operation (`0x3db850`, the stereo camera) back to the block.
+2. **Stale render-target cache.** The GPU model kept the decoded colour and depth buffers between command lists and wrote them back; the title clears depth with a GX memory fill between two draws of the same scene, so the next draw ran against the old depth (it showed only where it was nearer: straight-edged slivers) and the stale copy overwrote the cleared memory. Fills, transfers, copies and DMA now drop an overlapping cached target. Found by dumping the render target after every draw of a frame (the first pass of a frame was a complete bedroom, the second a wedge).
+
+Observed (US, screenshots looked at by me): after New Game, prologue movie, caption, the field state shows Luke in his bedroom on the top screen (3D, textured, lit); the title also draws a 3D background now. Frames take about 100-150 ms in the software renderer (about 70 draws, 1-2 M fragments per frame), so the game runs at 7-10 fps; timing of presses shifts accordingly (New Game at about 100 s, caption at about 200 s, bedroom at about 330 s with A presses every 15 s). Some later screenshots are black (fades/transitions; not followed).
+
+**Bottom screen at the title is the game's own doing.** Every frame draws four things on the bottom target: a clear, a brown quad (0.49, 0.35, 0.20, alpha 1), the parchment texture, then an untextured quad with vertex colour (0, 0, 0, 255/255) blended source-alpha, i.e. opaque black over everything, nothing after it. The vertex attributes arrive as bytes (255) that the vertex shader scales by 1/255; the blend, texenv and attribute decode are the same code that draws the parchment correctly. After New Game the black quad is no longer issued (clear, brown, parchment only). So the black is a cover the game draws deliberately in the title/movie states (whether a real console shows the same cannot be checked here; no reference emulator available) [INFERENCE: intended].
+
+**JP** (own build, `--press start` every 8 s from 14 s): movie, prologue movie and the caption screen (Japanese and English text) by 150 s, no fault; the field was not waited for. EU shares the US build.
+
+New feature note: the field draws ask for **fog** (`not implemented: fog`, about 4.4 M fragments in 150 s JP); fragment lighting and procedural textures were not asked for in these runs.
+
+Next blockers: the black frames after the bedroom (a fade or a wait: not investigated; the main thread waits on the render thread's GX calls, threads show no deadlock), fog, speed of the software renderer (the game is paced by it), **controls in the field not tried** (`--press` D-pad/A exists; hid circle pad data is neutral, no touch data) and audio output (still no sink).
+
+Confirmed by the user: nothing. Verified by me: the above on US and JP, `ctest` subsets (hle, pica, invalid_op) and CI of PR #17. Never tested: walking, EU separately, saving.
+
 ## Order of work
 
 1. PS2 US (`ps2-us`): find why the CEI sound slot never completes (see M1 findings), then the first GS draw. Reference: PCSX2.
