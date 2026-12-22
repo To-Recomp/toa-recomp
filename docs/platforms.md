@@ -289,6 +289,34 @@ Not reached: a save point (the title still never asked for `FormatSaveData` or a
 
 Confirmed by the user: nothing. Verified by me: `ctest` (`arm11_aac`, `arm11_dsp`, the rest of the suite is CI's: green on PR #21), the two runs above, the dump against FFmpeg. Never tested: EU/JP with AAC, saving, sound on a real device.
 
+## M11 findings (PS2: VU1 timing, the caption, first rooms; US, JP, undub)
+
+**Title background facets: cause and fix (`ps2recomp` PR #29, tests `tests/vu1_cases_e.hpp`).** The M7 suspicion (micro mode has no vf interlock) was wrong: the VU1 does stall on a vf register that is still in flight, and PCSX2's VU interpreter models exactly that, per lane. Our model stalled too, but too much and in places too little, and flag/Q results are not interlocked, so the clip microcode, which reads flags a fixed number of cycles after the instruction, saw them at the wrong cycle. Differences found by reading PCSX2's interpreter (behaviour, not its code) against ours:
+
+1. The accumulator is forwarded inside the FMAC: `MULA`, `MADDA`, `MADD` issue in consecutive cycles. We stalled 4 cycles on ACC (every matrix multiply was about 12 cycles too long).
+2. vf stalls are per lane (a reader of `.y` does not wait for a writer of `.x`).
+3. Loads (`LQ`, `LQI`, `LQD`) have the same 4 cycle latency as every vf result; we had none.
+4. DIV/SQRT/RSQRT bring the D and I status bits with Q (7/13 cycles), not at issue.
+5. `WAITP` and a following EFU instruction are released one cycle before P changes.
+6. A branch right after an integer write to the register it tests reads the register as it was before (a chain of writes keeps the value from before the first); a branch waits 4 cycles for an `ILW`/`ILWR` result.
+7. When both halves of a pair write the same vf register (or both the clip flag) the lower half is dropped.
+
+Each case has a hand-worked test (a DIV started at cycle c0 gives Q to instructions at c0+7: two `ADDq` probes at c0+6 and c0+7 pin the issue cycle of what came before to the cycle); all eight fail on the old model. Pinned to the wrong model: `test_calls` (an `IBLTZ` directly after the `IADDI` that sets its register: now sees the old value, so a NOP was added). Not modelled: XGKICK reads VU memory at once (the GIF reads it over the following cycles on hardware); the EFU latencies are PCSX2's; the functions use libm, not the VU's polynomials.
+
+**The caption** ("Baticul, the Capital of Light", `map/cap_i06_05.pkb`): the game was not hung. It waits for a confirm press (`--press cross 197 0.25` ends it, the first scene is on screen at 205 s); the earlier runs never pressed after START and A. The frame loop is GS-bound (about 12 000 triangles per frame, host rasteriser), which is why the guest clock is slow (about 2.5 s of wall time per second of guest time in the room) and why the main thread's time profile is almost entirely in the DMA queue wait (0x1a39xx, 0x1a4540), not a stall of the main thread.
+
+Observed (headless, deterministic clock, screenshots looked at by me, none committed):
+
+| Release | Furthest state |
+| --- | --- |
+| `ps2-us` retail | title (logo, NEW GAME/CONTINUE/CONFIG, background clean), opening movie, New Game, second movie, caption, Luke's bedroom as a cutscene, then the room under control (the d-pad walks Luke; an `Exit` prompt at the door), then the map `map/cap_t05.pkb`: the top of the staircase of the mansion (camera behind the banister). No errors or `not the start of a recompiled function` in the log. 580 s run. |
+| `ps2-jp` retail | the same path: title, movie, bedroom cutscene, room under control (330 s run; confirm is circle, both buttons were pressed). |
+| `ps2-us` undub | the same path with the English subtitles over the Japanese movie (330 s run). |
+
+Scripted input of these runs (deterministic: the inputs are guest times): START at 60 s, confirm at 100 s, confirm every 4 s from 197 s, d-pad holds from 250 s. The staircase frame did not move after the map load because the d-pad hold ended while the map was loading; I did not script further, so **the first town (Baticul) frame was not reached** (it needs the mansion hall, the stairs and the entrance, several minutes of play). No feature gap showed up on the way (no VM/SCENANA error, no unimplemented-instruction fault, no DMA/IPU errors, 0 IPU decode errors); the FPU/MMI audit was not done beyond what the code reached.
+
+Confirmed by the user: nothing. Verified by me: the above on the three ISOs; `ps2recomp` unit tests (`ps2rt_vu1_tests`) and the PR #29 CI (Linux, Windows MSVC, DCO) green; full `ps2recomp` ctest on main after the merge (93a8ec7): 38 of 38 passed (run once, locally). Never tested: audio output, a window, CONTINUE, battle, the first town, a run past 600 s.
+
 ## Order of work
 
 1. PS2 US (`ps2-us`): find why the CEI sound slot never completes (see M1 findings), then the first GS draw. Reference: PCSX2.
@@ -302,8 +330,8 @@ No recompiled program has run. `prepare` and the runtime wiring do not exist; fo
 ## M7 findings (PS2, `ps2-us`)
 
 - Second movie (`AS_002.SFD`, TO7MOV.CVM): the CD reads and the Sofdec ES buffer were correct; the DMA ch4 chain started at stale tags because `ps2recomp` overwrote D4_MADR/D4_TADR with the previous transfer's end position on every IPU activity (fixed in ps2recomp PR `feat/toa-scene`). The movie then plays and New Game continues to the location caption "Baticul, the Capital of Light" (screenshots looked at, deterministic run, START at 60 s, A at 100 s).
-- After the caption the run stays on it until 260 s (frame loop running, no scene): not investigated.
-- Title background black facets: the triangles are missing from the GS stream (no triangle covers those pixels); the VU1 clip microcode (guard band at -5/+517) emits them. VU1 with flag/Q latency 0 is much worse, so latencies are needed. Suspect: the clipper reads `vf07.x` one cycle after `FTOI4` writes `vf07`, which only makes sense if micro-mode FMAC reads see the old value (no interlock). An experiment with no interlock was not completed [INFERENCE, unverified].
+- After the caption the run stays on it until 260 s (frame loop running, no scene): it waits for a confirm press (see M11).
+- Title background black facets: fixed by the VU1 timing model (see M11); the no-interlock suspicion recorded here was wrong.
 - JP and undub: not run. Full ps2recomp ctest: not run (only `ps2rt_ipu_tests`).
 
 ## 3DS: DSP, GPU and the first frame (tools PR #10)
