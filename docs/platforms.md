@@ -173,6 +173,18 @@ Cause of the hang, partly found: in 3 of 4 runs a hardware watchpoint on the tre
 
 Confirmed by the user: nothing. Verified by me: the items above on the USA Redump ISO and (JP, partly) the JP ISO, headless; ps2recomp unit tests for these items pass and the PR's Linux and Windows MSVC CI were green (I did not run the full ctest locally). Never tested: the undub, audio, controller, SDL window.
 
+## M5 findings (3DS, `tools/arm11` PR #16)
+
+Observed (US cartridge; `3ds-run --lenient`, generated with default `-O1` and no `--track-pc`; screenshots looked at by me, none committed):
+
+- **Audio queue growth and the movie-demuxer heap exhaustion: fixed.** The DSP model had three faults, all against what the title does: a play position that came with an embedded buffer rewound the buffer being played (the source played four times what it was handed while the queue kept growing); buffers were played in order of arrival, not of id (the title hands the embedded buffer and the four slots over in different frames and tracks its queue by ids: an id it does not know means "everything queued is finished", after which it hands over more and more); an empty source stayed enabled. The deeper cause of the stalls that start the runaway: the GPU model draws a command list under the lock all services share and the sending thread kept the application core, so the audio frames and the title's audio thread waited 100-200 ms at a time. The DSP now has its own lock and the core is free during `SendSyncRequest`. Result: 332 s without input, the opening movie plays scene after scene, no guest fault, source queue 5 buffers, rate 1.467 for the whole run (before: queue 7 to 170 in 16 s, fault at 16-25 s in 3 of 4 runs).
+- **Bottom screen**: not a rendering fault. Every frame the title draws the parchment background and then an opaque black quad (vertex alpha 255 written by the game) over it; the parchment shows up as soon as the game state changes (after New Game, at the first caption screen, the bottom screen is the parchment, later with an "Open Menu" button). At the title the black cover is the game's own doing; why (design, or a fade that waits for something) is not known.
+- **New Game** (A at the title, about 30 s after START): the prologue movie plays to its end without a fault (it faulted at about 20 s before), then a caption screen ("Baticul, the Capital of Light ...", text readable), then after two more A presses the field state: the bottom screen shows the parchment and "Open Menu"; the **top screen stays black** from there (checked for 100 s). The GPU model logs no unimplemented feature in that state (715 000 draws, 532 M vertices but only 257 000 triangles reach the rasterizer): next blocker, not investigated.
+- **Save data**: `OpenArchive SaveData` x3 at boot (answered "not formatted"); `FormatSaveData` or any save file request was never seen up to the field state, so no save flow was added.
+- **EU** (`--rom` of the EU cartridge, the US build, same `.code` hash): title (New Game / Continue / Config) at 45 s with START at 14 s, no fault in 50 s. **JP** (separate build, generated and compiled once): the opening movie plays (45 s screenshot looked at), no fault in 50 s; the title was not reached in that window (START at 14 s did not skip the movie; not repeated).
+
+Never tested: JP beyond 50 s, anything past the field state, audio output (still no sink), the save flow, a test for the application core being free during a service call (no blocking service to drive it).
+
 ## Order of work
 
 1. PS2 US (`ps2-us`): find why the CEI sound slot never completes (see M1 findings), then the first GS draw. Reference: PCSX2.
