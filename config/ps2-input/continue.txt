@@ -1,0 +1,11 @@
+# Timings recorded from a hand-driven run, NOT yet replayed as a script.
+# From a cold start on a memory card that holds a save in slot 1: START skips the opening movie, then the title (its menu is on screen from about 68 s; with a save on the
+# card the cursor starts on Continue). Confirm opens the Load list
+# ("Checking memory card"), confirm picks slot 1, "Load selected game file?" defaults to No (up, then confirm), "Load complete!", confirm
+# returns to the game: Luke is back where the save was made. Confirm is cross; on JP it is circle (see continue-jp.txt).
+press start 60 0.3
+press cross 96.30 0.67
+press cross 106.01 0.19
+press up 112.81 0.12
+press cross 114.58 0.17
+press cross 138.32 0.23
