@@ -330,11 +330,39 @@ Field scene, same scripted input (`new-game.txt`, bedroom, window 400-460 s of w
 
 **Generated code `-O0`/`-O1`/`-O2`**: `-O0` and `-O2` builds were *not* measured (out of time); at `-O1` the ARM11 code is under 0.5 % of the CPU time in the field scene, so the optimisation level does not decide fps; `-O1` compiles the whole title in 1.5 to 2.5 minutes (`-j2` to `-j3`, ccache warm or not).
 
-**Host GPU backend**: proposal only, [ADR 0006](https://github.com/To-Recomp/tools/blob/main/docs/adr/0006-host-gpu-backend.md) (OpenGL 3.3 first, shader translation to GLSL, TEV in generated fragment shaders, surfaces cached against guest memory with lazy write-back, software model kept as reference and fallback).
+**Host GPU backend**: proposal only at the time of M10 (built in M12 below), [ADR 0006](https://github.com/To-Recomp/tools/blob/main/docs/adr/0006-host-gpu-backend.md) (OpenGL 3.3 first, shader translation to GLSL, TEV in generated fragment shaders, surfaces cached against guest memory with lazy write-back, software model kept as reference and fallback).
 
 **Remaining blockers**: speed is still 10-20 fps (the title wants 30), so scripted runs take 5 minutes to reach the bedroom; no save point found (the title still never asked for `FormatSaveData`); the terrace and further areas only glanced at; fragment lighting and procedural textures not asked for so far; no real window/sound device tested.
 
 Confirmed by the user: nothing. Verified by me: the runs above, `ctest` subsets (frontend, pica_*, hle, dsp, aac, host_*), CI of PR #22 (green, merged). Never tested: EU/JP with these changes, saving, a real display.
+
+## M12 findings (3DS, `tools/arm11` PR #23: the host GPU backend)
+
+**What was built.** `3ds-run --gpu gl` runs the PICA200 on OpenGL 3.3 core through SDL3 ([ADR 0006](https://github.com/To-Recomp/tools/blob/main/docs/adr/0006-host-gpu-backend.md), section "Implementation"): vertex programs translated to GLSL, the fragment pipeline generated per combination of combiner stages, render targets as host textures bound to guest addresses and written back to memory only when something reads them, display transfers and the window presentation on the host, the software model as the reference and as the fallback for what the host path cannot draw. `--gpu software` (the default) is unchanged: `test_pica_scenes` gives the same hashes as before. New debugging aids: `--gpu-compare DIR` (the host backend as a shadow beside the software model on the real title, LCD images compared after every display transfer) and `--window-screenshot N FILE`.
+
+**What the title uses** (the `gl:` line of the exit summary counts the features of the draws of a 462 s US run, 1.6 M draws, up to the bedroom): triangle strips (1.54 M draws; lists 68 k; **no fans**), table fog (1.30 M), alpha test (454 k), blending (all), scissor (all), face culling (533 k), depth test (1.36 M), bilinear textures (1.24 M), mipmaps (1.04 M), texture formats RGBA8 (26 k), ETC1 (166 k) and ETC1A4 (1.23 M), five combiner stages in every draw. **Not used in this run**: stencil, logic operations, the w-buffer, geometry shaders (every draw took the host path: 0 left to the software model), fragment lighting, procedural textures. Only the screenshots made the host backend write surfaces back (4 write-backs in 462 s).
+
+**Speed** (US, `--window 1` on the Wayland session, `new-game.txt`, the frame count between 400 s and 460 s of wall clock; frames = display transfers / 2; machine shared with other jobs; load average at the start of each run in brackets):
+
+| | run 1 | run 2 | run 3 |
+|---|---|---|---|
+| software | 33.7 fps (14.0) | 37.1 fps (4.3) | 34.9 fps (3.6) |
+| host GPU (OpenGL) | 45.0 fps (12.8) | 45.0 fps (9.5) | 45.0 fps (12.0) |
+
+The host runs are the title's own pace, not what the backend can do: 90 display transfers per second in all three runs (the same command list counts to the unit). The CPU time of the process (all threads) between 400 s and 460 s, one run each: software 195 s (3.3 cores busy; about 105 ms per frame), host 12.0 s (0.2 core; about 4.4 ms per frame), i.e. 24 times less CPU per frame (load average 14 and 6). The software numbers are higher than M10's 10-20 fps because the machine was less loaded in these runs and the model has the M10 speed-ups; they are not comparable with M10's.
+
+**Quality, measured**:
+- the window as shown at 430 s of each run (same game state, Luke idle in the bedroom, both screens in the 400x480 window), software against host: 86.2 % of the pixels equal, 99.2 % within 2 levels, 99.82 % within 8, 0.18 % (350 of 192 000 pixels, edges of triangles; the largest difference 144) beyond; two software runs against each other: 99.93 % equal. I looked at both: the same picture.
+- `--gpu-compare` on the real title (the software model draws, the host backend draws beside it, every display transfer compared byte for byte): US, 420 s through the title screen, the opening movie, the prologue movie, the bedroom (24 067 transfers, 6.5 GB): 92.31 % of the bytes equal, 7.23 % within 2, 0.36 % within 8, 0.096 % further off (the worst frame: 2 759 of 288 000 bytes); the differences are the edges of triangles and the rounding of bilinear filters. EU (the same code as US) 75 s: 95.11 % equal, 0.012 % further off; JP 75 s: 94.58 % equal, 0.010 % further off.
+- tests (`tools/arm11`): flat primitives, clears, logic operations, fog (linear and table), scissor, culling and the w-buffer byte for byte; bilinear textures within 1 level on every pixel; nearest textures 99.5 % within 2; blending within 2 levels; 16 random scenes of every feature 99.7 % bytes equal; every vertex instruction family and control structure of the translator against the interpreter on random inputs.
+
+**What ran on real OpenGL, what did not.** Ran: all the GL tests (`arm11_pica_gl`, `arm11_window_gl`, `arm11_host_hle_gsp`) on Mesa 26.3.2 radeonsi (an AMD iGPU through offscreen EGL, SDL's offscreen video driver) and on Mesa llvmpipe; `3ds-run --gpu gl` headless on US, EU (US build) and JP for 40 to 462 s; six windowed runs (3 software, 3 host) and one more pair for the CPU time on a Wayland compositor with a discrete AMD GPU; the shadow comparisons above. Only on paper or untried: other GPU vendors and drivers, an X11 window, Windows and macOS, OpenGL ES, the stencil / logic-operation / w-buffer / geometry-shader paths on the real title (they ran in the synthetic tests and in the random scenes only), EU and JP beyond the title and the prologue movie, the CPU/GPU overlap of an asynchronous queue (not built), upscaling, Vulkan, fragment lighting and procedural textures (not implemented, as in the software model). CI (`ubuntu-latest`) has no SDL3, so it does not run the GL tests.
+
+**Found on the way**: a `glUniform4i` on an `ivec2` made every display transfer an `INVALID_OPERATION` that only the next draw reported (the movie turned black); two numberings of the colour formats (framebuffer register and transfer flags swap RGB565 and RGB5A1); alpha test functions "never" and "always"; the software model's triangle fan draws a bogus first triangle (not used by the title; left as it is).
+
+**Default**: `--gpu software` is still the default. The host path needs an OpenGL 3.3 context and `--gpu gl` without one is an error; the criterion in the task (the host path matches the reference on the test scenes within a documented tolerance) is met, so switching the default is a one-line change that is left to the owner after seeing the window.
+
+Confirmed by the user: nothing. Verified by me: the runs and the tests above. Never tested: see "Only on paper or untried".
 
 ## Order of work
 
