@@ -1,0 +1,6 @@
+# Tales of the Abyss, Nintendo 3DS (US, EU, JP): input for `3ds-run --script`, from the first boot to control of Luke in his bedroom.
+# No game bytes here, only button presses. Times are seconds of wall clock since the start of the run: on the machine this was written on
+# (after the GPU speed-up of docs/platforms.md M10) the bedroom is reached at about 290 s. START skips the logo and movies and picks "New Game",
+# A then answers the prompts and the caption; extra taps are harmless.
+press START 14 0.3 every 8 until 100
+press A 100 0.3 every 15 until 280
