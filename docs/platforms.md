@@ -390,6 +390,32 @@ Implemented (tests in the PR): the host-directory save archive per 3dbrew/Citra:
 
 Confirmed by the user: nothing. Verified by me: the above on US (GL backend); ctest hle/frontend/container/host_hle_gsp. Never tested: JP and EU save/load (same build as US for EU; JP is a different build: not run), the software backend for the save flow, other save slots, overwriting a save, a save past the capacity, a real window.
 
+## M13 findings (PS2: VU1 engine, GS host backend, spin skip; `ps2recomp` PR #42)
+
+**Measured first.** Captures of the US scripted run (`game_run --capture-vu1 / --capture-gs`, replayed with `ps2-replay`; none committed) show that the courtyard walk is not GS- or VU1-bound in the windows looked at: 8000 VU1 runs at 380 s cost 0.34 s (3 % of the EE thread, 650 runs/s; M12's 29 % was the title and cut scenes), and 6 M GS ops (about 5 s of guest time) take 1.3 s in the software rasterizer. The whole run draws 204 M primitives / 17 G pixels in 392 s, 83 % of them one state: strips, CT32 frame, **Z16S** depth, T8/T4 CLUT texture, STQ, bilinear, alpha test A>=1 with AFAIL=FB_ONLY, blend `(Cs-Cd)*As+Cd`, fog, FBA.
+
+**VU1** ([ADR 0004](https://github.com/To-Recomp/ps2recomp/blob/main/docs/adr/0004-vu1-engine-and-translation.md)): SSE2 routines for the FMAC instructions (double-precision arithmetic as before, bit-exact), lazily applied flag pipeline, more decoded lower ops. 21.4 to 16.7 ns per VU cycle (22 %). Equality: 70 000 random microprograms against the frozen old interpreter, 8000 captured game runs (reference, new engine and recorded hashes equal), full-game `--hash-at` at 100/200/300 s equal. A translator (AOT at `prepare`: the programs sit in CVM data in several places and the timing model forces dynamic checks anyway; or a JIT) was evaluated and rejected: the VU1 is 3 % in the measured scene.
+
+**Idle skip** (`spin_poll`, generator marks loops with no store/call/trap; the runtime skips the passes of a time slice once a pass leaves the registers unchanged and charges the budget exactly). The wait in `f_001a4430` is such a loop (it polls two gp-relative words the DMA interrupt handler writes). Result: the picture and all hashes equal up to 392 s, **but the memory hash at 400 s differs** (`de5e6d22e43f92b7` against `7c26314f84f85b3c`; the GS hash at 400 s is equal; bisected: the VU1 changes are not the cause, the skip is; cause not found), so it is **off by default** (`PS2RT_SPIN=1` enables it); the difference is not explained.
+
+**GS backend** ([ADR 0005](https://github.com/To-Recomp/ps2recomp/blob/main/docs/adr/0005-gs-host-backend.md)): `GsBackend` interface, software reference, OpenGL 3.3 core backend through surfaceless EGL (page-granular surfaces over GS memory, lazy write-back, texture cache, CLUT expanded at decode, blends in fixed function or in the shader against a frame copy), `--gs software|gl`, `--gs-compare`, `ps2-replay gs --compare`. Tests `ps2rt_gs_gl_tests` (flat, strips, sprites, depth, nearest textures byte for byte or within 0.03 %, bilinear/blend/fog within a few levels). Picture agreement on captured windows (bytes equal / within 2 / within 8 / further): title 78/11/6/5 %, movie 100 % (hash equal), bedroom 96/2/0.4/0.9 %, courtyard 88/9/2/0.9 %.
+
+**Speed, scripted US run to 400 s guest, headless, deterministic clock, machine shared (load average 6 to 10 at the start of each run); wall seconds and process CPU (user) seconds:**
+
+| | run 1 | run 2 | run 3 |
+|---|---|---|---|
+| before (main), software | 401 / 1090 (run 1), 425 / 1088 (run 2) | | |
+| software GS, SSE2 VU1, spin skip on | 339 / 950 (load 6.4) | 402 / 1004 (6.6) | 381 / 1013 (8.3) |
+| `--gs gl`, same | 417 / 582 (8.6) | 473 / 644 (9.7) | 419 / 574 (9.9) |
+
+Wall seconds per 100 s of guest time (software GS, three runs): 50-75, 81-94, 122-136; `--gs gl`: 45-49, 71-99, 151-180. So the host backend uses about 40 % less CPU and is as fast or faster in the first 300 s but **slower in the courtyard** (GS thread: texture decode of T8 pages the host drew into, write-backs of pages shared with other surfaces, refused primitives); in guest frames per wall second the walk runs at 0.9 to 1.2 (software) and 0.8 to 1.0 (gl) times real time, i.e. **still not real time**. The software numbers are better than before mostly by the VU1 and by less load: I did not isolate the spin skip's share (it is the one change that alters a hash). `PS2RT_SPIN` is off in the table's "before" and on in "software" (the three software runs have the spin skip on; their 400 s memory hash is `de5e6d22e43f92b7`); a rerun with it off was only done once for the hashes (345 s, 954 s user).
+
+**What ran on real OpenGL, what did not.** Real: Mesa 26.3.2 radeonsi (iGPU, surfaceless EGL) for all runs above and the tests, Mesa llvmpipe for the tests. Never tried: other vendors, Windows/macOS (the backend is Linux/BSD EGL only), a window (the SDL frontend still reads the frame through GS memory), the backend with the opening movie's window.
+
+**Remaining blockers to real time**: the EE thread (generated code plus the VU1) and the kernel's time-slice structure, the GS host backend's texture decoding and write-backs in scenes that render into memory shared with other buffers, 32-bit Z precision, refused primitive kinds (lines, points, DATE), IOP and movie loads. The 400 s memory hash difference of the spin skip is unexplained.
+
+Confirmed by the user: nothing. Verified by me: the numbers above, `ps2recomp` ctest 42 of 42 (run once, locally), tests above on radeonsi and llvmpipe. Never tested: JP, undub, audio, controller, windowed GL.
+
 ## Order of work
 
 1. PS2 US (`ps2-us`): find why the CEI sound slot never completes (see M1 findings), then the first GS draw. Reference: PCSX2.
