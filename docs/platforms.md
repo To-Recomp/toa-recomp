@@ -159,6 +159,20 @@ Observed (US cartridge, generated with `--track-pc`, `-O0`, `3ds-run --lenient`,
 
 Never tested: JP, EU, name entry or any in-game screen, FormatSaveData flow, audio output.
 
+## M4 findings (PS2, `ps2-us`; JP partly)
+
+Generic fixes in `ps2recomp` (PR #12, tests included):
+
+1. **Movie picture**: the "interlace combing" was not interlace. BDEC delivered the six blocks in coding order; hardware (and PCSX2) gives luma as a 16x16 raster, field-interleaved when DT is set. Sofdec's motion compensation reads that raster, so every macroblock showed as 8-pixel stripes. The GS output (INT with frame reading, full 448-line frame) was already right; no change there.
+2. **Movie speed**: Sofdec polls the scratchpad DMA's STR bit for every block it moves. STR cleared only at the kernel's next device tick (and after the GS had drawn the GIF queue); scratchpad DMA now completes when started and only GIF-feeding channels wait for the GS. The opening movie (about 150 s) now plays at about real time (it took more than 260 s).
+3. **IPU ECD**: after a decoding command SCD is a `00 00 01` start code (sequence end code included), ECD a non-zero non-start-code value (PCSX2). ECD for `0xB7` made Sofdec log a decode error at the end of the movie.
+
+Observed (US retail, headless, screenshots checked by me): the movie is clean (character shots, ship, clouds) and ends by itself at about 167 s; START via `--press start 45 0.3` skips it. Then `Main Setup`, `setup mapfile name -> [map/title.pkb]`, `sound_setup_map(-1)`, three CD reads, and the main thread spins forever in a search of the resource tree (`npc/luk01.npc`, root of the tree at `0x5e5400`). **No title screen or menu frame (black screen); nothing reached by poke.** JP: the same sequence (`title.pkb`, `sound_setup_map`) in a 225 s run, main thread running; undub: not run.
+
+Cause of the hang, partly found: in 3 of 4 runs a hardware watchpoint on the tree's root shows the main thread's script interpreter (`f_00224364`, a very large function split by the analysis) storing a float 0.0 into the tree object (`0x5e5404`), i.e. a script variable reference that points at the resource-pack object `npc/motion.pkf`; the tree is left with root 0 but a stale begin pointer and the next search never ends. Not every run hangs there: another run spun in a list walk (`0x1674a0`, intrusive list with a cycle). It depends on timing [INFERENCE: a race or a wrong value in the script data; not the thread kernel's EIE handling, which cannot matter here]. Next step: find where the interpreter takes that reference (the operand is popped from the script VM stack, `f_002289d0`), or compare against PCSX2 with a savestate-free trace.
+
+Confirmed by the user: nothing. Verified by me: the items above on the USA Redump ISO and (JP, partly) the JP ISO, headless; ps2recomp unit tests for these items pass and the PR's Linux and Windows MSVC CI were green (I did not run the full ctest locally). Never tested: the undub, audio, controller, SDL window.
+
 ## Order of work
 
 1. PS2 US (`ps2-us`): find why the CEI sound slot never completes (see M1 findings), then the first GS draw. Reference: PCSX2.
