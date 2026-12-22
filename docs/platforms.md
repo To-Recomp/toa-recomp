@@ -222,6 +222,20 @@ Next blockers: the black frames after the bedroom (a fade or a wait: not investi
 
 Confirmed by the user: nothing. Verified by me: the above on US and JP, `ctest` subsets (hle, pica, invalid_op) and CI of PR #17. Never tested: walking, EU separately, saving.
 
+## M8 findings (3DS, `tools/arm11` PRs #18 and #19)
+
+Implemented (tests in the PRs): `hid:USER` shared memory per 3dbrew (pad, circle pad with the key bits 28-31, touch, accelerometer and gyroscope rings, five events, gyroscope coefficient and calibration); `3ds-run --stick/--touch` scripts and `--window` (SDL3: two screens, keyboard, game controller by button position, mouse touch; a controller never moves a pointer); GPU **fog** (linear and table, depth map output, Z flip); a DSP **audio mix** (PCM8, PCM16, ADPCM, linear resampling, stereo, mix 0 front gains) with `--wav FILE` and an SDL3 audio stream.
+
+Found and fixed with the new tools:
+
+- **Black and garbage frames: int64 overflow in the rasterizer.** A triangle with a vertex near w = 0 reaches coordinates of 1e12 pixels; the 28.4 fixed point edge functions overflowed (undefined behaviour), coverage was garbage and, with the new span loop, writes went out of the target (SIGSEGV within 20 s of a run). Triangles are now clipped to a guard band. This is also the likeliest cause of the black frames and the black wedge seen after the bedroom (the wedge was seen once, before the fix; the black frames did not come back in 780 s afterwards: [INFERENCE] that this was the cause).
+- **Stall after the bedroom scene (not solved).** Draws stop for good at about 330-400 s (counters identical afterwards, bedroom frame frozen, bottom screen "Open Menu"). Thread 7 (priority 0x18, created for processor 1) spins in a walk of a singly linked job list (`0x410660`: `r1 = [r1+0x14]` until 0) whose last node points to itself, i.e. a job was queued twice; r0 = r1 = the node, registers unchanged over several samples. First suspicion was that the system core thread starved its consumer on our single application core: threads for processor >= 1 now run beside the application core (test `arm11_host_syscore`), but the same stall happened afterwards, so that was not (the only) cause. Not found: who queues the node twice (candidates: a service answering differently from the console, an ordering assumption about the other thread, an instruction semantic).
+- **Scenes seen** (screenshots looked at, none committed): bedroom top screen from several camera angles with fog haze in the windows, Luke standing; bottom screen parchment with the "Open Menu" button once the field state is reached. Nothing past the bedroom: no walking, so touch and circle pad are untested against the game, and the title never asked for `FormatSaveData`, a save write or any save file (only `OpenArchive SaveData` x4, answered not formatted).
+- **Audio** (780 s run with `--wav`): 780 s of 32 728 Hz stereo, peak 22 380 of 32 767, RMS 988, 28 % of the 160-sample frames non-silent; measured only (levels and silence share), whether it sounds right was not judged. Filters, reverb/delay mixes and rear channels are not modelled.
+- **Speed**: `bench_pica` (synthetic 400x240 textured, fogged, blended quads, 30 draws): old rasterizer 34-39 ns per fragment, new 22-25 ns (random triangles: 43.9 -> 26.5 ns); output byte-identical on random scenes except one byte differing by 1 (log2 rounding). In the game the GPU model still took about 57 % of the wall time (176 s of draws in 330 s, then 328 s of 420 s): fps was not measured before/after on identical input (runs are timed by wall clock and the machine was shared); the draw rate in the bedroom scene stayed about 6-8 draws-lists/s.
+
+Confirmed by the user: nothing. Verified by me: ctest subsets (hle, pica, dsp, frontend, window, audio, host) and CI of PRs #18 and #19. Never tested: a real window and sound device (only the SDL dummy drivers), a gamepad, walking, saving, EU/JP with these changes.
+
 ## Order of work
 
 1. PS2 US (`ps2-us`): find why the CEI sound slot never completes (see M1 findings), then the first GS draw. Reference: PCSX2.
