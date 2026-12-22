@@ -136,3 +136,10 @@ Confirmed by the user: nothing. Verified by me: the items above on the USA Redum
 ## Not started
 
 No recompiled program has run. `prepare` and the runtime wiring do not exist; for the 3DS the front end exists (decoder, discovery) but code generation and the runtime do not.
+
+## M7 findings (PS2, `ps2-us`)
+
+- Second movie (`AS_002.SFD`, TO7MOV.CVM): the CD reads and the Sofdec ES buffer were correct; the DMA ch4 chain started at stale tags because `ps2recomp` overwrote D4_MADR/D4_TADR with the previous transfer's end position on every IPU activity (fixed in ps2recomp PR `feat/toa-scene`). The movie then plays and New Game continues to the location caption "Baticul, the Capital of Light" (screenshots looked at, deterministic run, START at 60 s, A at 100 s).
+- After the caption the run stays on it until 260 s (frame loop running, no scene): not investigated.
+- Title background black facets: the triangles are missing from the GS stream (no triangle covers those pixels); the VU1 clip microcode (guard band at -5/+517) emits them. VU1 with flag/Q latency 0 is much worse, so latencies are needed. Suspect: the clipper reads `vf07.x` one cycle after `FTOI4` writes `vf07`, which only makes sense if micro-mode FMAC reads see the old value (no interlock). An experiment with no interlock was not completed [INFERENCE, unverified].
+- JP and undub: not run. Full ps2recomp ctest: not run (only `ps2rt_ipu_tests`).
