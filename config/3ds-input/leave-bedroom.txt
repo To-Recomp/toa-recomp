@@ -1,0 +1,10 @@
+# Walks Luke out of his bedroom (use after new-game.txt: `--script new-game.txt --script leave-bedroom.txt`). The camera is fixed: right/left/up/down on the
+# circle pad are right/left/up/down on the top screen. The room is a round alcove with the bed at the top and the exit at the bottom of the screen, a little
+# right of the middle: a dog lies at the left and blocks the way down along the left wall, so go right first, then down until the prompt "A Exit" appears at the
+# bottom right of the top screen, then press A. The exit starts a short scene in the room (Luke "...", about 25 s) and then the next area (a stair
+# terrace seen through iron railings) with the menu button on the bottom screen.
+# Start after the bedroom is reached: an earlier start walks into the movie. Written for a bedroom reached at about 290 s.
+stick 156 0 300 2.5
+stick 0 -156 302.5 16
+press A 320 0.3 every 2 until 340
+press A 340 0.3 every 10 until 600
