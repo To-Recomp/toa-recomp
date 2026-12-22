@@ -1,0 +1,9 @@
+# Timings recorded from a hand-driven run, NOT yet replayed as a script.
+# After new-game.txt, walk.txt and to-save-point.txt (guest time 744 s, Luke on the save point, "Save" prompt on screen): save in slot 1 of an
+# empty slot ("Create a new game file?" defaults to No, up then confirm picks Yes), "Save complete!", then confirm to go back to the hall.
+# The times are guest times: "Checking memory card" takes the game about 20 s of its own time before the slot list shows.
+press cross 750.39 0.77
+press cross 776.04 0.17
+press up 783.05 0.12
+press cross 788.29 0.18
+press cross 827.25 0.21
