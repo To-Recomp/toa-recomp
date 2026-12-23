@@ -15,7 +15,7 @@ PRESS = re.compile(rf"^press (\w+) ({TIME}) ({TIME})(?: every ({TIME}) until ({T
 
 
 def events(path):
-    return [l.strip() for l in path.read_text().splitlines() if l.strip() and not l.lstrip().startswith("#")]
+    return [l.strip() for l in path.read_text(encoding="utf-8").splitlines() if l.strip() and not l.lstrip().startswith("#")]
 
 
 @pytest.mark.parametrize("path", sorted(DIR.glob("*.txt")), ids=lambda p: p.name)
