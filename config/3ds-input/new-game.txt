@@ -1,6 +1,6 @@
-# Tales of the Abyss, Nintendo 3DS (US, EU, JP): input for `3ds-run --script`, from the first boot to control of Luke in his bedroom.
-# No game bytes here, only button presses. Times are seconds of wall clock since the start of the run: on the machine this was written on
-# (after the GPU speed-up of docs/platforms.md M10) the bedroom is reached at about 290 s. START skips the logo and movies and picks "New Game",
-# A then answers the prompts and the caption; extra taps are harmless.
-press START 14 0.3 every 8 until 100
-press A 100 0.3 every 15 until 280
+# Tales of the Abyss, Nintendo 3DS (US, EU, JP): input for `3ds-run --script`, from the first boot to control of Luke in his bedroom. No game bytes here, only button presses.
+# Times are FRAMES (`Nf`: the title's GX display transfers, about 90 a second at full speed): the game is deterministic in them, a wall-clock script is not (the host's
+# load changes the pace by a factor of two). START (retried: a press before the title can take it is lost) skips the logos and the opening movie and then picks "New Game";
+# A answers the prompts and the caption. Luke is in control from about frame 17000.
+press START 1500f 27f every 600f until 9000f
+press A 9000f 27f every 1350f until 18000f

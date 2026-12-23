@@ -96,6 +96,6 @@ DIR/
 
 - **Windows was not run here.** The tests run on a Windows runner in CI (synthetic images, stand-in tools); the real pipeline (MSVC, Visual Studio generator, `.exe` runner names, `py -3` shims, the `taskkill` cancel path, `msvcrt` lock) is written for it but **not run on Windows hardware**. `ps2recomp` itself builds with MSVC in its own CI; compiling the 40 MB of generated C++ with MSVC is untested. The 3DS runtime is POSIX only, so `3ds-*` stops with exit 7 on Windows.
 - **Not bundled**: CMake, a compiler, SDL, Python. A release archive (not made here) must carry `toolkit/`, `tools/`, `config/`, `dumps.toml`, `packaging/` contents at its root.
-- `status` in `dumps.toml` is `alpha` for `ps2-us` (retail and undub), `ps2-jp`, `3ds-us` and `3ds-eu`: prepared from the owner's image and run to the title screen (`docs/platforms.md`, "Prepare findings"). `3ds-jp` builds but its title screen was not reached, so it stays `analysis` and the launcher asks before building it.
+- `status` in `dumps.toml` is `alpha` for `ps2-us` (retail and undub), `ps2-jp`, `3ds-us`, `3ds-jp` and `3ds-eu`: prepared from the owner's image and run to the title screen (`docs/platforms.md`, "Prepare findings" and M15).
 - `--sdl fetch` needs network and CMake's FetchContent; the SDL3 of the 3DS runner must be installed.
 - Audio, controller and window of the prepared runners were not tried by this work (headless runs only): see `docs/platforms.md`.
