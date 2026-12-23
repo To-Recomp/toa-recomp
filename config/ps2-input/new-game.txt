@@ -1,4 +1,4 @@
-# Tales of the Abyss, PS2 (US, undub): from boot to control of Luke, for `game_run --script`. Times are seconds of guest time
+# Tales of the Abyss, PS2 (US and undub; JP: new-game-jp.txt): from boot to control of Luke, for `game_run --script`. Times are seconds of guest time
 # (the deterministic clock), so the run is the same on every machine. No game data, only presses.
 # START skips the opening movie and then picks NEW GAME on the title; the confirm button (cross; circle on JP) answers the prompts,
 # the caption and the cutscenes, extra taps are harmless.

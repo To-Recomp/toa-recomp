@@ -1,0 +1,5 @@
+# Tales of the Abyss, PS2 (JP, SLPS-25586): from boot to control of Luke, for `game_run --script`. A copy of new-game.txt with circle, the JP confirm button
+# (cross is cancel). Times are seconds of guest time (the deterministic clock); the JP run keeps the US schedule
+# (bedroom at 330 s, courtyard at 400 s, checked by screenshots). No game data, only presses.
+press start 60 0.3
+press circle 100 0.25 every 4 until 420

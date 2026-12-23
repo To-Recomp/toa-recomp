@@ -1,0 +1,8 @@
+# After new-game-jp.txt, walk.txt and to-save-point-jp.txt (guest time 744 s, the save prompt on screen): save in slot 1 of an empty slot. A copy of
+# save.txt with circle for confirm; replayed on the JP disc on a formatted card (`ps2-memcard format`): the slot list, "セーブが完了しました。" (Baticul, Luke's
+# Residence, Luke Lv 2, 0:11:27) at about 805 s, then the hall again at 830 s. See save.txt for the dialogs.
+press circle 750.39 0.77
+press circle 776.04 0.17
+press up 783.05 0.12
+press circle 788.29 0.18
+press circle 827.25 0.21

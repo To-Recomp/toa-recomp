@@ -1,4 +1,5 @@
-# Timings recorded from a hand-driven run, NOT yet replayed as a script.
+# Timings recorded from a hand-driven run on the US disc; replayed as a script on the undub (formatted card, screenshots at 765-830 s: the slot list,
+# "Save complete!" at about 805 s, the hall again at 830 s). JP: save-jp.txt.
 # After new-game.txt, walk.txt and to-save-point.txt (guest time 744 s, Luke on the save point, "Save" prompt on screen): save in slot 1 of an
 # empty slot ("Create a new game file?" defaults to No, up then confirm picks Yes), "Save complete!", then confirm to go back to the hall.
 # The times are guest times: "Checking memory card" takes the game about 20 s of its own time before the slot list shows.

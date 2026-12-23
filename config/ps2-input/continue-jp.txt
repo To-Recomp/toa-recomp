@@ -1,0 +1,9 @@
+# From a cold start on a memory card that holds the save made with save-jp.txt: START skips the opening movie, the title opens the Load list, slot 1,
+# Yes, "ロードが完了しました。", and Luke is back on the save point with the save prompt on screen (replayed on the JP disc, screenshots at 100, 120 and 150 s).
+# A copy of continue.txt with circle for confirm; see continue.txt for the dialogs.
+press start 60 0.3
+press circle 96.30 0.67
+press circle 106.01 0.19
+press up 112.81 0.12
+press circle 114.58 0.17
+press circle 138.32 0.23
