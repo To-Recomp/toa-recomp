@@ -462,6 +462,29 @@ Confirmed by the user: nothing. Verified by me: the table above (one run each), 
 
 Confirmed by the user: nothing. Verified by me: the above (screenshots looked at; JP, undub, US only; `ps2recomp` ctest 42 of 42; `tests/test_ps2_input.py`). Never tested: audio, controller, a window, real-time play, Windows, `-O` levels on MSVC, the GL backend with these changes.
 
+## M17 findings (PS2: speed, GL backend, VU1, presenting; `ps2recomp` PRs #50 and #51, [ADR 0007](https://github.com/To-Recomp/ps2recomp/blob/main/docs/adr/0007-speed-texels-presenting-fmac.md))
+
+**Profile again** (US scripted run, 400 s guest, `perf record`, load average 13-20): GS thread and row pool 69 % of user cycles, EE thread 27 % (VU1 about 21 points). Courtyard capture (`ps2-replay gs`, 6 M ops): the GL backend did 10 012 write-backs, **7638 of them "texture decoded from memory"**: the game reads its Z16S depth buffer page by page as a T8 texture; each read-back stalls the CPU until the GPU is idle (13.0 s wall for 2.1 s CPU under load, against 2.8 s software).
+
+**Changes.** (1) GL: texels of pages a host surface holds newer are made on the GPU (a texture pass with the page tables as textures) instead of read back; page-table walks for decode/upload/write-back. (2) VU1: AVX2 FMAC (bit-identical to SSE2), vector ITOF/FTOI/ABS/CLIP, flag readers and LQI/SQI in the fast path: 17.5 to 10.9 ns per VU cycle on 8000 captured runs (replay hash equal). (3) Presenting: the SDL window gets an OpenGL context that the GL backend draws with and shows the picture on straight from its surfaces (`Gs::present`), CPU composition only for buffers the host never drew. (4) `--speed`, window title fps, summary line, per-thread CPU per guest second (`ps2-ee`, `ps2-gs`, `ps2-gs-row`), `scripts/speed-run.sh`. (5) **Bug found by the baseline**: the row pool could run a chunk twice and hang every thread (one of three baseline runs stopped for good); fixed in PR #50 with a stress test that hangs/fails on the old pool.
+
+**Replay of the courtyard capture, idle machine** (wall / CPU): software 1.33 s / 2.66 s both builds (hash equal); GL before 2.38 s / 1.51 s, GL after **1.11 s / 0.93 s** (memory hash equal to the old GL path). Bedroom capture: GL 0.61 to 0.54 s.
+
+**Whole run, 400 s guest, headless, one run each** (load average 6 to 14, so wall times are loose; hashes at 100/200/300/380/400 s equal in all software runs; `--gs gl` RAM hash equal to software, GS hash equal between old and new GL):
+
+| | wall s | instructions (user) | note |
+|---|---|---|---|
+| before, software | 448, 421 (two runs; a third hung in the row pool) | 18.75 T | |
+| after, software | 400 (0.999x real time over the whole run) | 17.88 T | courtyard: ps2-ee 1.1-1.4, ps2-gs 1.9, row workers 2.2 CPU-s per guest second, 0.47-0.53x |
+| before, `--gs gl` | 646 | 11.48 T | |
+| after, `--gs gl` | 423 (0.946x) | 8.82 T | courtyard 0.57x: ps2-ee 1.25, ps2-gs 1.17 |
+
+**Target (>= 1.0x in the courtyard) not reached**: 0.47-0.57x under this load. Next bottleneck: the EE thread, 1.1-1.4 CPU seconds per guest second in the courtyard under contention (VU1 plus generated code), and with the software GS the GS threads too. Three runs each were planned; only the single runs above completed (the first chain of 10 runs failed at once on a perf option and I ran out of budget), so no run-to-run spread is claimed.
+
+**Window.** The SDL/GL presenting path was written and tested only against an EGL pbuffer standing in for the window (pixel equality with the software composition). **Not run on the real X11 display** (`:0`, XWayland) in this session.
+
+Confirmed by the user: nothing. Verified by me: the above; ps2recomp CI (Linux, Windows MSVC, signoff) green on #50 and #51; the new tests locally. Never tested: other GPUs, Windows GL, audio, gamepad, a real window, JP/undub, the 3-run tables, the AVX2 path on MSVC beyond compilation.
+
 ## Order of work
 
 1. PS2 US (`ps2-us`): find why the CEI sound slot never completes (see M1 findings), then the first GS draw. Reference: PCSX2.
