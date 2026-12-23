@@ -1,0 +1,4 @@
+# walk.txt for a boot held back by the memory card warning (no card, or a full one): every event 40 s later (see new-game-cardwarn.txt).
+press down 380 4 every 10 until 440
+press right 384 2 every 10 until 440
+press down 386 3 every 10 until 440

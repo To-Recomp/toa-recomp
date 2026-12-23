@@ -33,3 +33,19 @@ def test_jp_script_is_the_us_script_with_circle_for_cross(jp):
     us = DIR / jp.name.replace("-jp.txt", ".txt")
     assert [l.replace("cross", "circle") for l in events(us)] == events(jp)
     assert not any("cross" in l for l in events(jp))
+
+
+def shifted(line, seconds):
+    m = PRESS.match(line)
+    at = float(m.group(2)) + seconds
+    out = f"press {m.group(1)} {at:g} {m.group(3)}"
+    if m.group(4):
+        out += f" every {m.group(4)} until {float(m.group(5)) + seconds:g}"
+    return out
+
+
+@pytest.mark.parametrize("name", ["walk", "to-save-point", "save"])
+def test_cardwarn_script_is_the_script_40_seconds_later(name):
+    """With no card or a full one the game asks "Start game anyway?" at boot and the opening movie starts only after the answer
+    (new-game-cardwarn.txt), so the whole run is 40 s later; 40 keeps the confirm taps (4 s) and the d-pad cycles (10 s) in phase."""
+    assert [shifted(l, 40) for l in events(DIR / f"{name}.txt")] == events(DIR / f"{name}-cardwarn.txt")

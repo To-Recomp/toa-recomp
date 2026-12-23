@@ -1,0 +1,8 @@
+# Tales of the Abyss, PS2: new-game.txt for a run WITHOUT a memory card (`game_run --memcard ""`) or with a full one (`ps2-memcard fill CARD 60`).
+# At boot the game stops on "No memory card (PS2) in MEMORY CARD slot 1 ... Start game anyway?" (or "Insufficient free space on memory card ...");
+# Yes is the default, and the opening movie only starts after the answer. So: confirm at 70 s, START skips the movie 30 s into it (new-game.txt: 60 s),
+# and the New Game taps start 40 s later than in new-game.txt. The walk, to-save-point and save copies (-cardwarn) are new-game's events 40 s later:
+# 40 is a multiple of 4 and of 10, the periods of the confirm taps and of the d-pad cycles. US and undub (cross confirms).
+press cross 70 0.25
+press start 100 0.3
+press cross 140 0.25 every 4 until 460

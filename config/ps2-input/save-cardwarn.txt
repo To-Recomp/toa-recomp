@@ -1,0 +1,8 @@
+# save.txt shifted by 40 s for a run held back by the card warning (see new-game-cardwarn.txt). Replayed on the undub: with no card the Save screen shows
+# "No memory card (PS2) in MEMORY CARD slot 1.", with a full card (`ps2-memcard fill CARD 60`) "Insufficient free space on memory card ..."; nothing is written
+# and the game goes on (the later taps in this file reopen the Save screen and show the same notice).
+press cross 790.39 0.77
+press cross 816.04 0.17
+press up 823.05 0.12
+press cross 828.29 0.18
+press cross 867.25 0.21
