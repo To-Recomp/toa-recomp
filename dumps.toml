@@ -58,7 +58,7 @@ platform = "nintendo-3ds"
 region = "Japan"
 title = "Tales of the Abyss"
 serial = "CTR-P-AABJ"
-status = "analysis"
+status = "alpha"
 cpu = "ARM11"
 
 [[release.dump]]

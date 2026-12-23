@@ -1,10 +1,10 @@
-# At the save point (the prompt "A Save" shows at the bottom right of the top screen): save into slot 1. Key presses are slow to be seen by the title: gaps of 3-4 s.
-# Unformatted archive: the title calls FormatThisUserSaveData itself ("Finished formatting." notice, one more A). Times are relative to the run start: set AT with the
-# start of this file in your own scripts (here: from 700 s, after to-save-point.txt).
-press A 700 0.2
-press A 704 0.2
-press A 708 0.2
-press A 712 0.2
-press UP 716 0.2
-press A 720 0.2
-press A 728 0.2
+# At the save point (the prompt "A Save" shows at the bottom right of the top screen; to-save-point.txt ends there), in frames: save into slot 1 of an unformatted save directory.
+# A opens the Save screen; the title checks the archive and formats it itself (a notice "checking" for about 300 frames, then "initialization complete", which waits for A);
+# A closes it; A picks slot 1; "Create new data?" starts on No, so UP then A; A closes "Save completed" and Luke is back in the hall. Gaps are long on purpose: a press
+# while a notice is still being drawn is lost. In an already formatted directory there is no first notice: drop the second A.
+press A 65600f 27f
+press A 66500f 27f
+press A 67400f 27f
+press UP 68300f 27f
+press A 68840f 27f
+press A 69920f 27f

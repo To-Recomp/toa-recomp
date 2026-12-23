@@ -96,6 +96,6 @@ DIR/
 
 - **Windows** (`docs/platforms.md`, M15): `ps2-us` and `3ds-us` were prepared and reached their title screens on a Windows 11 machine with LLVM-MinGW, Ninja and CMake (portable, `--cxx clang++`, `--sdl fetch`), from a data folder with an accent in its name; the windows were SDL dummy drivers (no desktop session), so no real window, sound or controller. MSVC builds the runtime and `arm11-gen` in CI on synthetic programs; compiling a real game with MSVC, saving in the real game, JP and undub were not tried. Python 3.11+ with or without the `py` launcher.
 - **Not bundled**: CMake, a compiler, SDL, Python. A release archive (not made here) must carry `toolkit/`, `tools/`, `config/`, `dumps.toml`, `packaging/` contents at its root.
-- `status` in `dumps.toml` is `alpha` for `ps2-us` (retail and undub), `ps2-jp`, `3ds-us` and `3ds-eu`: prepared from the owner's image and run to the title screen (`docs/platforms.md`, "Prepare findings"). `3ds-jp` builds but its title screen was not reached, so it stays `analysis` and the launcher asks before building it.
+- `status` in `dumps.toml` is `alpha` for `ps2-us` (retail and undub), `ps2-jp`, `3ds-us`, `3ds-jp` and `3ds-eu`: prepared from the owner's image and run to the title screen (`docs/platforms.md`, "Prepare findings" and M15).
 - `--sdl fetch` needs network and CMake's FetchContent; the SDL3 of the 3DS runner must be installed.
 - Audio, controller and window of the prepared runners were not tried by this work (headless runs only): see `docs/platforms.md`.
