@@ -1,6 +1,6 @@
 # Tales of the Abyss 3DS (US): from the hall save point AFTER the Guy scene (a --save-dir saved there; `--script continue.txt --script to-tataroo.txt`, frames from the process start, the hall
 # loads by frame 7000) through the Drawing Room scene (Van, Susanne), the west corridor door to the courtyard, the courtyard scene, the training battle (tutorial: X goes on, A/B attack, Fang Blade) and
-# the scenes after it to Tataroo Valley (map gle_d00, title card "Tataroo Valley"). Recorded from a hand-driven --control session, NOT replayed from scratch. Long A stretches are `press A .. every ..`.
+# the scenes after it to Tataroo Valley (map gle_d00, title card "Tataroo Valley"). Recorded from a hand-driven --control session. REPLAYED FROM SCRATCH ONCE AND IT DIVERGED: frame 100000 matched (west corridor), but at frame 135000 the Artes menu was open (the recorded X/B presses of the battle land differently), so treat it as a record of the inputs, not a proof; resume from a save per segment instead. Long A stretches are `press A .. every ..`.
 # Note: A is "talk" too: an A series that outlasts a talk restarts it (Susanne, Ramdas), so the pace below is as recorded.
 stick -156 156 8551f 150f
 stick -156 120 9572f 300f
