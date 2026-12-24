@@ -15,3 +15,6 @@ $loud = 0; $all = ''; 1..30 | % { $loud = [Math]::Max($loud, (Get-AudioPeak)); i
 "devices while playing: $all"
 "silence peak {0:N4}, playing a 440 Hz tone: peak {1:N4}" -f $silent, $loud
 "pads: " + ((Get-Pads) -join ', ')
+"volumes: "; Get-AudioVolumes
+"audio services: " + ((Get-Service Audiosrv, AudioEndpointBuilder | % { "$($_.Name)=$($_.Status)" }) -join ' ')
+"audiodg: " + ((Get-Process audiodg -ErrorAction SilentlyContinue | % { "pid $($_.Id) session $($_.SessionId)" }) -join ', ')
