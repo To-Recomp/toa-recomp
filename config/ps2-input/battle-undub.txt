@@ -1,0 +1,7 @@
+# Tales of the Abyss, PS2 undub v2.5 (same as battle.txt, 30 s earlier: SHIFT=-30): the first battle, fought with the keys, on top of a POKED state (see scripts/ps2-poked-battle.sh).
+# After new-game.txt: Luke has not left his bedroom by himself in this state; the poke puts the river dungeon riv_d01 in place of the bedroom, so the
+# first contact with a monster (about 176 s of guest time) starts a battle against frogs and slugs (the battle swirl is on screen at 177 s). Luke runs right,
+# towards them, and taps the attack button (cross); the poke also keeps his HP full and sets the enemies' HP to 1, otherwise a level 1 Luke loses
+# against four of them or needs minutes. The battle is won at about 192 s: results screen, then the field with the save point.
+stick 100 0 151 6
+press cross 151 0.1 every 0.5 until 170
