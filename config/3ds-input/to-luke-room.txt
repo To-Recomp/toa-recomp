@@ -1,0 +1,87 @@
+# Tales of the Abyss 3DS (US; EU and JP not walked yet): from the hall save point (after continue.txt, control from frame 7500) to the door of Luke's room, in FRAMES (see to-save-point.txt;
+# the game is deterministic in them). Run: `3ds-run title.cxi --save-dir D --script continue.txt --script to-luke-room.txt`; Luke enters his room (map cap_i06_05) at about frame 60200 and the room shows
+# at frame 62000. Route, every leg a replay of a screenshot-checked walk: the hall door of the corridor (the reverse of the last hall legs of to-save-point.txt, a small nudge to the door, A "Enter"),
+# the corridor up to the maid ("you have a visitor in the entrance hall", A closes her box), left to the door in the left wall (A "Exit", the courtyard), the courtyard ring and the stair
+# terrace as the reverse of to-save-point.txt (generated: legs in reverse order, each negated), up the stairs to "Luke's Room" (A "Enter").
+stick 0 -156 9586f 4f
+stick 0 -156 9786f 4f
+stick 0 -156 9986f 4f
+stick 0 -156 10186f 4f
+stick 156 0 10368f 36f
+stick 156 0 10737f 54f
+stick -156 0 11124f 45f
+stick -156 0 11502f 45f
+stick -156 156 11880f 72f
+stick 156 0 12285f 54f
+stick 156 0 12672f 90f
+stick 156 0 13095f 180f
+stick -156 60 13608f 90f
+stick -156 60 14031f 135f
+stick 156 0 14499f 180f
+stick 156 0 15012f 270f
+stick -156 0 15615f 180f
+stick 0 156 16128f 180f
+stick 156 0 16641f 180f
+stick -156 0 16876f 25f
+stick 0 156 16976f 25f
+press A 17096f 18f
+stick 0 156 17476f 1500f
+press A 19980f 18f
+stick -156 60 20340f 45f
+press A 21333f 18f
+stick 0 -156 23976f 135f
+stick -100 -156 24444f 135f
+stick -156 0 24912f 135f
+stick -80 -156 25380f 90f
+stick -80 -156 25803f 90f
+stick -80 -156 26226f 90f
+stick 156 0 26649f 63f
+stick 156 0 27045f 63f
+stick 156 0 27441f 63f
+stick -156 0 27837f 180f
+stick -156 0 28350f 90f
+stick -156 0 28773f 180f
+stick 0 156 29286f 90f
+stick 156 0 29709f 90f
+stick 0 -156 30132f 270f
+stick -156 -156 30735f 270f
+stick -156 0 31338f 270f
+stick -40 -156 31941f 270f
+stick -40 -156 32544f 270f
+stick -40 -156 33147f 270f
+stick -40 -156 33750f 270f
+stick -156 30 34353f 270f
+stick -156 30 34956f 270f
+stick -156 30 35559f 270f
+stick -156 30 36162f 270f
+stick 0 156 36765f 270f
+stick -156 100 37368f 270f
+stick -156 0 37971f 270f
+stick -156 0 38574f 270f
+stick 0 -156 39177f 270f
+stick 156 -156 39780f 270f
+stick 156 0 40383f 270f
+stick 156 0 40986f 270f
+stick 0 156 41589f 270f
+stick 0 156 42192f 270f
+stick 0 156 42795f 270f
+stick 0 156 43398f 270f
+stick -156 156 44001f 270f
+stick -156 156 44604f 270f
+stick -156 156 45207f 270f
+stick -156 156 45810f 270f
+stick -156 0 46413f 450f
+stick 0 -156 47196f 450f
+stick -156 0 47979f 540f
+stick 156 0 48852f 540f
+stick 0 156 49725f 540f
+stick 0 156 50598f 540f
+stick 0 156 51471f 450f
+stick 156 100 52254f 360f
+stick -156 0 52947f 360f
+stick 0 156 53640f 540f
+stick 0 156 54513f 540f
+stick 0 156 55386f 540f
+stick -156 40 57318f 160f
+stick 0 156 58566f 300f
+press A 59925f 18f
