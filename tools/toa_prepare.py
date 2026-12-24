@@ -769,7 +769,7 @@ class Prepare:
         if platform == "ps2":
             cfg = tomllib.loads(self.cfg_path().read_text("utf-8"))
             exe = cfg["executable"]["path"]
-            run = {"program": f"bin/{exe_name('game_run')}", "args": [f"game/{exe}", "--iso", "game/disc.iso", "--memcard", "saves/card0.ps2"] + ([] if window else ["--headless"])}
+            run = {"program": f"bin/{exe_name('game_run')}", "args": [f"game/{exe}", "--iso", "game/disc.iso", "--memcard", "saves/card0.ps2"] + (["--gs", "auto"] if window else ["--headless"])}
         else:
             run = {"program": f"bin/{exe_name('3ds-run')}", "args": ["game/title.cxi", "--lenient", "--save-dir", "saves"] + (["--window", "2"] if window else [])}
         self.state.update({
