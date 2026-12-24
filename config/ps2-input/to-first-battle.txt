@@ -1,0 +1,24 @@
+# Tales of the Abyss PS2 (US): from the end of to-tataroo.txt: Luke walks (the flower field and cliff are dead ends; the way on is down and left) to Tear, the scene "...Monsters.", then the first real battle (confirm taps attack on their own), victory results (EXP 5, Gald 15, Max Hit 5, Grade +1.08) at about 2680 s.
+# Times are seconds of guest time (the deterministic clock), recorded from a hand-driven `game_run --control` session on the US disc (confirm is cross; circle on JP).
+# Use after continue.txt (the hall save of save.txt): `--script continue.txt --script ramdas.txt --script to-guy-scene.txt ...` in order. Walks include the detours of the hand-driven run.
+press up 2520.96 15.91
+press up 2546.91 7.57
+press right 2566.53 6.07
+press up 2572.87 3.00
+press down 2604.24 7.84
+press left 2612.35 5.94
+press down 2629.93 9.64
+press cross 2650.64 0.22
+press cross 2652.65 0.20
+press cross 2654.66 0.23
+press cross 2656.59 0.23
+press cross 2658.49 0.22
+press cross 2660.36 0.20
+press cross 2663.53 0.13
+press cross 2666.03 0.30
+press cross 2668.62 0.28
+press cross 2671.17 0.30
+press cross 2673.70 0.27
+press cross 2676.11 0.27
+press cross 2678.18 0.25
+press cross 2680.93 0.35
