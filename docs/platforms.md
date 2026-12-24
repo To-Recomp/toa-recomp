@@ -582,3 +582,17 @@ Confirmed by the user: nothing. Verified by me: the above, one scripted run per 
 **Save/load:** the save from the first run (US) loads again after the new runner (restart with `continue.txt`, frame 14 700: hall with "A Save", Luke standing, screenshot looked at). EU and JP were **not** re-run, nor Windows (no work done on the Windows box).
 
 **Never tested:** everything under "not reached", fps >= 30 in field and battle, profiling of ARM code/DSP/GPU threads, EU/JP save after the new code, Windows 3DS run, real window on X11/Wayland, audio device, gamepad.
+
+## M18b-3ds findings (3DS: story gating, save/load on EU and JP, real X11 window, audio, virtual gamepad)
+
+**Story gating in the mansion (US, hand-driven with `--control`, screenshots looked at by me).** Still not past it. What is established: from the hall save, the NE double door leads to the corridor; the servant in the corridor starts an automatic dialogue ("you have a visitor in the entrance hall"); after it Ramdas disappears from the hall (a flag moved), but the Drawing Room (NW door, behind the cannon platform; the screen labels it "Drawing Room") still answers "White Knight: I'm afraid entry is not permitted while guests are in attendance". A walkthrough summary says the next step is to wait in Luke's room (Guy scene, then the audience room); Luke's room is reached by the courtyard route of `to-save-point.txt` read backwards (courtyard door, ring, stairs, terrace), which I did not walk. No route script was committed, no Baticul town, field or battle was reached, and the field and battle fps are **unmeasured**. Frame scripts played through `play FILE` (tools PR #28) are the tool for the next attempt.
+
+**Save and load on EU and JP with the new code (verified, screenshots looked at):** `new-game.txt`, `leave-bedroom.txt`, `to-save-point.txt`, `save.txt` replayed on `3ds-eu` and `3ds-jp` (prepared with `toa-prepare` from the merged toolkit), the save files `files/TOA_000` and `files/TOASYS` written; a second process with `continue.txt` on the same `--save-dir` loads slot 1 and stands in the entrance hall with the "A Save" prompt (EU "Save", JP "セーブ", 14 000 frames). 0 faults, no unimplemented service or GPU note in either. US was checked the same way earlier (M18-3ds).
+
+**Real window (verified):** `SDL_VIDEODRIVER=x11 DISPLAY=:0` (XWayland on this desktop), `--window 2`, OpenGL backend on an AMD Radeon RX 7800 XT (radeonsi): the 800x960 window showed the title screen at 70 s (6 765 transfers, about 97 a second), screenshot looked at. The window was open for about 2 minutes on the owner's desktop.
+
+**Audio (partly verified):** with the window the SDL audio stream opened without an error line and the WAV of the DSP mix over 120 s of title and movie has a peak of 16 398, RMS 3 291 and 85 % of the 100 ms blocks above 200; that the PulseAudio server played it audibly was not heard by anyone.
+
+**Gamepad (not verified):** a virtual device was created through `/dev/uinput` (`Virtual X-Box 360 pad`: START, south, left stick x), but nothing shows that SDL opened it: the title was reached either way. Treat gamepad input in a real window as never tested; the mapping is covered only by the dummy-driver unit test `arm11_window`.
+
+**Not done in this pass:** the Windows 3DS run (the Windows box and its scratch folder `w\toa` are in use by another agent's work), field and battle fps, profiling.
