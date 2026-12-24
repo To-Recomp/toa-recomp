@@ -1,0 +1,42 @@
+# Tales of the Abyss 3DS (US): from the hall save point AFTER the Guy scene (a --save-dir saved there; `--script continue.txt --script to-tataroo.txt`, frames from the process start, the hall
+# loads by frame 7000) through the Drawing Room scene (Van, Susanne), the west corridor door to the courtyard, the courtyard scene, the training battle (tutorial: X goes on, A/B attack, Fang Blade) and
+# the scenes after it to Tataroo Valley (map gle_d00, title card "Tataroo Valley"). Recorded from a hand-driven --control session, NOT replayed from scratch. Long A stretches are `press A .. every ..`.
+# Note: A is "talk" too: an A series that outlasts a talk restarts it (Susanne, Ramdas), so the pace below is as recorded.
+stick -156 156 8551f 150f
+stick -156 120 9572f 300f
+stick -156 40 10678f 350f
+stick -40 156 11905f 150f
+press A 13096f 18f
+press A 14883f 8f every 140f until 16378f
+press A 18918f 8f every 140f until 26913f
+press A 37951f 20f every 90f until 43946f
+stick -156 -60 46333f 160f
+stick -156 0 47467f 110f
+stick -100 -156 47827f 40f
+stick -60 156 48929f 30f
+stick -156 0 48969f 150f
+stick -60 -156 49149f 120f
+stick 156 60 50234f 70f
+press A 51192f 20f every 90f until 54187f
+press A 59196f 12f every 47f until 62191f
+stick -156 156 66274f 200f
+stick 156 0 67483f 18f
+press A 68527f 18f
+stick 0 156 71188f 900f
+press A 73064f 18f
+press A 75756f 12f every 120f until 81751f
+press A 96091f 15f
+press A 97479f 15f every 70f until 109474f
+stick 156 0 108985f 60f
+press B 109255f 15f
+press X 109615f 15f
+press X 110892f 12f every 90f until 116887f
+press A 110937f 12f every 50f until 116887f
+stick 156 0 110892f 30f every 200f until 116887f
+stick -156 0 110992f 30f every 200f until 116887f
+press X 118164f 12f every 90f until 130159f
+press A 118209f 12f every 50f until 130159f
+press B 118229f 12f every 130f until 130159f
+stick 156 0 118164f 30f every 200f until 130159f
+stick -156 0 118264f 30f every 200f until 130159f
+press A 128781f 15f every 70f until 140776f
