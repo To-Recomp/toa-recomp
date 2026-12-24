@@ -251,6 +251,7 @@ def test_window_runner_has_no_headless_flag(env):
     img = env.ps2_image()
     assert tp.main(env.argv(image=img, sdl="system")) == 0
     assert "--headless" not in env.state()["run"]["args"]
+    assert env.state()["run"]["args"][-2:] == ["--gs", "auto"]  # the host GPU backend in the window, the software GS when no context can be made
     flags = [c for c in env.calls() if "-S" in c and "-DBUILD_TESTING=OFF" in c and any("proj" in a for a in c)]
     assert flags and "-DPS2RT_WITH_SDL=OFF" not in flags[0] and "-DPS2RT_FETCH_SDL=ON" not in flags[0]
     assert tp.main(env.argv(image=img, sdl="fetch")) == 0
