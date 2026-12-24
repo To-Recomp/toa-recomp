@@ -11,6 +11,7 @@ import pytest
 DIR = Path(__file__).resolve().parents[1] / "config" / "ps2-input"
 BUTTONS = {"select", "l3", "r3", "start", "up", "right", "down", "left", "l2", "r2", "l1", "r1", "triangle", "circle", "cross", "square"}
 TIME = r"\d+(?:\.\d+)?f?"
+STICK = re.compile(rf"^r?stick (-?\d+) (-?\d+) ({TIME}) ({TIME})$")
 PRESS = re.compile(rf"^press (\w+) ({TIME}) ({TIME})(?: every ({TIME}) until ({TIME}))?$")
 
 
@@ -23,6 +24,8 @@ def test_every_line_is_a_press_of_a_known_button(path):
     lines = events(path)
     assert lines
     for line in lines:
+        if STICK.match(line):
+            continue
         m = PRESS.match(line)
         assert m, line
         assert m.group(1) in BUTTONS, line
