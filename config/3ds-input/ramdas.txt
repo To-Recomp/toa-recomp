@@ -1,0 +1,114 @@
+# Tales of the Abyss 3DS (US/EU/JP): from the hall save (continue.txt, same --save-dir as the saving run; use after it: --script continue.txt --script ramdas.txt) to the end of the talk with Ramdas at the hall window.
+# FRAMES from the process start (continue.txt ends at 7000f). Recorded from a hand-driven --control session (with some wandering: it replays the exact same inputs) and replayed once from scratch: the end state (Luke at Ramdas, prompt 'A Talk') matched the recorded run. Not yet cleaned or run on EU/JP.
+stick 0 -156 11913f 4f
+stick 0 -156 11918f 4f
+stick 0 -156 11923f 4f
+stick 0 -156 11928f 4f
+stick 156 0 11933f 36f
+stick 156 0 11970f 54f
+stick -156 0 12025f 45f
+stick -156 0 12071f 45f
+stick -156 156 12117f 72f
+stick 156 0 12190f 54f
+stick 156 0 12245f 90f
+stick 156 0 12336f 180f
+stick -156 60 12517f 90f
+stick -156 60 12608f 135f
+stick 156 0 12744f 180f
+stick 156 0 12925f 270f
+stick -156 0 13196f 180f
+stick 0 156 13377f 180f
+stick 156 0 13558f 180f
+press A 14901f 18f
+stick -156 100 16140f 30f
+press A 17070f 18f
+stick 0 156 18417f 360f
+stick 0 156 18778f 360f
+press A 20235f 14f
+press A 20685f 14f
+stick 0 156 21750f 200f
+press A 22836f 10f
+press A 23241f 10f
+press A 23647f 10f
+press A 24054f 10f
+stick 0 156 25237f 520f
+press A 26718f 10f
+press A 26988f 10f
+stick 0 -156 27258f 600f
+stick 0 -156 28146f 200f
+stick 0 -156 29409f 60f
+stick -156 -100 30291f 60f
+press A 31857f 18f
+stick -156 0 33210f 120f
+stick 156 60 34035f 60f
+stick -156 0 34833f 20f
+stick -100 60 34962f 20f
+press A 35691f 14f
+stick 156 -60 36945f 150f
+stick 156 0 37382f 150f
+stick -156 0 40902f 230f
+stick 0 -156 42036f 4f
+stick 0 -156 42041f 4f
+stick 0 -156 42046f 4f
+stick 0 -156 42051f 4f
+stick 156 0 42056f 36f
+stick 156 0 42093f 54f
+stick -156 0 42148f 45f
+stick -156 0 42194f 45f
+stick -156 156 42240f 72f
+stick 156 0 42313f 54f
+stick 156 0 42368f 90f
+stick 156 0 42459f 180f
+stick -156 60 42640f 90f
+stick -156 60 42731f 135f
+stick 156 0 42867f 180f
+stick 156 0 43048f 270f
+stick -156 0 43319f 180f
+stick 0 156 43500f 180f
+stick 156 0 43681f 180f
+stick -156 100 44196f 30f
+stick 156 -40 45015f 200f
+stick 156 0 46194f 300f
+stick 156 -156 47685f 100f
+stick 156 0 47895f 200f
+stick -156 80 48825f 50f
+stick 40 100 49581f 30f
+press A 50373f 18f
+stick 0 156 51003f 200f
+stick -156 40 51311f 40f
+stick -30 156 52098f 100f
+stick -156 0 53077f 25f
+stick 156 0 54495f 90f
+stick 0 156 54695f 150f
+stick 0 156 55134f 150f
+press A 57510f 10f
+press A 57783f 10f
+stick -156 0 58053f 4f
+press A 58164f 14f
+stick 0 156 59166f 500f
+stick 0 156 59952f 300f
+press A 61347f 10f
+press A 61615f 10f
+stick 0 -156 61887f 700f
+stick -156 -100 62694f 40f
+press A 63436f 18f
+stick 0 -156 64151f 250f
+stick 156 -156 64689f 200f
+stick -156 -100 65650f 300f
+stick -156 -100 66240f 300f
+stick 156 30 69777f 250f
+stick 156 30 70314f 150f
+stick -156 40 71268f 200f
+press A 72220f 14f
+press A 72582f 8f
+press A 72777f 8f
+press A 72978f 8f
+press A 73176f 8f
+press A 73374f 8f
+press A 73572f 8f
+press A 73770f 8f
+press A 73968f 8f
+press A 74166f 8f
+press A 74364f 8f
+press A 74562f 8f
+press A 74760f 8f
