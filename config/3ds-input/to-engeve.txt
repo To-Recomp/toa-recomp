@@ -1,0 +1,1621 @@
+# Tales of the Abyss 3DS (US): from the hall save point AFTER the Guy scene (--script continue.txt --script to-engeve.txt, frames from the process start) through the Drawing Room corridor, the courtyard scene, the training battle, the scenes to Tataroo Valley (gle_d00), three Tataroo battles, the coachman and the coach ride to Engeve (ani_t01e, 'This is Engeve.'). Generated from the control log of a hand-driven run, which includes probing (menu pages, R taps); REPLAYED FROM SCRATCH ONCE: checkpoints by peek of map index matched (frame 120k cap_t05, 161k battle, 190k gle_d00, 433k sea_d17, 449k ani_t01e).
+stick -156 156 8551f 150f
+stick -156 120 9572f 300f
+stick -156 40 10678f 350f
+stick -40 156 11905f 150f
+press A 13096f 18f
+press A 14883f 8f every 140f until 16378f
+press A 18918f 8f every 140f until 26913f
+press A 37951f 20f every 90f until 43946f
+stick -156 -60 46333f 160f
+stick -156 0 47467f 110f
+stick -100 -156 47827f 40f
+stick -60 156 48929f 30f
+stick -156 0 48969f 150f
+stick -60 -156 49149f 120f
+stick 156 60 50234f 70f
+press A 51192f 20f every 90f until 54187f
+press A 59196f 12f every 47f until 62191f
+stick -156 156 66274f 200f
+stick 156 0 67483f 18f
+press A 68527f 18f
+stick 0 156 71188f 900f
+press A 73064f 18f
+press A 75756f 12f every 120f until 81751f
+press A 96091f 15f
+press A 97479f 15f every 70f until 109474f
+stick 156 0 108985f 60f
+stick 0 156 115101f 60f
+stick 0 156 115371f 100f
+stick -156 0 115689f 40f
+stick 156 0 115935f 60f
+stick 0 156 116889f 30f every 234f until 117592f
+press A 118359f 18f
+press A 124188f 10f
+press A 124284f 10f
+press A 124382f 10f every 95f until 124573f
+press A 124668f 10f
+press A 124764f 10f
+press A 124863f 10f
+press A 124957f 10f
+press A 125052f 10f every 96f until 125245f
+press A 125343f 10f
+press A 125437f 10f
+press A 125532f 10f every 96f until 125725f
+press A 125823f 10f
+press A 125919f 10f
+press A 126013f 10f
+press A 126108f 10f
+press A 126204f 10f
+press A 126303f 10f
+press A 126399f 10f
+press A 126494f 10f
+press A 129036f 10f every 108f until 130009f
+press A 130512f 10f every 108f until 131053f
+press A 131172f 10f
+press A 131388f 10f
+press A 131571f 10f
+press A 131679f 10f
+press A 132183f 10f every 108f until 132508f
+press A 132617f 10f
+press A 132726f 10f
+press A 132831f 10f every 108f until 133048f
+press A 133156f 10f
+press A 134274f 12f
+press X 134274f 12f every 180f until 135895f
+press A 134370f 12f
+press A 134454f 12f
+press A 134550f 12f
+press A 134634f 12f
+press A 134730f 12f
+press A 134814f 12f
+press A 134910f 12f
+press A 134994f 12f
+press A 135091f 12f
+press A 135174f 12f
+press A 135270f 12f
+press A 135354f 12f
+press A 135450f 12f
+press A 135534f 12f
+press A 135630f 12f
+press A 135714f 12f
+press A 135811f 12f
+press A 135894f 12f
+press A 135990f 12f
+stick 156 0 137121f 25f every 366f until 140416f
+press A 137187f 10f
+press A 137259f 10f
+press B 137331f 10f every 366f until 140626f
+press X 137403f 10f every 366f until 140698f
+press A 137553f 10f
+press A 137625f 10f
+press A 137919f 10f
+press A 137991f 10f
+press A 138285f 10f
+press A 138357f 10f
+press A 138651f 10f
+press A 138723f 10f
+press A 139017f 10f
+press A 139089f 10f
+press A 139383f 10f
+press A 139455f 10f
+press A 139749f 10f
+press A 139821f 10f
+press A 140115f 10f
+press A 140187f 10f
+press A 140481f 10f
+press A 140553f 10f
+stick 156 0 141795f 25f
+press A 141861f 10f
+press A 141933f 10f
+press B 142005f 10f every 366f until 142738f
+press X 142077f 10f every 366f until 142810f
+stick 156 0 142162f 25f
+press A 142227f 10f
+press A 142299f 10f
+stick 156 0 142527f 25f every 366f until 143260f
+press A 142593f 10f
+press A 142665f 10f
+press A 142959f 10f
+press A 143031f 10f
+press B 143104f 10f
+press X 143178f 10f
+press A 143326f 10f
+press A 143399f 10f
+press B 143472f 10f
+press X 143544f 10f
+stick 156 0 144024f 25f
+press A 144087f 10f
+press A 144160f 10f
+press B 144233f 10f
+press X 144306f 10f every 366f until 145039f
+stick 156 0 144387f 25f
+press A 144454f 10f
+press A 144527f 10f
+press B 144600f 10f every 366f until 145333f
+stick 156 0 144753f 25f
+press A 144822f 10f
+press A 144894f 10f
+stick 156 0 145120f 25f
+press A 145188f 10f
+press A 145260f 10f
+press X 145401f 10f
+stick 156 0 145488f 25f
+press A 145554f 10f
+press A 145626f 10f
+press B 145695f 10f
+press X 145768f 10f
+stick 156 0 146248f 25f
+press A 146316f 10f
+press A 146388f 10f
+press B 146460f 10f every 366f until 147925f
+press X 146532f 10f every 366f until 147997f
+stick 156 0 146616f 25f every 366f until 147715f
+press A 146682f 10f
+press A 146754f 10f
+press A 147048f 10f
+press A 147120f 10f
+press A 147414f 10f
+press A 147486f 10f
+press A 147780f 10f
+press A 147852f 10f
+stick 156 0 148476f 25f every 366f until 149941f
+press A 148542f 10f
+press A 148614f 10f
+press B 148686f 10f every 366f until 149785f
+press X 148758f 10f every 366f until 149857f
+press A 148908f 10f
+press A 148980f 10f
+press A 149274f 10f
+press A 149346f 10f
+press A 149640f 10f
+press A 149712f 10f
+press A 150006f 10f
+press A 150073f 10f
+press B 150147f 10f
+press X 150213f 10f
+stick 156 0 151631f 25f
+press A 151695f 10f
+press A 151767f 10f
+press B 151839f 10f
+press X 151911f 10f every 366f until 152644f
+stick 156 0 151998f 25f
+press A 152061f 10f
+press A 152133f 10f
+press B 152206f 10f
+stick 156 0 152361f 25f every 366f until 153094f
+press A 152428f 10f
+press A 152499f 10f
+press B 152574f 10f every 366f until 153307f
+press A 152796f 10f
+press A 152866f 10f
+press X 153010f 10f
+press A 153162f 10f
+press A 153232f 10f
+press X 153375f 10f
+stick 156 0 153858f 25f
+press A 153924f 10f
+press A 153993f 10f
+press B 154068f 10f every 366f until 155167f
+press X 154138f 10f
+stick 156 0 154224f 25f
+press A 154290f 10f
+press A 154360f 10f
+press X 154506f 10f
+stick 156 0 154589f 25f
+press A 154656f 10f
+press A 154726f 10f
+press X 154872f 10f
+stick 156 0 154956f 25f
+press A 155022f 10f
+press A 155094f 10f
+press X 155235f 10f
+stick 156 0 155322f 25f
+press A 155386f 10f
+press A 155457f 10f
+press B 155529f 10f
+press X 155601f 10f
+stick 156 0 156081f 25f
+press A 156150f 10f
+press A 156220f 10f
+press B 156291f 10f
+press X 156363f 10f
+stick 156 0 156449f 25f
+press A 156516f 10f
+press A 156585f 10f
+press B 156657f 10f
+press X 156729f 10f
+stick 156 0 156813f 25f
+press A 156879f 10f
+press A 156945f 10f
+press B 157017f 10f every 366f until 157750f
+press X 157089f 10f
+stick 156 0 157173f 25f
+press A 157239f 10f
+press A 157309f 10f
+press X 157452f 10f
+stick 156 0 157539f 25f
+press A 157603f 10f
+press A 157674f 10f
+press X 157821f 10f
+stick 156 0 158301f 25f
+press A 158367f 10f
+press A 158436f 10f
+press B 158508f 10f every 366f until 159241f
+press X 158580f 10f
+stick 156 0 158664f 25f
+press A 158730f 10f
+press A 158802f 10f
+press X 158946f 10f
+stick 156 0 159032f 25f
+press A 159096f 10f
+press A 159168f 10f
+press X 159313f 10f
+stick 156 0 159396f 25f
+press A 159462f 10f
+press A 159534f 10f
+press B 159608f 10f
+press X 159678f 10f
+stick 156 0 159762f 25f
+press A 159829f 10f
+press A 159894f 10f
+press B 159966f 10f
+press X 160039f 10f
+stick 156 0 161718f 20f
+press A 161784f 5f
+press A 161836f 5f
+press A 161892f 5f
+press A 161944f 5f every 56f until 162057f
+press A 162108f 5f
+press A 162163f 5f
+press A 162561f 5f
+press A 162613f 5f
+press B 162669f 5f
+press A 162723f 5f
+press B 162777f 5f
+press A 162831f 5f
+press A 164034f 5f
+press A 164085f 5f
+press A 164139f 5f
+press B 164191f 5f
+press A 164244f 5f
+press A 164296f 5f
+press X 165993f 12f every 90f until 168964f
+stick 156 0 165993f 30f every 200f until 168794f
+press A 166038f 12f every 50f until 168989f
+press B 166058f 12f every 130f until 168919f
+stick -156 0 166093f 30f every 200f until 168894f
+press A 171294f 10f every 120f until 171655f
+press A 171777f 10f
+press A 171894f 10f
+press A 172017f 10f
+press A 172134f 10f
+press A 172257f 10f
+press A 172374f 10f
+press A 172497f 10f
+press A 172614f 10f
+press A 172737f 10f
+press A 172854f 10f every 120f until 173095f
+press A 173586f 10f every 120f until 173827f
+press A 173925f 10f every 120f until 174166f
+press A 174284f 10f
+press A 174405f 10f every 120f until 175366f
+press A 175856f 10f
+press A 175974f 10f
+press A 176096f 10f
+press A 176214f 10f
+press A 176336f 10f
+press A 176454f 10f
+press A 176575f 10f
+press A 176694f 10f
+press A 176816f 10f
+press A 176934f 10f
+press A 177057f 10f
+press A 177174f 10f
+press A 177297f 10f
+press A 177414f 10f
+press A 177536f 10f
+press A 177654f 10f
+press A 178148f 10f
+press A 178266f 10f
+press A 178388f 10f
+press A 178506f 10f
+press A 178628f 10f
+press A 178746f 10f
+press A 178868f 10f
+press A 178986f 10f
+press A 179109f 10f
+press A 179226f 10f
+press A 179348f 10f
+press A 179466f 10f
+press A 179588f 10f
+press A 179706f 10f
+press A 179829f 10f
+press A 179946f 10f
+press A 180440f 10f
+press A 180558f 10f
+press A 180680f 10f
+press A 180798f 10f
+press A 180920f 10f
+press A 181038f 10f
+press A 181160f 10f
+press A 181278f 10f
+press A 181399f 10f
+press A 181518f 10f
+press A 181640f 10f
+press A 181758f 10f
+press A 181880f 10f
+press A 181998f 10f
+press A 182120f 10f
+press A 182238f 10f
+press A 184149f 10f every 120f until 184510f
+press A 184791f 10f every 120f until 185152f
+press A 185433f 10f every 120f until 185794f
+stick 0 156 187692f 150f
+stick 60 156 188067f 150f
+stick 0 156 188448f 150f
+stick -60 156 188824f 150f
+stick 156 0 189669f 250f
+stick 156 -60 190167f 250f
+stick 156 -60 190665f 250f
+stick 0 -156 191163f 250f
+stick -156 -60 191661f 250f
+stick -156 0 192159f 250f
+stick 0 -156 193557f 300f
+stick 0 -156 194115f 300f
+stick 60 -156 194673f 300f
+stick 60 -156 195231f 300f
+stick 0 -156 195789f 300f
+stick -60 -156 196347f 300f
+press A 197520f 10f every 108f until 197845f
+press A 199599f 10f every 108f until 199816f
+press A 202143f 10f
+press A 202284f 10f
+press A 202497f 10f
+press A 203760f 10f every 50f until 204111f
+stick 156 0 203760f 25f
+press B 203825f 10f every 130f until 204086f
+stick -156 0 203860f 25f
+stick 156 0 203960f 25f
+stick -156 0 204060f 25f
+press A 204501f 10f every 50f until 204852f
+stick 156 0 204501f 25f
+press B 204566f 10f every 130f until 204827f
+stick -156 0 204601f 25f
+stick 156 0 204701f 25f
+stick -156 0 204801f 25f
+press A 205248f 10f every 50f until 205599f
+stick 156 0 205248f 25f
+press B 205313f 10f every 130f until 205574f
+stick -156 0 205348f 25f
+stick 156 0 205448f 25f
+stick -156 0 205548f 25f
+press A 207279f 10f
+press A 207654f 10f
+press A 208035f 10f
+press A 209104f 10f
+press A 209214f 10f every 108f until 209431f
+stick 0 -156 209835f 300f
+stick 0 -156 210393f 300f
+stick 60 -156 210951f 300f
+stick 60 -156 211510f 300f
+stick -156 0 212748f 60f
+stick -156 0 213018f 60f
+stick -156 0 213288f 40f
+stick -30 -156 219915f 60f
+stick -30 -156 220257f 60f
+stick -30 -156 220602f 60f
+stick -30 -156 220941f 60f
+stick -30 -156 221286f 60f
+stick -30 -156 221626f 60f
+stick -30 -156 221970f 60f
+stick -30 -156 222312f 60f
+stick 156 -30 223749f 200f
+stick 156 -30 224187f 200f
+stick 156 -60 224625f 200f
+stick 100 -156 225063f 200f
+stick 100 -156 225501f 200f
+stick 156 0 225930f 200f
+press A 227166f 10f
+press A 227166f 10f
+stick 156 0 227166f 25f
+stick 156 0 227166f 25f
+press A 227216f 10f
+press A 227216f 10f
+press B 227231f 10f
+press B 227231f 10f
+press A 227266f 10f
+press A 227266f 10f
+stick -156 0 227266f 25f
+stick -156 0 227266f 25f
+press A 227316f 10f
+press A 227316f 10f
+press B 227361f 10f
+press B 227361f 10f
+press A 227366f 10f
+press A 227366f 10f
+stick 156 0 227366f 25f
+stick 156 0 227366f 25f
+press A 227416f 10f
+press A 227416f 10f
+press A 227466f 10f
+press A 227466f 10f
+stick -156 0 227466f 25f
+stick -156 0 227466f 25f
+press A 227487f 10f
+stick 156 0 227487f 25f
+press B 227491f 10f
+press B 227491f 10f
+press A 227516f 10f
+press A 227516f 10f
+press A 227537f 10f every 50f until 227788f
+press B 227552f 10f every 130f until 227813f
+stick -156 0 227587f 25f
+stick 156 0 227687f 25f
+stick -156 0 227787f 25f
+press A 227805f 10f
+stick 156 0 227805f 25f
+press A 227837f 10f
+press A 227855f 10f every 50f until 228156f
+press B 227870f 10f every 130f until 228131f
+stick -156 0 227905f 25f
+stick 156 0 228005f 25f
+stick -156 0 228105f 25f
+press A 228348f 10f every 50f until 228649f
+stick 156 0 228348f 25f
+press B 228413f 10f every 130f until 228674f
+stick -156 0 228448f 25f
+stick 156 0 228548f 25f
+stick -156 0 228648f 25f
+press A 228666f 10f
+stick 156 0 228666f 25f
+press A 228698f 10f
+press A 228716f 10f every 50f until 228967f
+press B 228731f 10f every 130f until 228992f
+stick -156 0 228766f 25f
+stick 156 0 228866f 25f
+stick -156 0 228966f 25f
+press A 228984f 10f
+stick 156 0 228984f 25f
+press A 229016f 10f
+press A 229034f 10f every 50f until 229335f
+press B 229049f 10f every 130f until 229310f
+stick -156 0 229084f 25f
+stick 156 0 229184f 25f
+stick -156 0 229284f 25f
+press A 231141f 10f every 108f until 231466f
+stick 156 0 231735f 250f
+stick 156 -60 232233f 250f
+stick 156 -60 232731f 250f
+stick 100 -156 233229f 250f
+stick 156 0 233727f 250f
+stick 156 60 234225f 250f
+stick 156 60 235410f 250f
+stick 156 100 235908f 250f
+stick 100 156 236406f 250f
+stick 156 60 236904f 250f
+stick 156 0 237402f 250f
+stick 156 -60 237900f 250f
+stick -60 -156 239376f 250f
+stick -60 -156 239874f 250f
+stick -100 -156 240507f 250f
+stick 0 -156 241071f 250f
+stick 60 -156 241569f 250f
+stick 156 -156 242067f 250f
+press A 243216f 10f
+press A 243216f 10f
+stick 156 0 243216f 25f
+stick 156 0 243216f 25f
+press A 243266f 10f
+press A 243266f 10f
+press B 243281f 10f
+press B 243281f 10f
+press A 243316f 10f
+press A 243316f 10f
+stick -156 0 243316f 25f
+stick -156 0 243316f 25f
+press A 243366f 10f
+press A 243366f 10f
+press B 243411f 10f
+press B 243411f 10f
+press A 243416f 10f
+press A 243416f 10f
+stick 156 0 243416f 25f
+stick 156 0 243416f 25f
+press A 243466f 10f
+press A 243466f 10f
+press A 243516f 10f
+press A 243516f 10f
+stick -156 0 243516f 25f
+stick -156 0 243516f 25f
+press A 243528f 10f
+stick 156 0 243528f 25f
+press B 243541f 10f
+press B 243541f 10f
+press A 243566f 10f
+press A 243566f 10f
+press A 243578f 10f every 50f until 243829f
+press B 243593f 10f every 130f until 243854f
+stick -156 0 243628f 25f
+stick 156 0 243728f 25f
+stick -156 0 243828f 25f
+press A 243846f 10f
+stick 156 0 243846f 25f
+press A 243878f 10f
+press A 243896f 10f every 50f until 244197f
+press B 243911f 10f every 130f until 244172f
+stick -156 0 243946f 25f
+stick 156 0 244046f 25f
+stick -156 0 244146f 25f
+press A 244398f 10f every 50f until 244699f
+stick 156 0 244398f 25f
+press B 244463f 10f every 130f until 244724f
+stick -156 0 244498f 25f
+stick 156 0 244598f 25f
+stick -156 0 244698f 25f
+press A 244716f 10f
+stick 156 0 244716f 25f
+press A 244748f 10f
+press A 244766f 10f every 50f until 245017f
+press B 244781f 10f every 130f until 245042f
+stick -156 0 244816f 25f
+stick 156 0 244916f 25f
+stick -156 0 245016f 25f
+press A 245034f 10f
+stick 156 0 245034f 25f
+press A 245066f 10f
+press A 245084f 10f every 50f until 245385f
+press B 245099f 10f every 130f until 245360f
+stick -156 0 245134f 25f
+stick 156 0 245234f 25f
+stick -156 0 245334f 25f
+press X 245820f 10f
+press DOWN 247860f 8f
+press A 248073f 10f
+press B 248754f 10f
+press DOWN 249069f 8f
+press A 249279f 10f
+press B 249963f 10f
+press DOWN 250275f 8f
+press DOWN 250488f 8f
+press DOWN 250697f 8f
+press A 250910f 10f
+press B 251592f 10f
+press UP 253281f 6f
+press UP 253461f 6f every 177f until 254170f
+press UP 254349f 6f
+press UP 254526f 6f
+press DOWN 254703f 6f
+press A 254892f 8f
+press B 255615f 8f
+press UP 255974f 6f
+press UP 256149f 6f
+press UP 256326f 6f
+press UP 256509f 6f
+press UP 256685f 6f
+press UP 256860f 6f
+press UP 257039f 6f
+press UP 257214f 6f
+press DOWN 257396f 6f
+press DOWN 257580f 6f
+press DOWN 257768f 6f
+press DOWN 257955f 6f
+press DOWN 258144f 6f
+press A 258330f 8f
+press B 259059f 8f
+press UP 260520f 8f every 261f until 261043f
+press UP 261300f 8f every 261f until 261823f
+press UP 262077f 8f
+press UP 262338f 8f
+press DOWN 262596f 8f
+press A 262904f 8f
+press B 263751f 8f
+press UP 264105f 8f
+press UP 264366f 8f
+press UP 264624f 8f every 261f until 265147f
+press UP 265401f 8f
+press UP 265662f 8f
+press UP 265920f 8f
+press DOWN 266181f 8f every 270f until 266722f
+press DOWN 266994f 8f
+press DOWN 267267f 8f
+press A 267858f 8f
+press B 268707f 8f
+press A 270096f 8f
+press B 270945f 8f
+press DOWN 271302f 8f
+press DOWN 271572f 8f
+press DOWN 271845f 8f
+press DOWN 272115f 8f
+press A 272385f 8f
+press B 273234f 8f
+press DOWN 274692f 8f every 270f until 275233f
+press A 275508f 8f
+press A 276162f 8f
+press B 277032f 8f
+press B 277389f 8f
+press B 278208f 8f
+press B 278361f 8f
+press B 278515f 8f
+stick 100 -156 279066f 220f
+stick 60 -156 279600f 220f
+stick 60 -156 280134f 220f
+stick 0 -156 280668f 220f
+stick 100 156 283518f 200f
+stick 60 -156 285012f 200f
+stick -60 -156 285459f 200f
+stick -60 -156 285897f 200f
+stick 0 -156 286326f 200f
+stick -60 -156 286749f 200f
+stick 60 -156 287319f 200f
+stick 60 -156 287829f 200f
+stick -60 -156 288339f 200f
+stick 0 -156 288849f 200f
+stick 0 -156 289359f 200f
+stick -156 -100 290499f 200f
+stick -156 -100 291009f 200f
+stick -156 -100 291522f 200f
+stick -60 -156 292030f 200f
+stick -60 -156 292541f 200f
+stick -60 -156 293214f 200f
+stick -100 -156 293724f 200f
+stick -100 -156 294234f 200f
+stick -156 -100 294744f 200f
+stick -156 -100 295254f 200f
+stick -100 -156 295926f 200f
+stick -156 -100 296437f 200f
+stick -60 -156 296949f 200f
+stick -156 -100 297456f 200f
+stick -60 -156 297969f 200f
+stick -100 -156 298639f 200f
+press A 300324f 10f
+press A 300429f 10f
+press A 300531f 10f
+press A 300639f 10f
+press A 300981f 8f
+stick -100 -156 301086f 200f
+press A 302421f 8f
+stick -100 -156 302526f 200f
+press A 303039f 8f every 615f until 304270f
+stick -100 -156 303142f 200f
+stick -60 -156 303759f 200f
+stick -156 -100 304374f 200f
+press A 305091f 8f
+stick -60 -156 305199f 200f
+press A 305868f 8f
+stick -156 -156 305976f 200f
+press A 306486f 8f every 615f until 307717f
+stick -60 -156 306591f 200f
+stick -156 -100 307206f 200f
+stick -60 -156 307824f 200f
+press A 308333f 8f
+stick -156 -100 308439f 200f
+press A 309111f 8f
+stick -100 -156 309216f 200f
+press A 309729f 8f every 615f until 311575f
+stick -156 -100 309834f 200f
+stick -60 -156 310449f 200f
+stick -60 -156 311064f 200f
+stick -100 -156 311682f 200f
+press A 312351f 8f
+stick -156 -156 312459f 200f
+press A 313788f 10f
+press A 313788f 10f
+stick 156 0 313788f 25f
+stick 156 0 313788f 25f
+press A 313838f 10f
+press A 313838f 10f
+press B 313853f 10f
+press B 313853f 10f
+press A 313888f 10f
+press A 313888f 10f
+stick -156 0 313888f 25f
+stick -156 0 313888f 25f
+press A 313938f 10f
+press A 313938f 10f
+press B 313983f 10f
+press B 313983f 10f
+press A 313988f 10f
+press A 313988f 10f
+stick 156 0 313988f 25f
+stick 156 0 313988f 25f
+press A 314038f 10f
+press A 314038f 10f
+press A 314088f 10f
+press A 314088f 10f
+stick -156 0 314088f 25f
+stick -156 0 314088f 25f
+press A 314104f 10f
+stick 156 0 314104f 25f
+press B 314113f 10f
+press B 314113f 10f
+press A 314138f 10f
+press A 314138f 10f
+press A 314154f 10f every 50f until 314405f
+press B 314169f 10f every 130f until 314430f
+stick -156 0 314204f 25f
+stick 156 0 314304f 25f
+stick -156 0 314404f 25f
+press A 314424f 10f
+stick 156 0 314424f 25f
+press A 314454f 10f
+press A 314474f 10f every 50f until 314775f
+press B 314489f 10f every 130f until 314750f
+stick -156 0 314524f 25f
+stick 156 0 314624f 25f
+stick -156 0 314724f 25f
+press A 314976f 10f every 50f until 315277f
+stick 156 0 314976f 25f
+press B 315041f 10f every 130f until 315302f
+stick -156 0 315076f 25f
+stick 156 0 315176f 25f
+stick -156 0 315276f 25f
+press A 315294f 10f
+stick 156 0 315294f 25f
+press A 315326f 10f
+press A 315344f 10f every 50f until 315595f
+press B 315359f 10f every 130f until 315620f
+stick -156 0 315394f 25f
+stick 156 0 315494f 25f
+stick -156 0 315594f 25f
+press A 315612f 10f
+stick 156 0 315612f 25f
+press A 315644f 10f
+press A 315662f 10f every 50f until 315963f
+press B 315677f 10f every 130f until 315938f
+stick -156 0 315712f 25f
+stick 156 0 315812f 25f
+stick -156 0 315912f 25f
+press A 316164f 10f every 50f until 316465f
+stick 156 0 316164f 25f
+press B 316229f 10f every 130f until 316490f
+stick -156 0 316264f 25f
+stick 156 0 316364f 25f
+stick -156 0 316464f 25f
+press A 316482f 10f
+stick 156 0 316482f 25f
+press A 316514f 10f
+press A 316532f 10f every 50f until 316783f
+press B 316547f 10f every 130f until 316808f
+stick -156 0 316582f 25f
+stick 156 0 316682f 25f
+stick -156 0 316782f 25f
+press A 316800f 10f
+stick 156 0 316800f 25f
+press A 316832f 10f
+press A 316850f 10f every 50f until 317151f
+press B 316865f 10f every 130f until 317126f
+stick -156 0 316900f 25f
+stick 156 0 317000f 25f
+stick -156 0 317100f 25f
+press A 317352f 10f every 50f until 317653f
+stick 156 0 317352f 25f
+press B 317417f 10f every 130f until 317678f
+stick -156 0 317452f 25f
+stick 156 0 317552f 25f
+stick -156 0 317652f 25f
+press A 317670f 10f
+stick 156 0 317670f 25f
+press A 317702f 10f
+press A 317720f 10f every 50f until 317971f
+press B 317735f 10f every 130f until 317996f
+stick -156 0 317770f 25f
+stick 156 0 317870f 25f
+stick -156 0 317970f 25f
+press A 317988f 10f
+stick 156 0 317988f 25f
+press A 318020f 10f
+press A 318038f 10f every 50f until 318339f
+press B 318053f 10f every 130f until 318314f
+stick -156 0 318088f 25f
+stick 156 0 318188f 25f
+stick -156 0 318288f 25f
+press A 318540f 10f every 50f until 318841f
+stick 156 0 318540f 25f
+press B 318605f 10f every 130f until 318866f
+stick -156 0 318640f 25f
+stick 156 0 318740f 25f
+stick -156 0 318840f 25f
+press A 318858f 10f
+stick 156 0 318858f 25f
+press A 318890f 10f
+press A 318908f 10f every 50f until 319159f
+press B 318923f 10f every 130f until 319184f
+stick -156 0 318958f 25f
+stick 156 0 319058f 25f
+stick -156 0 319158f 25f
+press A 319176f 10f
+stick 156 0 319176f 25f
+press A 319208f 10f
+press A 319226f 10f every 50f until 319527f
+press B 319241f 10f every 130f until 319502f
+stick -156 0 319276f 25f
+stick 156 0 319376f 25f
+stick -156 0 319476f 25f
+press A 319731f 10f every 50f until 320032f
+stick 156 0 319731f 25f
+press B 319796f 10f every 130f until 320057f
+stick -156 0 319831f 25f
+stick 156 0 319931f 25f
+stick -156 0 320031f 25f
+press A 320047f 10f
+stick 156 0 320047f 25f
+press A 320081f 10f
+press A 320097f 10f every 50f until 320348f
+press B 320112f 10f every 130f until 320373f
+stick -156 0 320147f 25f
+stick 156 0 320247f 25f
+stick -156 0 320347f 25f
+press A 320364f 10f
+stick 156 0 320364f 25f
+press A 320397f 10f
+press A 320414f 10f every 50f until 320715f
+press B 320429f 10f every 130f until 320690f
+stick -156 0 320464f 25f
+stick 156 0 320564f 25f
+stick -156 0 320664f 25f
+press A 320916f 10f every 50f until 321217f
+stick 156 0 320916f 25f
+press B 320981f 10f every 130f until 321242f
+stick -156 0 321016f 25f
+stick 156 0 321116f 25f
+stick -156 0 321216f 25f
+press A 321234f 10f
+stick 156 0 321234f 25f
+press A 321266f 10f
+press A 321284f 10f every 50f until 321535f
+press B 321299f 10f every 130f until 321560f
+stick -156 0 321334f 25f
+stick 156 0 321434f 25f
+stick -156 0 321534f 25f
+press A 321552f 10f
+stick 156 0 321552f 25f
+press A 321584f 10f
+press A 321602f 10f every 50f until 321903f
+press B 321617f 10f every 130f until 321878f
+stick -156 0 321652f 25f
+stick 156 0 321752f 25f
+stick -156 0 321852f 25f
+press A 322104f 10f every 50f until 322405f
+stick 156 0 322104f 25f
+press B 322169f 10f every 130f until 322430f
+stick -156 0 322204f 25f
+stick 156 0 322304f 25f
+stick -156 0 322404f 25f
+press A 322425f 10f
+stick 156 0 322425f 25f
+press A 322454f 10f
+press A 322475f 10f every 50f until 322726f
+press B 322490f 10f every 130f until 322751f
+stick -156 0 322525f 25f
+stick 156 0 322625f 25f
+stick -156 0 322725f 25f
+press A 322743f 10f
+stick 156 0 322743f 25f
+press A 322775f 10f
+press A 322793f 10f every 50f until 323094f
+press B 322808f 10f every 130f until 323069f
+stick -156 0 322843f 25f
+stick 156 0 322943f 25f
+stick -156 0 323043f 25f
+press A 323295f 10f every 50f until 323596f
+stick 156 0 323295f 25f
+press B 323360f 10f every 130f until 323621f
+stick -156 0 323395f 25f
+stick 156 0 323495f 25f
+stick -156 0 323595f 25f
+press A 323613f 10f
+stick 156 0 323613f 25f
+press A 323645f 10f
+press A 323663f 10f every 50f until 323914f
+press B 323678f 10f every 130f until 323939f
+stick -156 0 323713f 25f
+stick 156 0 323813f 25f
+stick -156 0 323913f 25f
+press A 323929f 10f
+stick 156 0 323929f 25f
+press A 323963f 10f
+press A 323979f 10f every 50f until 324280f
+press B 323994f 10f every 130f until 324255f
+stick -156 0 324029f 25f
+stick 156 0 324129f 25f
+stick -156 0 324229f 25f
+press A 324483f 10f every 50f until 324784f
+stick 156 0 324483f 25f
+press B 324548f 10f every 130f until 324809f
+stick -156 0 324583f 25f
+stick 156 0 324683f 25f
+stick -156 0 324783f 25f
+press A 324801f 10f
+stick 156 0 324801f 25f
+press A 324833f 10f
+press A 324851f 10f every 50f until 325102f
+press B 324866f 10f every 130f until 325127f
+stick -156 0 324901f 25f
+stick 156 0 325001f 25f
+stick -156 0 325101f 25f
+press A 325119f 10f
+stick 156 0 325119f 25f
+press A 325151f 10f
+press A 325169f 10f every 50f until 325470f
+press B 325184f 10f every 130f until 325445f
+stick -156 0 325219f 25f
+stick 156 0 325319f 25f
+stick -156 0 325419f 25f
+press A 325671f 10f every 108f until 325888f
+press A 326463f 8f
+stick -100 -156 326571f 200f
+press A 327078f 8f
+stick 0 -156 327186f 200f
+press A 327696f 8f every 615f until 328927f
+stick -100 -156 327801f 200f
+stick 0 -156 328416f 200f
+stick -60 -156 329034f 200f
+press A 329705f 8f
+stick -60 -156 329811f 200f
+press A 330321f 8f
+stick 0 -156 330426f 200f
+press A 330936f 8f
+stick -60 -156 331041f 200f
+press A 331553f 8f
+stick -156 -100 331656f 200f
+press A 332169f 8f
+stick -156 -100 332274f 200f
+press A 332946f 8f
+stick -100 -156 333051f 200f
+press A 333564f 8f
+stick -60 -156 333669f 200f
+press A 335361f 10f every 84f until 335866f
+press A 335865f 10f
+stick 156 0 335865f 25f
+stick 156 0 335865f 25f
+press A 335915f 10f
+press A 335915f 10f
+press B 335930f 10f
+press B 335930f 10f
+press A 335965f 10f
+press A 335965f 10f
+stick -156 0 335965f 25f
+stick -156 0 335965f 25f
+press A 336015f 10f
+press A 336015f 10f
+press B 336060f 10f
+press B 336060f 10f
+press A 336065f 10f
+press A 336065f 10f
+stick 156 0 336065f 25f
+stick 156 0 336065f 25f
+press A 336115f 10f
+press A 336115f 10f
+press A 336165f 10f
+press A 336165f 10f
+stick -156 0 336165f 25f
+stick -156 0 336165f 25f
+press A 336183f 10f
+stick 156 0 336183f 25f
+press B 336190f 10f
+press B 336190f 10f
+press A 336215f 10f
+press A 336215f 10f
+press A 336233f 10f every 50f until 336484f
+press B 336248f 10f every 130f until 336509f
+stick -156 0 336283f 25f
+stick 156 0 336383f 25f
+stick -156 0 336483f 25f
+press A 336501f 10f
+stick 156 0 336501f 25f
+press A 336533f 10f
+press A 336551f 10f every 50f until 336852f
+press B 336566f 10f every 130f until 336827f
+stick -156 0 336601f 25f
+stick 156 0 336701f 25f
+stick -156 0 336801f 25f
+press A 337053f 10f every 50f until 337354f
+stick 156 0 337053f 25f
+press B 337118f 10f every 130f until 337379f
+stick -156 0 337153f 25f
+stick 156 0 337253f 25f
+stick -156 0 337353f 25f
+press A 337371f 10f
+stick 156 0 337371f 25f
+press A 337403f 10f
+press A 337421f 10f every 50f until 337672f
+press B 337436f 10f every 130f until 337697f
+stick -156 0 337471f 25f
+stick 156 0 337571f 25f
+stick -156 0 337671f 25f
+press A 337691f 10f
+stick 156 0 337691f 25f
+press A 337721f 10f
+press A 337741f 10f every 50f until 338042f
+press B 337756f 10f every 130f until 338017f
+stick -156 0 337791f 25f
+stick 156 0 337891f 25f
+stick -156 0 337991f 25f
+press A 338244f 10f every 50f until 338545f
+stick 156 0 338244f 25f
+press B 338309f 10f every 130f until 338570f
+stick -156 0 338344f 25f
+stick 156 0 338444f 25f
+stick -156 0 338544f 25f
+press A 338560f 10f
+stick 156 0 338560f 25f
+press A 338594f 10f
+press A 338610f 10f every 50f until 338861f
+press B 338625f 10f every 130f until 338886f
+stick -156 0 338660f 25f
+stick 156 0 338760f 25f
+stick -156 0 338860f 25f
+press A 338877f 10f
+stick 156 0 338877f 25f
+press A 338910f 10f
+press A 338927f 10f every 50f until 339228f
+press B 338942f 10f every 130f until 339203f
+stick -156 0 338977f 25f
+stick 156 0 339077f 25f
+stick -156 0 339177f 25f
+press A 339430f 10f every 50f until 339731f
+stick 156 0 339430f 25f
+press B 339495f 10f every 130f until 339756f
+stick -156 0 339530f 25f
+stick 156 0 339630f 25f
+stick -156 0 339730f 25f
+press A 339747f 10f
+stick 156 0 339747f 25f
+press A 339780f 10f
+press A 339797f 10f every 50f until 340048f
+press B 339812f 10f every 130f until 340073f
+stick -156 0 339847f 25f
+stick 156 0 339947f 25f
+stick -156 0 340047f 25f
+press A 340068f 10f
+stick 156 0 340068f 25f
+press A 340097f 10f
+press A 340118f 10f every 50f until 340419f
+press B 340133f 10f every 130f until 340394f
+stick -156 0 340168f 25f
+stick 156 0 340268f 25f
+stick -156 0 340368f 25f
+press A 340620f 10f every 50f until 340921f
+stick 156 0 340620f 25f
+press B 340685f 10f every 130f until 340946f
+stick -156 0 340720f 25f
+stick 156 0 340820f 25f
+stick -156 0 340920f 25f
+press A 340938f 10f
+stick 156 0 340938f 25f
+press A 340970f 10f
+press A 340988f 10f every 50f until 341239f
+press B 341003f 10f every 130f until 341264f
+stick -156 0 341038f 25f
+stick 156 0 341138f 25f
+stick -156 0 341238f 25f
+press A 341256f 10f
+stick 156 0 341256f 25f
+press A 341288f 10f
+press A 341306f 10f every 50f until 341607f
+press B 341321f 10f every 130f until 341582f
+stick -156 0 341356f 25f
+stick 156 0 341456f 25f
+stick -156 0 341556f 25f
+press A 341808f 10f every 50f until 342109f
+stick 156 0 341808f 25f
+press B 341873f 10f every 130f until 342134f
+stick -156 0 341908f 25f
+stick 156 0 342008f 25f
+stick -156 0 342108f 25f
+press A 342126f 10f
+stick 156 0 342126f 25f
+press A 342158f 10f
+press A 342176f 10f every 50f until 342427f
+press B 342191f 10f every 130f until 342452f
+stick -156 0 342226f 25f
+stick 156 0 342326f 25f
+stick -156 0 342426f 25f
+press A 342442f 10f
+stick 156 0 342442f 25f
+press A 342476f 10f
+press A 342492f 10f every 50f until 342793f
+press B 342507f 10f every 130f until 342768f
+stick -156 0 342542f 25f
+stick 156 0 342642f 25f
+stick -156 0 342742f 25f
+press A 342996f 10f every 50f until 343297f
+stick 156 0 342996f 25f
+press B 343061f 10f every 130f until 343322f
+stick -156 0 343096f 25f
+stick 156 0 343196f 25f
+stick -156 0 343296f 25f
+press A 343314f 10f
+stick 156 0 343314f 25f
+press A 343346f 10f
+press A 343364f 10f every 50f until 343615f
+press B 343379f 10f every 130f until 343640f
+stick -156 0 343414f 25f
+stick 156 0 343514f 25f
+stick -156 0 343614f 25f
+press A 343632f 10f
+stick 156 0 343632f 25f
+press A 343664f 10f
+press A 343682f 10f every 50f until 343983f
+press B 343697f 10f every 130f until 343958f
+stick -156 0 343732f 25f
+stick 156 0 343832f 25f
+stick -156 0 343932f 25f
+press A 344184f 10f every 50f until 344485f
+stick 156 0 344184f 25f
+press B 344249f 10f every 130f until 344510f
+stick -156 0 344284f 25f
+stick 156 0 344384f 25f
+stick -156 0 344484f 25f
+press A 344502f 10f
+stick 156 0 344502f 25f
+press A 344534f 10f
+press A 344552f 10f every 50f until 344803f
+press B 344567f 10f every 130f until 344828f
+stick -156 0 344602f 25f
+stick 156 0 344702f 25f
+stick -156 0 344802f 25f
+press A 344820f 10f
+stick 156 0 344820f 25f
+press A 344852f 10f
+press A 344870f 10f every 50f until 345171f
+press B 344885f 10f every 130f until 345146f
+stick -156 0 344920f 25f
+stick 156 0 345020f 25f
+stick -156 0 345120f 25f
+press A 345372f 10f every 50f until 345723f
+stick 156 0 345372f 25f
+press B 345437f 10f every 130f until 345698f
+stick -156 0 345472f 25f
+stick 156 0 345572f 25f
+stick -156 0 345672f 25f
+press R 346884f 60f
+press B 346932f 12f
+press R 348726f 200f
+stick 156 0 348771f 40f
+stick -156 0 348879f 40f
+stick 0 156 348987f 40f
+press R 350880f 120f
+stick 156 0 350880f 100f
+press R 351258f 120f
+stick 0 -156 351258f 100f
+press L 351636f 60f
+press Y 352014f 20f
+press X 352392f 20f
+press START 352770f 20f
+touch 160 120 353151f 30f
+press R 355629f 150f
+press B 355677f 10f every 84f until 355846f
+press R 356176f 150f
+press A 356223f 10f
+press A 356307f 10f
+press A 356394f 10f
+press R 356724f 150f
+press X 356769f 10f
+press X 356856f 10f
+press X 356937f 10f
+press R 357267f 150f
+press Y 357318f 10f every 84f until 357487f
+touch 60 40 358487f 25f
+touch 260 40 358593f 25f
+touch 60 200 358701f 25f
+touch 260 200 358809f 25f
+touch 160 120 358917f 25f
+press SELECT 359025f 20f
+press DOWN 359134f 20f
+press UP 359217f 20f
+press R 362164f 120f
+stick 156 0 362205f 100f
+press R 362608f 120f
+stick -156 0 362649f 100f
+press R 363051f 120f
+stick 0 156 363096f 100f
+press R 363496f 120f
+stick 0 -156 363540f 100f
+press R 364383f 4f every 73f until 364530f
+press A 364872f 10f every 84f until 365041f
+press A 365122f 10f
+press A 365122f 10f
+stick 156 0 365122f 25f
+stick 156 0 365122f 25f
+press A 365172f 10f
+press A 365172f 10f
+press B 365187f 10f
+press B 365187f 10f
+press A 365222f 10f
+press A 365222f 10f
+stick -156 0 365222f 25f
+stick -156 0 365222f 25f
+press A 365272f 10f
+press A 365272f 10f
+press B 365317f 10f
+press B 365317f 10f
+press A 365322f 10f
+press A 365322f 10f
+stick 156 0 365322f 25f
+stick 156 0 365322f 25f
+press A 365372f 10f
+press A 365372f 10f
+press A 365422f 10f
+press A 365422f 10f
+stick -156 0 365422f 25f
+stick -156 0 365422f 25f
+press A 365439f 10f
+stick 156 0 365439f 25f
+press B 365447f 10f
+press B 365447f 10f
+press A 365472f 10f
+press A 365472f 10f
+press A 365489f 10f every 50f until 365740f
+press B 365504f 10f every 130f until 365765f
+stick -156 0 365539f 25f
+stick 156 0 365639f 25f
+stick -156 0 365739f 25f
+press A 365760f 10f
+stick 156 0 365760f 25f
+press A 365789f 10f
+press A 365810f 10f every 50f until 366111f
+press B 365825f 10f every 130f until 366086f
+stick -156 0 365860f 25f
+stick 156 0 365960f 25f
+stick -156 0 366060f 25f
+press A 366312f 10f every 50f until 366613f
+stick 156 0 366312f 25f
+press B 366377f 10f every 130f until 366638f
+stick -156 0 366412f 25f
+stick 156 0 366512f 25f
+stick -156 0 366612f 25f
+press A 366630f 10f
+stick 156 0 366630f 25f
+press A 366662f 10f
+press A 366680f 10f every 50f until 366931f
+press B 366695f 10f every 130f until 366956f
+stick -156 0 366730f 25f
+stick 156 0 366830f 25f
+stick -156 0 366930f 25f
+press A 366948f 10f
+stick 156 0 366948f 25f
+press A 366980f 10f
+press A 366998f 10f every 50f until 367299f
+press B 367013f 10f every 130f until 367274f
+stick -156 0 367048f 25f
+stick 156 0 367148f 25f
+stick -156 0 367248f 25f
+press A 367500f 10f every 50f until 367801f
+stick 156 0 367500f 25f
+press B 367565f 10f every 130f until 367826f
+stick -156 0 367600f 25f
+stick 156 0 367700f 25f
+stick -156 0 367800f 25f
+press A 367818f 10f
+stick 156 0 367818f 25f
+press A 367850f 10f
+press A 367868f 10f every 50f until 368119f
+press B 367883f 10f every 130f until 368144f
+stick -156 0 367918f 25f
+stick 156 0 368018f 25f
+stick -156 0 368118f 25f
+press A 368136f 10f
+stick 156 0 368136f 25f
+press A 368168f 10f
+press A 368186f 10f every 50f until 368487f
+press B 368201f 10f every 130f until 368462f
+stick -156 0 368236f 25f
+stick 156 0 368336f 25f
+stick -156 0 368436f 25f
+press A 368688f 10f every 50f until 368989f
+stick 156 0 368688f 25f
+press B 368753f 10f every 130f until 369014f
+stick -156 0 368788f 25f
+stick 156 0 368888f 25f
+stick -156 0 368988f 25f
+press A 369006f 10f
+stick 156 0 369006f 25f
+press A 369038f 10f
+press A 369056f 10f every 50f until 369307f
+press B 369071f 10f every 130f until 369332f
+stick -156 0 369106f 25f
+stick 156 0 369206f 25f
+stick -156 0 369306f 25f
+press A 369324f 10f
+stick 156 0 369324f 25f
+press A 369356f 10f
+press A 369374f 10f every 50f until 369675f
+press B 369389f 10f every 130f until 369650f
+stick -156 0 369424f 25f
+stick 156 0 369524f 25f
+stick -156 0 369624f 25f
+press A 369876f 10f every 50f until 370177f
+stick 156 0 369876f 25f
+press B 369941f 10f every 130f until 370202f
+stick -156 0 369976f 25f
+stick 156 0 370076f 25f
+stick -156 0 370176f 25f
+press A 370194f 10f
+stick 156 0 370194f 25f
+press A 370226f 10f
+press A 370244f 10f every 50f until 370495f
+press B 370259f 10f every 130f until 370520f
+stick -156 0 370294f 25f
+stick 156 0 370394f 25f
+stick -156 0 370494f 25f
+press A 370512f 10f
+stick 156 0 370512f 25f
+press A 370544f 10f
+press A 370562f 10f every 50f until 370863f
+press B 370577f 10f every 130f until 370838f
+stick -156 0 370612f 25f
+stick 156 0 370712f 25f
+stick -156 0 370812f 25f
+press A 371065f 10f every 50f until 371366f
+stick 156 0 371065f 25f
+press B 371130f 10f every 130f until 371391f
+stick -156 0 371165f 25f
+stick 156 0 371265f 25f
+stick -156 0 371365f 25f
+press A 371382f 10f
+stick 156 0 371382f 25f
+press A 371415f 10f
+press A 371432f 10f every 50f until 371683f
+press B 371447f 10f every 130f until 371708f
+stick -156 0 371482f 25f
+stick 156 0 371582f 25f
+stick -156 0 371682f 25f
+press A 371700f 10f
+stick 156 0 371700f 25f
+press A 371732f 10f
+press A 371750f 10f every 50f until 372051f
+press B 371765f 10f every 130f until 372026f
+stick -156 0 371800f 25f
+stick 156 0 371900f 25f
+stick -156 0 372000f 25f
+press A 372252f 10f every 50f until 372553f
+stick 156 0 372252f 25f
+press B 372317f 10f every 130f until 372578f
+stick -156 0 372352f 25f
+stick 156 0 372452f 25f
+stick -156 0 372552f 25f
+press A 372570f 10f
+stick 156 0 372570f 25f
+press A 372602f 10f
+press A 372620f 10f every 50f until 372921f
+press B 372635f 10f every 130f until 372896f
+stick -156 0 372670f 25f
+stick 156 0 372770f 25f
+stick -156 0 372870f 25f
+press A 373122f 10f
+press A 373218f 10f
+press A 373317f 10f
+press R 374707f 8f
+press R 374802f 12f
+press R 374898f 20f
+press A 375651f 10f every 84f until 376324f
+press A 376323f 10f
+stick 156 0 376323f 25f
+stick 156 0 376323f 25f
+press A 376373f 10f
+press A 376373f 10f
+press B 376388f 10f
+press B 376388f 10f
+press A 376423f 10f
+press A 376423f 10f
+stick -156 0 376423f 25f
+stick -156 0 376423f 25f
+press A 376473f 10f
+press A 376473f 10f
+press B 376518f 10f
+press B 376518f 10f
+press A 376523f 10f
+press A 376523f 10f
+stick 156 0 376523f 25f
+stick 156 0 376523f 25f
+press A 376573f 10f
+press A 376573f 10f
+press A 376623f 10f
+press A 376623f 10f
+stick -156 0 376623f 25f
+stick -156 0 376623f 25f
+press A 376641f 10f
+stick 156 0 376641f 25f
+press B 376648f 10f
+press B 376648f 10f
+press A 376673f 10f
+press A 376673f 10f
+press A 376691f 10f every 50f until 376942f
+press B 376706f 10f every 130f until 376967f
+stick -156 0 376741f 25f
+stick 156 0 376841f 25f
+stick -156 0 376941f 25f
+press A 376959f 10f
+stick 156 0 376959f 25f
+press A 376991f 10f
+press A 377009f 10f every 50f until 377310f
+press B 377024f 10f every 130f until 377285f
+stick -156 0 377059f 25f
+stick 156 0 377159f 25f
+stick -156 0 377259f 25f
+press A 377511f 10f every 50f until 377812f
+stick 156 0 377511f 25f
+press B 377576f 10f every 130f until 377837f
+stick -156 0 377611f 25f
+stick 156 0 377711f 25f
+stick -156 0 377811f 25f
+press A 377817f 10f
+stick 156 0 377817f 25f
+press A 377861f 10f
+press A 377867f 10f every 50f until 378118f
+press B 377882f 10f every 130f until 378143f
+stick -156 0 377917f 25f
+stick 156 0 378017f 25f
+stick -156 0 378117f 25f
+press A 378135f 10f
+stick 156 0 378135f 25f
+press A 378167f 10f
+press A 378185f 10f every 50f until 378486f
+press B 378200f 10f every 130f until 378461f
+stick -156 0 378235f 25f
+stick 156 0 378335f 25f
+stick -156 0 378435f 25f
+press A 379887f 8f
+stick -100 -156 379995f 200f
+press A 380505f 8f
+stick 0 -156 380610f 200f
+press A 381120f 8f
+stick -60 -156 381225f 200f
+press A 381945f 8f
+stick -100 -156 382050f 200f
+press A 382563f 8f
+stick -100 -156 382665f 200f
+press A 383340f 8f
+stick -60 -156 383445f 200f
+press A 383955f 8f
+stick -60 -156 384060f 200f
+press A 384564f 8f
+stick 0 -156 384669f 200f
+press A 385386f 8f
+stick -156 -100 385492f 200f
+press A 386004f 8f
+stick -156 -100 386109f 200f
+press A 386781f 8f
+stick -100 -156 386886f 200f
+press A 387396f 8f
+stick -156 -156 387504f 200f
+press A 388012f 8f
+stick -100 -156 388119f 200f
+press A 388629f 8f
+stick -156 -100 388734f 200f
+press A 391008f 8f
+stick -60 -156 391110f 200f
+press A 391617f 8f
+stick -156 -156 391716f 200f
+press A 392229f 8f every 609f until 393448f
+stick -156 -100 392328f 200f
+stick -60 -156 392937f 200f
+stick -100 -156 393546f 200f
+press A 394059f 8f every 609f until 395278f
+stick -100 -156 394158f 200f
+stick 0 -156 394767f 200f
+stick -156 -156 395376f 200f
+press A 395889f 8f every 609f until 397108f
+stick -156 -156 395988f 200f
+stick -100 -156 396597f 200f
+stick -100 -156 397206f 200f
+press A 397719f 8f every 609f until 398938f
+stick -60 -156 397818f 200f
+stick -156 -100 398427f 200f
+stick -156 -156 399036f 200f
+press A 400740f 8f every 669f until 402079f
+stick 156 -100 400839f 250f
+stick -156 -100 401508f 250f
+stick -156 -156 402180f 250f
+press A 402750f 8f
+stick 100 -156 402849f 250f
+press A 403419f 8f
+stick 100 -156 403518f 250f
+press A 404085f 8f every 669f until 405424f
+stick -156 -156 404184f 250f
+stick 100 -156 404853f 250f
+stick -100 -156 405525f 250f
+press A 406095f 8f every 669f until 408103f
+stick 100 -156 406194f 250f
+stick -156 -100 406863f 250f
+stick -60 -156 407532f 250f
+stick -60 -156 408201f 250f
+press A 408772f 8f
+stick 0 -156 408873f 250f
+press A 409443f 8f
+stick -156 -100 409542f 250f
+press A 410113f 8f
+stick 100 -156 410212f 250f
+press A 410784f 8f
+stick -60 -156 410883f 250f
+press A 412677f 10f
+press A 412785f 10f
+press A 412894f 10f
+press A 413400f 10f
+press A 413505f 10f
+press A 413614f 10f
+press A 414120f 10f
+press A 414228f 10f
+press A 414335f 10f
+press A 414840f 10f every 108f until 415057f
+press A 415560f 10f every 108f until 415777f
+press A 416280f 10f every 108f until 416497f
+press A 417000f 10f every 108f until 417217f
+press A 417723f 10f
+press A 417828f 10f
+press A 417936f 10f
+press A 418443f 10f
+press A 418551f 10f
+press A 418656f 10f
+press A 419163f 10f every 108f until 419380f
+press A 420279f 10f every 108f until 420604f
+stick 156 30 421682f 60f
+stick 156 30 421950f 40f
+stick 156 30 422199f 30f
+stick 100 0 422430f 20f
+press A 423172f 10f
+stick -40 0 423702f 10f
+press A 423910f 10f
+stick 156 -60 424629f 30f
+stick 100 -30 424863f 20f
+press A 425085f 10f
+press A 426231f 10f
+press A 426669f 10f
+press A 426747f 10f
+press A 426855f 10f
+press A 429207f 10f
+press A 429291f 10f
+press A 429393f 10f
+press A 431373f 10f every 108f until 431698f
+press A 431806f 10f
+press A 432286f 10f every 109f until 432505f
+press A 432609f 10f
+press A 432687f 10f
+press A 433032f 10f
+press A 433125f 10f
+press A 433233f 10f
+press A 433338f 10f
+press A 433446f 10f
+press A 433791f 10f every 108f until 434116f
+press A 434220f 10f
+press A 434565f 10f every 108f until 434998f
+press A 435339f 10f
+press A 435417f 10f every 108f until 435742f
+press A 436041f 10f every 108f until 436366f
+press A 436464f 10f
+press A 436782f 10f every 108f until 437215f
+press A 437718f 10f every 108f until 438043f
+press A 438151f 10f
+press A 438492f 10f every 108f until 438709f
+press A 438817f 10f
+press A 438927f 10f
+press A 439266f 10f
+press A 439374f 10f
+press A 439483f 10f
+press A 439593f 10f
+press A 439701f 10f
+press A 440043f 10f
+press A 440149f 10f
+press A 440257f 10f
+press A 440367f 10f
+press A 440475f 10f
+press A 440817f 10f every 108f until 441250f
+press A 441591f 10f every 108f until 442024f
+press A 442365f 10f every 108f until 442798f
+press A 443139f 10f
+press A 443247f 10f
+press A 443356f 10f
+press A 443464f 10f
+press A 443571f 10f
+press A 444076f 10f
+press A 444186f 10f
+press A 444294f 10f
+press A 444399f 10f
+press A 444507f 10f
+press A 444852f 10f
+press A 444930f 10f every 108f until 445147f
+press A 445251f 10f
+press A 445830f 10f
+press A 445935f 10f
