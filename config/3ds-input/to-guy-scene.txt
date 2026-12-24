@@ -1,0 +1,87 @@
+# Tales of the Abyss 3DS (US): from the end of ramdas.txt (Luke at Ramdas, prompt "A Talk", frame 75000) to the end of the scene in Luke's room with Guy ("Luke...fragm..." the voice, then Guy at the
+# window, about 7000 frames of A presses), in FRAMES from the process start. Use: `--script continue.txt --script ramdas.txt --script to-guy-scene.txt`; control is back in the room at about frame 170 500.
+# Recorded from a hand-driven --control session (the waits between its commands are in the frame numbers) and screenshot-checked at each door: corridor door, A (Ramdas restarts his talk: the A series
+# of a14 ends it, "Another Boring Day" skit prompt shows), the corridor north end (stand centred on the door, "A Enter"), the gallery door, the lounge (map cap_i06_07) and back, then the corridor
+# left-wall door ("A Exit") to the courtyard, the courtyard ring (to-save-point.txt read backwards: legs reversed, sticks negated) and the stairs to "Luke's Room".
+stick 156 0 76637f 120f
+stick 0 156 76782f 40f
+stick -156 0 76892f 12f
+press A 77920f 18f
+stick 0 156 79720f 2600f
+press A 82958f 8f every 150f until 85953f
+stick 0 156 87372f 2000f
+stick 0 156 90327f 40f
+press A 90597f 18f
+stick 0 156 93732f 700f
+stick 156 0 95391f 20f
+stick 0 156 95661f 60f
+press A 96537f 18f
+stick 0 156 99570f 100f
+press A 100662f 18f
+stick 0 -156 106062f 250f
+press A 106602f 18f
+stick 0 -156 109344f 400f
+press A 110065f 18f
+stick -156 0 112845f 60f
+stick 0 -156 113115f 900f
+stick -156 0 114195f 40f
+stick -60 156 115170f 600f
+press A 116481f 18f
+stick 0 -156 118477f 135f
+stick -100 -156 118945f 135f
+stick -156 0 119413f 135f
+stick -80 -156 119881f 90f
+stick -80 -156 120304f 90f
+stick -80 -156 120727f 90f
+stick 156 0 121150f 63f
+stick 156 0 121546f 63f
+stick 156 0 121942f 63f
+stick -156 0 122338f 180f
+stick -156 0 122851f 90f
+stick -156 0 123274f 180f
+stick 0 156 123787f 90f
+stick 156 0 124210f 90f
+stick 0 -156 124633f 270f
+stick -156 -156 125236f 270f
+stick -156 0 125839f 270f
+stick -40 -156 126442f 270f
+stick -40 -156 127045f 270f
+stick -40 -156 127648f 270f
+stick -40 -156 128251f 270f
+stick -156 30 128854f 270f
+stick -156 30 129457f 270f
+stick -156 30 130060f 270f
+stick -156 30 130663f 270f
+stick 0 156 131266f 270f
+stick -156 100 131869f 270f
+stick -156 0 132472f 270f
+stick -156 0 133075f 270f
+stick 0 -156 133678f 270f
+stick 156 -156 134281f 270f
+stick 156 0 134884f 270f
+stick 156 0 135487f 270f
+stick 0 156 136090f 270f
+stick 0 156 136693f 270f
+stick 0 156 137296f 270f
+stick 0 156 137899f 270f
+stick -156 156 138502f 270f
+stick -156 156 139105f 270f
+stick -156 156 139708f 270f
+stick -156 156 140311f 270f
+stick -156 0 140914f 450f
+stick 0 -156 141697f 450f
+stick -156 0 142480f 540f
+stick 156 0 143353f 540f
+stick 0 156 144226f 540f
+stick 0 156 145099f 540f
+stick 0 156 145972f 450f
+stick 156 100 146755f 360f
+stick -156 0 147448f 360f
+stick 0 156 148141f 540f
+stick 0 156 149014f 540f
+stick 0 156 149887f 540f
+stick -156 40 153505f 160f
+stick 0 156 154570f 300f
+press A 155343f 18f
+press A 158531f 8f every 140f until 160926f
+press A 165401f 8f every 140f until 170396f
