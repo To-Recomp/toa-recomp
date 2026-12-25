@@ -1,0 +1,9 @@
+# A battle that does not end with the recorded inputs (a fight is not frame-exact): attack with A, an arte with B, step to and fro with the circle pad; the results screens
+# take A. Played after the recorded part of a battle place by `tools/flow_build.py --loop MAP:config/3ds-input/flow/battle-loop.txt:FRAMES`, in frames from its start.
+press A 0f 10f every 50f until 30000f
+press B 25f 10f every 130f until 30000f
+stick 156 0 0f 25f every 200f until 30000f
+stick -156 0 100f 25f every 200f until 30000f
+# Tear's battle tutorial ("Use R and the circle pad" moves the target lock, then "Press R"; the fight stands still until it is done): hold R while the pad is pushed, every 400 frames
+press R 10f 90f every 400f until 30000f
+stick 156 0 10f 90f every 400f until 30000f

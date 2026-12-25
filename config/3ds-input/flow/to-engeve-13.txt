@@ -591,3 +591,9 @@ press A 62183f 10f
 press A 62201f 10f every 50f until 62251f
 press B 62216f 10f
 stick -156 0 62251f 25f
+press A 62336f 10f every 50f until 92336f
+press B 62361f 10f every 130f until 92336f
+stick 156 0 62336f 25f every 200f until 92336f
+stick -156 0 62436f 25f every 200f until 92336f
+press R 62346f 90f every 400f until 92336f
+stick 156 0 62346f 90f every 400f until 92336f

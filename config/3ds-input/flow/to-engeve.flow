@@ -16,18 +16,21 @@ play config/3ds-input/flow/to-engeve-06.txt
 waitmem *0x4f5578+0x3dc 0x289 6000f quit
 play config/3ds-input/flow/to-engeve-07.txt
 waitmem *0x4f5578+0x3dc 0x49 72750f quit
+clear
 play config/3ds-input/flow/to-engeve-08.txt
 waitmem *0x4f5578+0x3dc 0x139 12852f quit
 play config/3ds-input/flow/to-engeve-09.txt
 waitmem *0x4f5578+0x3dc 0x289 56568f quit
 play config/3ds-input/flow/to-engeve-10.txt
-waitmem *0x4f5578+0x3dc 0x139 6390f quit
+waitmem *0x4f5578+0x3dc 0x139 30000f quit
+clear
 play config/3ds-input/flow/to-engeve-11.txt
 waitmem *0x4f5578+0x3dc 0x13a 191608f quit
 play config/3ds-input/flow/to-engeve-12.txt
 waitmem *0x4f5578+0x3dc 0x289 6638f quit
 play config/3ds-input/flow/to-engeve-13.txt
 waitmem *0x4f5578+0x3dc 0x13a 124516f quit
+clear
 play config/3ds-input/flow/to-engeve-14.txt
 waitmem *0x4f5578+0x3dc 0x1f8 122118f quit
 play config/3ds-input/flow/to-engeve-15.txt

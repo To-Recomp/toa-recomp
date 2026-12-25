@@ -17,3 +17,9 @@ press A 3087f 10f every 50f until 3187f
 stick 156 0 3087f 25f
 press B 3152f 10f
 stick -156 0 3187f 25f
+press A 3272f 10f every 50f until 33272f
+press B 3297f 10f every 130f until 33272f
+stick 156 0 3272f 25f every 200f until 33272f
+stick -156 0 3372f 25f every 200f until 33272f
+press R 3282f 90f every 400f until 33272f
+stick 156 0 3282f 90f every 400f until 33272f
