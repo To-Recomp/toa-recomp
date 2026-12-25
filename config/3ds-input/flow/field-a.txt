@@ -1,0 +1,2 @@
+# A tap every 120 frames in the field (scene boxes, the coachman): played by `gate` only while the game is in its field mode and no menu is open
+press A 0f 8f every 120f until 200000f

@@ -1,0 +1,2 @@
+# B every 40 frames: played by `gate` only while the main menu is open, so a menu opened by mistake is closed again (a page needs one B, the menu itself another)
+press B 0f 8f every 40f until 200000f

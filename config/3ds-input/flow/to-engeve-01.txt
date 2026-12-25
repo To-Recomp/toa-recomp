@@ -1,6 +1,0 @@
-# to-engeve, place 0x62 (entered at frame 6645 of the reference run); times in frames from entering it
-stick -156 156 1906f 150f
-stick -156 120 2927f 300f
-stick -156 40 4033f 350f
-stick -40 156 5260f 150f
-press A 6451f 18f

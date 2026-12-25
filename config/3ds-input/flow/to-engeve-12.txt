@@ -1,7 +1,0 @@
-# to-engeve, place 0x13a (entered at frame 301160 of the reference run); times in frames from entering it
-press A 1261f 8f
-stick -100 -156 1366f 200f
-press A 1879f 8f every 615f until 3109f
-stick -100 -156 1982f 200f
-stick -60 -156 2599f 200f
-stick -156 -100 3214f 200f
