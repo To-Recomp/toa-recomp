@@ -1,6 +1,5 @@
 # to-engeve, place 0x139 (entered at frame 205356 of the reference run); times in frames from entering it
 press A 42f 10f every 50f until 242f
-press B 87f 10f every 130f until 217f
 stick 156 0 92f 25f
 stick -156 0 192f 25f
 press A 1923f 10f
