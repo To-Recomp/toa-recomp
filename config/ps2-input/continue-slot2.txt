@@ -1,0 +1,9 @@
+# continue.txt for the save in slot 2 (the Tataroo Valley save point, saved by tataroo-valley-undub.txt): the same taps with one d-pad step down on the Load list before the slot is picked.
+# Use: --script continue-slot2.txt (control at about 150 s, Luke on the save point in Tataroo Valley), then menu-items-undub.txt or your own input. Confirm is cross (US and undub).
+press start 60 0.3
+press cross 96.30 0.67
+press down 103.00 4f
+press cross 106.01 0.19
+press up 112.81 0.12
+press cross 114.58 0.17
+press cross 138.32 0.23

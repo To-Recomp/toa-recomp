@@ -1,0 +1,24 @@
+# Tales of the Abyss PS2 undub: Tataroo Valley to the first battle and its victory screen (EXP 5, Gald 15, Time 00'15"66, Grade +1.08) (the same route as the US to-first-battle.txt, replayed on the undub from the log of the hand-driven run).
+# Times are seconds of guest time (the deterministic clock), recorded from a hand-driven game_run --control session on the undub (US executable: confirm is cross) with pause-at, run and gpress; the US scripts do not replay there from the Ramdas talk on.
+press up 2520.960 15.910
+press up 2546.910 7.570
+press right 2566.530 6.070
+press up 2572.870 3.000
+press down 2604.240 7.840
+press left 2612.350 5.940
+press down 2629.930 9.640
+press cross 2650.640 0.220
+press cross 2652.650 0.200
+press cross 2654.660 0.230
+press cross 2656.590 0.230
+press cross 2658.490 0.220
+press cross 2660.360 0.200
+press cross 2663.530 0.130
+press cross 2666.030 0.300
+press cross 2668.620 0.280
+press cross 2671.170 0.300
+press cross 2673.700 0.270
+press cross 2676.110 0.270
+press cross 2678.180 0.250
+press cross 2680.930 0.350
+press cross 2700.000 0.200
