@@ -21,7 +21,10 @@ with REGEX made from `--wait` (`{}` = the escaped name; no spaces, the control f
 from __future__ import annotations
 
 import argparse
+import bisect
+import math
 import re
+import struct
 import sys
 from pathlib import Path
 
@@ -197,7 +200,83 @@ def build_ps2(script: str, log: str, out_dir: str, name: str, place: str, wait_t
     return compose(script, spots, out_dir, name, Millis, round(timeout * 1000), loops or {}, header, wait)
 
 
+def series(log: str, word: str) -> list[tuple[int, int]]:
+    """(frame, value) of every change of `word` in a watch log."""
+    pat = re.compile(r"watch " + re.escape(word) + r": (?:first )?(0x[0-9a-fA-F]+) at frame (\d+)")
+    return [(int(m.group(2)), int(m.group(1), 16)) for m in pat.finditer(log)]
+
+
+def as_float(bits: int) -> float:
+    return struct.unpack("<f", struct.pack("<I", bits))[0]
+
+
+def route(log: str, word: str, place: int, xw: str, zw: str, modew: str, field: int, menuw: str, step: float, skip: int = 300, jump: float = 400.0, visit: int = -1, overshoot: float = 0.0) -> list[tuple[float, float]]:
+    """The way a run walked through one visit of a place (map index `place`, the `visit`th, the last by default), as waypoints about `step` units apart.
+    Positions are the float words xw and zw (a field object's x and z); only moments with the mode word `modew` at `field` and the menu word `menuw` at 0
+    count (a battle or a menu leaves the position as it was or shows another object's), the first `skip` frames of the visit are ignored (the pointer to the
+    object is stale then) and a jump of more than `jump` units between two changes ends a stretch (a scene, a battle's return): its few points stay out unless
+    the stretch has at least ten different positions. The last position of the visit is always a waypoint, and with `overshoot` one more follows, that many units on along the
+    heading of the last 100 units (the run left the place at that position while walking: a walk that stops short of the exit's edge never leaves)."""
+    maps = series(log, word)
+    spans = [(f, maps[i + 1][0] if i + 1 < len(maps) else 1 << 60) for i, (f, v) in enumerate(maps) if v == place and (i == 0 or maps[i - 1][1] != place)]
+    if not spans:
+        raise ValueError(f"place {place:#x} not in the log")
+    t0, t1 = spans[visit]
+    xs, zs, modes, menus = (series(log, w) for w in (xw, zw, modew, menuw))
+
+    def at(seq: list[tuple[int, int]], t: int) -> int:
+        i = bisect.bisect_right([f for f, _ in seq], t) - 1
+        return seq[i][1] if i >= 0 else 0
+
+    moments = sorted({f for f, _ in xs + zs if t0 + skip <= f < t1})
+    stretches: list[list[tuple[float, float]]] = [[]]
+    for f in moments:
+        if at(modes, f) != field or at(menus, f) != 0:
+            continue
+        p = (as_float(at(xs, f)), as_float(at(zs, f)))
+        cur = stretches[-1]
+        if cur and math.dist(cur[-1], p) > jump:
+            stretches.append([])
+            cur = stretches[-1]
+        cur.append(p)
+    kept = [st for st in stretches if len(st) >= 10 and len({(round(x), round(z)) for x, z in st}) >= 10]  # a flicker between two values is not a walk
+    points = [p for st in kept for p in st]
+    out: list[tuple[float, float]] = []
+    for p in points:
+        if not out or math.dist(out[-1], p) >= step:
+            out.append(p)
+    if points and out[-1] != points[-1]:
+        out.append(points[-1])
+    if points and overshoot:
+        last = points[-1]
+        back = next((p for p in reversed(points) if math.dist(p, last) >= 100), None)
+        if back:
+            d = math.dist(back, last)
+            out.append((last[0] + (last[0] - back[0]) / d * overshoot, last[1] + (last[1] - back[1]) / d * overshoot))
+    return out
+
+
+def steer_lines(points: list[tuple[float, float]], xref: str, zref: str, radius: float, timeout: int, pad: str, final_radius: float | None = None) -> list[str]:
+    """One `steer` line per waypoint (the last with `final_radius`)."""
+    return [f"steer {xref} {zref} {x:.0f} {z:.0f} {final_radius if (final_radius is not None and i + 1 == len(points)) else radius:g} {timeout}f {pad}" for i, (x, z) in enumerate(points)]
+
+
+def main_route(argv: list[str]) -> int:
+    p = argparse.ArgumentParser(prog="flow_build.py route", description="steer lines for the way a reference run walked through a place")
+    p.add_argument("watch_log"), p.add_argument("place", type=lambda s: int(s, 0))
+    p.add_argument("--word", default="*0x4f5578+0x3dc"), p.add_argument("--x", default="*0x4fcf7c+0xd8"), p.add_argument("--z", default="*0x4fcf7c+0xe0")
+    p.add_argument("--mode", default="0x50b3dc"), p.add_argument("--field", type=lambda s: int(s, 0), default=3), p.add_argument("--menu", default="0x4d0a1c")
+    p.add_argument("--step", type=float, default=250), p.add_argument("--radius", type=float, default=80), p.add_argument("--timeout", type=int, default=1500)
+    p.add_argument("--pad", default="1 0 0 -1", help="the camera matrix M0 M1 M2 M3 of the steer command"), p.add_argument("--visit", type=int, default=-1), p.add_argument("--overshoot", type=float, default=0, help="a last waypoint this far beyond the run's last position, along its heading")
+    a = p.parse_args(argv)
+    pts = route(Path(a.watch_log).read_text("utf-8", errors="replace"), a.word, a.place, a.x, a.z, a.mode, a.field, a.menu, a.step, visit=a.visit, overshoot=a.overshoot)
+    print("\n".join(steer_lines(pts, a.x, a.z, a.radius, a.timeout, a.pad)))
+    return 0
+
+
 def main(argv: list[str]) -> int:
+    if argv and argv[0] == "route":
+        return main_route(argv[1:])
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     p.add_argument("--ps2", action="store_true", help="a PS2 flow: times in seconds, places named by the game's log lines")
     p.add_argument("script"), p.add_argument("watch_log"), p.add_argument("out_dir"), p.add_argument("name")

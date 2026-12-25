@@ -28,11 +28,12 @@ class ScriptTests(unittest.TestCase):
                     self.assertRegex(rest[3], TIME, f"{f.name}:{no}")
 
     def test_flows_wait_for_places_and_play_existing_parts(self):
-        """A flow is a `3ds-run --control` file: `watch`/`waitmem WORD VALUE TIMEOUT quit`/`play FILE`/`clear`, run from the repository root."""
+        """A flow is a `3ds-run --control` file: `watch`/`waitmem WORD VALUE TIMEOUT quit`/`play FILE`/`gate FILE CONDS`/`steer ...`/`clear`, run from the repository root."""
         root = DIR.parent.parent
         flows = sorted((DIR / "flow").glob("*.flow"))
         self.assertTrue(flows)
         word = re.compile(r"^(0x[0-9a-fA-F]+|\*0x[0-9a-fA-F]+(\+0x[0-9a-fA-F]+)?)$")
+        cond = r"^(0x[0-9a-fA-F]+|\*0x[0-9a-fA-F]+(\+0x[0-9a-fA-F]+)?)(==|!=|<f|>f|<|>)(0x[0-9a-fA-F]+|-?\d+(\.\d+)?)$"
         for f in flows:
             waited = 0
             for no, raw in enumerate(f.read_text("utf-8").splitlines(), 1):
@@ -57,6 +58,20 @@ class ScriptTests(unittest.TestCase):
                 elif w[0] == "clear":
                     self.assertEqual(len(w), 1, where)
                     self.assertGreater(waited, 0, f"{where}: clear before the first waitmem")
+                elif w[0] == "gate":  # gate FILE WORD<op>VALUE ...: a script played only while the words hold
+                    self.assertGreater(len(w), 2, where)
+                    self.assertTrue((root / w[1]).is_file(), f"{where}: {w[1]} does not exist")
+                    for c in w[2:]:
+                        self.assertRegex(c, cond, where)
+                elif w[0] == "steer":  # steer XWORD ZWORD TX TZ RADIUS TIMEOUT M0 M1 M2 M3 [WORD==VALUE ...] [while WORD==VALUE ...]
+                    self.assertGreater(len(w), 11, where)
+                    self.assertRegex(w[1], word, where)
+                    self.assertRegex(w[2], word, where)
+                    for n in w[3:6] + w[7:11]:
+                        self.assertRegex(n, r"^-?\d+(\.\d+)?$", where)
+                    self.assertRegex(w[6], TIME, where)
+                    for c in w[11:]:
+                        self.assertTrue(c in ("while", "quit") or re.match(cond, c), f"{where}: {c}")
                 else:
                     self.fail(f"{where}: unknown flow command {w[0]}")
             self.assertGreater(waited, 1, f.name)

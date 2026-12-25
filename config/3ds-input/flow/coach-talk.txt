@@ -1,0 +1,3 @@
+# Tataroo second area, at the coachman's z (past 2150, x before 1010): walk right to him and talk (A), "I need payment in advance", then the scene of the coach (map 0x1f8). Played by `gate`.
+stick 156 0 0f 100000f
+press A 0f 8f every 100f until 100000f

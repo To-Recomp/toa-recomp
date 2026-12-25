@@ -1,0 +1,2 @@
+# Tataroo second area, the last stretch to the coachman (x 600 to 1000, z before 2150): walk down along the wall (a random walk of to-engeve-14.txt bounces off the wall at x 844). Played by `gate` only while the game is in its field mode there.
+stick 30 -156 0f 100000f

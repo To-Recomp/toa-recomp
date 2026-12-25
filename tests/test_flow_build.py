@@ -22,6 +22,74 @@ press B 5100f 4f
 """
 
 
+def _bits(v: float) -> str:
+    import struct
+    return f"0x{struct.unpack('<I', struct.pack('<f', v))[0]:08x}"
+
+
+def _walk_log() -> str:
+    """A run: map 0x10 until frame 5000, then map 0x11, in which it walks east 30 units every 10 frames from frame 5400 (x = 0 to 1770). The main menu is open from
+    frame 5505 to 5525 (the samples at x = 330 and 360), a fight (mode 6) holds from frame 5800 to its end with the fight's own coordinates (x = 0)."""
+    rows = ["watch M: first 0x00000010 at frame 0", "watch M: 0x00000011 at frame 5000", "watch MODE: first 0x00000003 at frame 0", "watch MENU: first 0x00000000 at frame 0"]
+    events = [(5505, "watch MENU: 0x00000001"), (5525, "watch MENU: 0x00000000"), (5800, "watch MODE: 0x00000006")]
+    for k in range(60):
+        frame = 5400 + 10 * k
+        x = 30.0 * k if frame < 5800 else 0.0
+        events += [(frame, f"watch X: {_bits(x)}"), (frame, f"watch Z: {_bits(100.0)}")]
+    events.append((6100, "watch MODE: 0x00000003"))
+    return "\n".join(rows + [f"{text} at frame {frame}" for frame, text in sorted(events, key=lambda e: e[0])])
+
+
+class RouteTests(unittest.TestCase):
+    def test_route_keeps_the_field_walk_only(self):
+        pts = flow_build.route(_walk_log(), "M", 0x11, "X", "Z", "MODE", 3, "MENU", step=1, skip=0)
+        xs = [x for x, _ in pts]
+        self.assertEqual(xs, [30.0 * k for k in range(40) if k not in (11, 12)])  # not the menu's two samples, not the fight's
+
+    def test_route_thins_to_the_step_and_ends_at_the_last_position(self):
+        pts = flow_build.route(_walk_log(), "M", 0x11, "X", "Z", "MODE", 3, "MENU", step=100, skip=0)
+        xs = [x for x, _ in pts]
+        self.assertTrue(all(b - a >= 100 for a, b in zip(xs, xs[1:-1])), xs)
+        self.assertEqual((xs[0], xs[-1]), (0.0, 30.0 * 39))
+
+    def test_route_ignores_the_start_of_the_visit(self):
+        pts = flow_build.route(_walk_log(), "M", 0x11, "X", "Z", "MODE", 3, "MENU", step=1, skip=200)  # the first 200 frames of the visit end at frame 5200: nothing is lost
+        self.assertEqual(len(pts), 38)
+        pts = flow_build.route(_walk_log(), "M", 0x11, "X", "Z", "MODE", 3, "MENU", step=1, skip=500)  # frames 5500 on: the walk from k = 10 (x = 300)
+        self.assertEqual(pts[0][0], 300.0)
+
+    def test_route_overshoot_goes_on_along_the_last_heading(self):
+        pts = flow_build.route(_walk_log(), "M", 0x11, "X", "Z", "MODE", 3, "MENU", step=100, skip=0, overshoot=250)
+        self.assertEqual(pts[-2], (30.0 * 39, 100.0))
+        self.assertAlmostEqual(pts[-1][0], 30.0 * 39 + 250)
+        self.assertAlmostEqual(pts[-1][1], 100.0)
+
+    def test_route_steer_lines(self):
+        lines = flow_build.steer_lines([(10.0, 20.0), (30.4, 40.6)], "X", "Z", 80, 1500, "1 0 0 -1", final_radius=120)
+        self.assertEqual(lines, ["steer X Z 10 20 80 1500f 1 0 0 -1", "steer X Z 30 41 120 1500f 1 0 0 -1"])
+
+
+class FlowFilesTests(unittest.TestCase):
+    FLOW = Path(__file__).resolve().parent.parent / "config" / "3ds-input" / "flow"
+
+    def body(self, name: str) -> str:
+        return "\n".join(l for l in (self.FLOW / name).read_text("utf-8").splitlines() if not l.startswith("#"))
+
+    def test_jp_flow_is_the_us_flow_with_the_jp_words(self):
+        us = self.body("to-engeve.flow")
+        for a, b in (("*0x4f5578+0x3dc", "*0x4f0500+0x3dc"), ("*0x4fcf7c", "*0x4f7f04"), ("0x50b3dc", "0x506374"), ("0x4d0a1c", "0x4cba1c")):
+            us = us.replace(a, b)
+        self.assertEqual(us, self.body("jp-to-engeve.flow"))
+
+    def test_every_played_file_exists_and_the_steer_lines_stay_in_their_place(self):
+        text = (self.FLOW / "to-engeve.flow").read_text("utf-8")
+        for line in text.splitlines():
+            if line.startswith(("play ", "gate ")):
+                self.assertTrue(Path(__file__).resolve().parent.parent.joinpath(line.split()[1]).is_file(), line)
+            if line.startswith("steer "):
+                self.assertTrue(line.split(" while ")[0].endswith(("==0x62", "==0x139", "==0x13a")), line)
+
+
 class FlowBuildTests(unittest.TestCase):
     def test_places_skip_short_and_repeated_values(self):
         # 0x288 lasts 900 frames, 0x62 2000 (its flicker to 0 is ignored), 0x64 2000, and the last value has no end to measure
