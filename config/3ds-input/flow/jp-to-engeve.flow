@@ -1,0 +1,38 @@
+# Flow of the JP post-Guy route to Engeve: the same places and parts as to-engeve.flow (the JP game has the same map indices and, after the Guy scene, the same rooms), with the JP state word (*0x4f0500+0x3dc). Needs the JP hall save made by
+# jp-to-hall-save.txt, `--script config/3ds-input/continue.txt --control config/3ds-input/flow/jp-to-engeve.flow` from the repository root; a place that does not come in time ends the run with status 4.
+watch *0x4f0500+0x3dc
+waitmem *0x4f0500+0x3dc 0x288 6000f quit
+waitmem *0x4f0500+0x3dc 0x62 10278f quit
+play config/3ds-input/flow/to-engeve-01.txt
+waitmem *0x4f0500+0x3dc 0x63 13374f quit
+play config/3ds-input/flow/to-engeve-02.txt
+waitmem *0x4f0500+0x3dc 0x65 119862f quit
+play config/3ds-input/flow/to-engeve-03.txt
+waitmem *0x4f0500+0x3dc 0x49 90202f quit
+play config/3ds-input/flow/to-engeve-04.txt
+waitmem *0x4f0500+0x3dc 0x62 16308f quit
+waitmem *0x4f0500+0x3dc 0x49 6000f quit
+play config/3ds-input/flow/to-engeve-06.txt
+waitmem *0x4f0500+0x3dc 0x289 6000f quit
+play config/3ds-input/flow/to-engeve-07.txt
+waitmem *0x4f0500+0x3dc 0x49 72750f quit
+clear
+play config/3ds-input/flow/to-engeve-08.txt
+waitmem *0x4f0500+0x3dc 0x139 12852f quit
+play config/3ds-input/flow/to-engeve-09.txt
+waitmem *0x4f0500+0x3dc 0x289 56568f quit
+play config/3ds-input/flow/to-engeve-10.txt
+waitmem *0x4f0500+0x3dc 0x139 30000f quit
+clear
+play config/3ds-input/flow/to-engeve-11.txt
+waitmem *0x4f0500+0x3dc 0x13a 191608f quit
+play config/3ds-input/flow/to-engeve-12.txt
+waitmem *0x4f0500+0x3dc 0x289 6638f quit
+play config/3ds-input/flow/to-engeve-13.txt
+waitmem *0x4f0500+0x3dc 0x13a 124516f quit
+clear
+play config/3ds-input/flow/to-engeve-14.txt
+waitmem *0x4f0500+0x3dc 0x1f8 122118f quit
+play config/3ds-input/flow/to-engeve-15.txt
+waitmem *0x4f0500+0x3dc 0x3c 35106f quit
+play config/3ds-input/flow/to-engeve-16.txt

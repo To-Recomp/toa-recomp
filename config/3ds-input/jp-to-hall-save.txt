@@ -1,0 +1,87 @@
+# Tales of the Abyss 3DS (JP): after jp-to-guy-scene.txt (control in Luke's room at about frame 173000) to the hall save point AFTER the Guy scene and a save over slot 1 of the same --save-dir, in frames from the process start.
+# The way is leave-bedroom.txt and to-save-point.txt (the room and the walk are the same as at the start of the game) moved 156000 frames later; then the save as in save.txt for a formatted directory (A opens the Save screen, A picks slot 1,
+# 'overwrite?' starts on No, so UP then A, A closes 'Save completed'). A later process with `--script continue.txt` on that --save-dir stands on the save point in the hall (map 0x62) and replays flow/jp-to-engeve.flow.
+stick 156 0 175000f 225f
+stick 0 -156 175225f 1440f
+press A 176700f 27f every 180f until 178500f
+stick 0 -156 178600f 540f
+stick 0 -156 179473f 540f
+stick 0 -156 180346f 540f
+stick 156 0 181219f 360f
+stick -156 -100 181912f 360f
+stick 0 -156 182605f 450f
+stick 0 -156 183388f 540f
+stick 0 -156 184261f 540f
+stick -156 0 185134f 540f
+stick 156 0 186007f 540f
+stick 0 156 186880f 450f
+stick 156 0 187663f 450f
+stick 156 -156 188446f 270f
+stick 156 -156 189049f 270f
+stick 156 -156 189652f 270f
+stick 156 -156 190255f 270f
+stick 0 -156 190858f 270f
+stick 0 -156 191461f 270f
+stick 0 -156 192064f 270f
+stick 0 -156 192667f 270f
+stick -156 0 193270f 270f
+stick -156 0 193873f 270f
+stick -156 156 194476f 270f
+stick 0 156 195079f 270f
+stick 156 0 195682f 270f
+stick 156 0 196285f 270f
+stick 156 -100 196888f 270f
+stick 0 -156 197491f 270f
+stick 156 -30 198094f 270f
+stick 156 -30 198697f 270f
+stick 156 -30 199300f 270f
+stick 156 -30 199903f 270f
+stick 40 156 200506f 270f
+stick 40 156 201109f 270f
+stick 40 156 201712f 270f
+stick 40 156 202315f 270f
+stick 156 0 202918f 270f
+stick 156 156 203521f 270f
+stick 0 156 204124f 270f
+stick -156 0 204727f 90f
+stick 0 -156 205150f 90f
+stick 156 0 205573f 180f
+stick 156 0 206086f 90f
+stick 156 0 206509f 180f
+stick -156 0 207022f 63f
+stick -156 0 207418f 63f
+stick -156 0 207814f 63f
+stick 80 156 208210f 90f
+stick 80 156 208633f 90f
+stick 80 156 209056f 90f
+stick 156 0 209479f 135f
+stick 100 156 209947f 135f
+stick 0 156 210415f 135f
+press A 210883f 18f
+stick 0 -156 211783f 360f
+stick 0 -156 212476f 360f
+press A 213169f 18f
+stick -156 0 214069f 180f
+stick 0 -156 214582f 180f
+stick 156 0 215095f 180f
+stick -156 0 215608f 270f
+stick -156 0 216211f 180f
+stick 156 -60 216724f 135f
+stick 156 -60 217192f 90f
+stick -156 0 217615f 180f
+stick -156 0 218128f 90f
+stick -156 0 218551f 54f
+stick 156 -156 218938f 72f
+stick 156 0 219343f 45f
+stick 156 0 219721f 45f
+stick -156 0 220099f 54f
+stick -156 0 220486f 36f
+stick 0 156 220700f 4f
+stick 0 156 220900f 4f
+stick 0 156 221100f 4f
+stick 0 156 221300f 4f
+press A 221700f 27f
+press A 222400f 27f
+press UP 222900f 27f
+press A 223100f 27f
+press A 224000f 27f
