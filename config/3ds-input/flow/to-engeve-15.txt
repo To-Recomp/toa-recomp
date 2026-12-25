@@ -1,0 +1,53 @@
+# to-engeve, place 0x1f8 (entered at frame 427796 of the reference run); times in frames from entering it
+press A 1411f 10f
+press A 1495f 10f
+press A 1597f 10f
+press A 3577f 10f every 108f until 3901f
+press A 4010f 10f
+press A 4490f 10f every 109f until 4708f
+press A 4813f 10f
+press A 4891f 10f
+press A 5236f 10f
+press A 5329f 10f
+press A 5437f 10f
+press A 5542f 10f
+press A 5650f 10f
+press A 5995f 10f every 108f until 6319f
+press A 6424f 10f
+press A 6769f 10f every 108f until 7201f
+press A 7543f 10f
+press A 7621f 10f every 108f until 7945f
+press A 8245f 10f every 108f until 8569f
+press A 8668f 10f
+press A 8986f 10f every 108f until 9418f
+press A 9922f 10f every 108f until 10246f
+press A 10355f 10f
+press A 10696f 10f every 108f until 10912f
+press A 11021f 10f
+press A 11131f 10f
+press A 11470f 10f
+press A 11578f 10f
+press A 11687f 10f
+press A 11797f 10f
+press A 11905f 10f
+press A 12247f 10f
+press A 12353f 10f
+press A 12461f 10f
+press A 12571f 10f
+press A 12679f 10f
+press A 13021f 10f every 108f until 13453f
+press A 13795f 10f every 108f until 14227f
+press A 14569f 10f every 108f until 15001f
+press A 15343f 10f
+press A 15451f 10f
+press A 15560f 10f
+press A 15668f 10f
+press A 15775f 10f
+press A 16280f 10f
+press A 16390f 10f
+press A 16498f 10f
+press A 16603f 10f
+press A 16711f 10f
+press A 17056f 10f
+press A 17134f 10f every 108f until 17350f
+press A 17455f 10f

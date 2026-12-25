@@ -1,0 +1,3 @@
+# to-engeve, place 0x3c (entered at frame 445349 of the reference run); times in frames from entering it
+press A 481f 10f
+press A 586f 10f

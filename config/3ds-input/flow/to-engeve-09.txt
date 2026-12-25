@@ -1,0 +1,74 @@
+# to-engeve, place 0x139 (entered at frame 173877 of the reference run); times in frames from entering it
+press A 48f 10f every 120f until 288f
+press A 407f 10f
+press A 528f 10f every 120f until 1488f
+press A 1979f 10f
+press A 2097f 10f
+press A 2219f 10f
+press A 2337f 10f
+press A 2459f 10f
+press A 2577f 10f
+press A 2698f 10f
+press A 2817f 10f
+press A 2939f 10f
+press A 3057f 10f
+press A 3180f 10f
+press A 3297f 10f
+press A 3420f 10f
+press A 3537f 10f
+press A 3659f 10f
+press A 3777f 10f
+press A 4271f 10f
+press A 4389f 10f
+press A 4511f 10f
+press A 4629f 10f
+press A 4751f 10f
+press A 4869f 10f
+press A 4991f 10f
+press A 5109f 10f
+press A 5232f 10f
+press A 5349f 10f
+press A 5471f 10f
+press A 5589f 10f
+press A 5711f 10f
+press A 5829f 10f
+press A 5952f 10f
+press A 6069f 10f
+press A 6563f 10f
+press A 6681f 10f
+press A 6803f 10f
+press A 6921f 10f
+press A 7043f 10f
+press A 7161f 10f
+press A 7283f 10f
+press A 7401f 10f
+press A 7522f 10f
+press A 7641f 10f
+press A 7763f 10f
+press A 7881f 10f
+press A 8003f 10f
+press A 8121f 10f
+press A 8243f 10f
+press A 8361f 10f
+press A 10272f 10f every 120f until 10632f
+press A 10914f 10f every 120f until 11274f
+press A 11556f 10f every 120f until 11916f
+stick 0 156 13815f 150f
+stick 60 156 14190f 150f
+stick 0 156 14571f 150f
+stick -60 156 14947f 150f
+stick 156 0 15792f 250f
+stick 156 -60 16290f 250f
+stick 156 -60 16788f 250f
+stick 0 -156 17286f 250f
+stick -156 -60 17784f 250f
+stick -156 0 18282f 250f
+stick 0 -156 19680f 300f
+stick 0 -156 20238f 300f
+stick 60 -156 20796f 300f
+stick 60 -156 21354f 300f
+stick 0 -156 21912f 300f
+stick -60 -156 22470f 300f
+press A 23643f 10f every 108f until 23967f
+press A 25722f 10f every 108f until 25938f
+press A 28266f 10f

@@ -9,7 +9,7 @@ TIME = re.compile(r"^\d+(\.\d+)?f$")
 
 class ScriptTests(unittest.TestCase):
     def test_every_event_is_timed_in_frames(self):
-        files = sorted(DIR.glob("*.txt"))
+        files = sorted(DIR.glob("*.txt")) + sorted((DIR / "flow").glob("*.txt"))
         self.assertTrue(files)
         for f in files:
             for no, raw in enumerate(f.read_text("utf-8").splitlines(), 1):
@@ -26,6 +26,37 @@ class ScriptTests(unittest.TestCase):
                     self.assertEqual(rest[2], "until", f"{f.name}:{no}")
                     self.assertRegex(rest[1], TIME, f"{f.name}:{no}")
                     self.assertRegex(rest[3], TIME, f"{f.name}:{no}")
+
+    def test_flows_wait_for_places_and_play_existing_parts(self):
+        """A flow is a `3ds-run --control` file: `watch`/`waitmem WORD VALUE TIMEOUT quit`/`play FILE`, run from the repository root."""
+        root = DIR.parent.parent
+        flows = sorted((DIR / "flow").glob("*.flow"))
+        self.assertTrue(flows)
+        word = re.compile(r"^(0x[0-9a-fA-F]+|\*0x[0-9a-fA-F]+(\+0x[0-9a-fA-F]+)?)$")
+        for f in flows:
+            waited = 0
+            for no, raw in enumerate(f.read_text("utf-8").splitlines(), 1):
+                w = raw.split("#")[0].split()
+                if not w:
+                    continue
+                where = f"{f.name}:{no}"
+                if w[0] == "watch":
+                    self.assertEqual(len(w), 2, where)
+                    self.assertRegex(w[1], word, where)
+                elif w[0] == "waitmem":
+                    self.assertEqual(len(w), 5, where)
+                    self.assertRegex(w[1], word, where)
+                    self.assertRegex(w[2], r"^(0x[0-9a-fA-F]+|\d+)$", where)
+                    self.assertRegex(w[3], TIME, where)
+                    self.assertEqual(w[4], "quit", where)  # a flow that loses its place must end, not press on
+                    waited += 1
+                elif w[0] == "play":
+                    self.assertEqual(len(w), 2, where)
+                    self.assertGreater(waited, 0, f"{where}: play before the first waitmem")
+                    self.assertTrue((root / w[1]).is_file(), f"{where}: {w[1]} does not exist")
+                else:
+                    self.fail(f"{where}: unknown flow command {w[0]}")
+            self.assertGreater(waited, 1, f.name)
 
 
 if __name__ == "__main__":
