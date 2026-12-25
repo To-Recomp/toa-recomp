@@ -386,7 +386,7 @@ stick 156 0 204701f 25f
 stick -156 0 204801f 25f
 press A 205248f 10f every 50f until 205599f
 stick 156 0 205248f 25f
-press B 205313f 10f every 130f until 205574f
+press B 205313f 10f
 stick -156 0 205348f 25f
 stick 156 0 205448f 25f
 stick -156 0 205548f 25f
