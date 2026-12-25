@@ -14,7 +14,7 @@ POWERSHELL = shutil.which("pwsh") or shutil.which("powershell")
 
 
 def test_scripts_exist():
-    assert {p.name for p in PS1} >= {"win-console.ps1", "play.ps1", "desktop.ps1", "detach.ps1", "prepare.ps1", "setup-toolchain.ps1", "env.ps1", "routes-3ds.ps1", "routes-ps2.ps1"}
+    assert {p.name for p in PS1} >= {"win-console.ps1", "play.ps1", "desktop.ps1", "detach.ps1", "prepare.ps1", "setup-toolchain.ps1", "env.ps1", "routes-3ds.ps1", "routes-ps2.ps1", "check.ps1"}
 
 
 @pytest.mark.skipif(os.name == "nt" or not shutil.which("bash"), reason="the driver runs on Linux (on Windows `bash` may be WSL)")

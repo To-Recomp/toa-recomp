@@ -1,0 +1,21 @@
+# Tales of the Abyss PS2 undub: the main menu (triangle) in Tataroo Valley, from 3086 s: the cursor moves one entry per hold of 4 frames (4f: a hold in the program's own time, the same at any speed of the host), Artes, Equip, Items, Battle, Cooking, then the Items page (Apple Gel 2, Life Bottle 1, Orange Gel 1) and back.
+# Times are seconds of guest time (the deterministic clock), recorded from a hand-driven game_run --control session on the undub (confirm is cross) with pause-at, run and gpress.
+press triangle 3086.703 0.200
+press down 3089.203 0.067
+press down 3089.803 0.067
+press down 3090.403 0.067
+press down 3091.003 0.067
+press up 3091.603 0.067
+press up 3092.103 0.067
+press cross 3092.603 0.067
+press circle 3094.103 0.067
+press up 3095.303 0.067
+press cross 3095.803 0.067
+press circle 3097.303 0.067
+press down 3098.503 0.067
+press down 3099.003 0.067
+press down 3099.503 0.067
+press down 3100.003 0.067
+press cross 3100.503 0.067
+press circle 3102.003 0.067
+press circle 3103.203 0.067
