@@ -1,0 +1,18 @@
+# to-engeve, place 0x49 (entered at frame 167451 of the reference run); times in frames from entering it
+press X 72f 12f every 90f until 1512f
+stick 156 0 142f 30f every 200f until 1342f
+press A 37f 12f every 50f until 1537f
+press B 37f 12f every 130f until 1467f
+stick -156 0 42f 30f every 200f until 1442f
+press A 3843f 10f every 120f until 4203f
+press A 4326f 10f
+press A 4443f 10f
+press A 4566f 10f
+press A 4683f 10f
+press A 4806f 10f
+press A 4923f 10f
+press A 5046f 10f
+press A 5163f 10f
+press A 5286f 10f
+press A 5403f 10f every 120f until 5643f
+press A 6135f 10f every 120f until 6375f
