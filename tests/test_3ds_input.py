@@ -28,7 +28,7 @@ class ScriptTests(unittest.TestCase):
                     self.assertRegex(rest[3], TIME, f"{f.name}:{no}")
 
     def test_flows_wait_for_places_and_play_existing_parts(self):
-        """A flow is a `3ds-run --control` file: `watch`/`waitmem WORD VALUE TIMEOUT quit`/`play FILE`, run from the repository root."""
+        """A flow is a `3ds-run --control` file: `watch`/`waitmem WORD VALUE TIMEOUT quit`/`play FILE`/`clear`, run from the repository root."""
         root = DIR.parent.parent
         flows = sorted((DIR / "flow").glob("*.flow"))
         self.assertTrue(flows)
@@ -54,6 +54,9 @@ class ScriptTests(unittest.TestCase):
                     self.assertEqual(len(w), 2, where)
                     self.assertGreater(waited, 0, f"{where}: play before the first waitmem")
                     self.assertTrue((root / w[1]).is_file(), f"{where}: {w[1]} does not exist")
+                elif w[0] == "clear":
+                    self.assertEqual(len(w), 1, where)
+                    self.assertGreater(waited, 0, f"{where}: clear before the first waitmem")
                 else:
                     self.fail(f"{where}: unknown flow command {w[0]}")
             self.assertGreater(waited, 1, f.name)
