@@ -2,7 +2,7 @@
 """Cut a frame script into a *flow* for `3ds-run --control`: a control file that waits for the title's milestones, then plays the part of the
 script that belongs to each.
 
-    flow_build.py SCRIPT WATCH_LOG OUT_DIR NAME [--word '*0x4f5578+0x3dc'] [--min-frames 150] [--timeout 9000]
+    flow_build.py SCRIPT WATCH_LOG OUT_DIR NAME [--word '*0x4f5578+0x3dc'] [--min-frames 150] [--timeout 9000] [--loop MAP:FILE:FRAMES]
 
 SCRIPT is a reference script in frames (`config/3ds-input/*.txt`, played from the start of the process by `--script`) and WATCH_LOG the log of the
 same run with `watch WORD` in its control file (lines `watch *0x4f5578+0x3dc: 0x00000062 at frame 6645`): the word is the map index of the game, so
@@ -78,12 +78,35 @@ def split(script: str, cuts: list[int]) -> list[list[str]]:
     return parts
 
 
-def build(script: str, log: str, out_dir: str, name: str, word: str, min_frames: int, timeout: int) -> dict[str, str]:
-    """The files to write, by name."""
+def shift(script: str, delta: int) -> list[str]:
+    """The lines of a frame script moved `delta` frames later."""
+    out = []
+    for cmd, head, start, dur, period, until in events(script):
+        line = " ".join([cmd, *head, f"{start + delta}f", f"{dur}f"])
+        out.append(line + (f" every {period}f until {until + delta}f" if period else ""))
+    return out
+
+
+def part_end(lines: list[str]) -> int:
+    """The frame at which the last input of a part's lines ends (0 for none)."""
+    return max((max(start, until) + dur for _, _, start, dur, _, until in events("\n".join(lines))), default=0)
+
+
+def build(script: str, log: str, out_dir: str, name: str, word: str, min_frames: int, timeout: int, loops: dict[int, tuple[str, int]] | None = None) -> dict[str, str]:
+    """The files to write, by name. `loops` maps a place (map index) to (loop script, frames): after the recorded inputs of that place (a battle, whose length
+    is not the reference's) the loop script is played, for at most that many frames, until the next place comes; the flow then drops what is left (`clear`)
+    and waits for the next place that long."""
+    loops = loops or {}
     spots = places(log, min_frames)
     if not spots:
         raise ValueError("the watch log holds no place that lasted long enough")
     parts = split(script, [f for _, f in spots])
+    while len(spots) > 1 and not parts[-1]:  # places after the end of the script (the reference went on) have nothing to play
+        spots.pop(), parts.pop()
+    for k, (value, _) in enumerate(spots):
+        if value in loops:
+            body, span = loops[value]
+            parts[k] += shift(body, part_end(parts[k]) + 60)
     files: dict[str, str] = {}
     flow = [
         f"# Flow of {name}: waits for each place of the reference run (map index, `watch {word}`), then plays the part of the script that belongs to it.",
@@ -95,7 +118,11 @@ def build(script: str, log: str, out_dir: str, name: str, word: str, min_frames:
         files[fname] = f"# {name}, place {value:#x} (entered at frame {frame} of the reference run); times in frames from entering it\n" + "\n".join(lines) + ("\n" if lines else "")
         # the time allowed to reach a place: the reference took `frame - previous` frames from the place before; twice that, and at least `timeout`
         allowed = max(timeout, 2 * (frame - spots[k - 1][1])) if k else timeout
+        if k and spots[k - 1][0] in loops:
+            allowed = max(allowed, loops[spots[k - 1][0]][1])
         flow.append(f"waitmem {word} {value:#x} {allowed}f quit")
+        if k and spots[k - 1][0] in loops:
+            flow.append("clear")
         if lines:
             flow.append(f"play {out_dir.rstrip('/')}/{fname}")
     files[f"{name}.flow"] = "\n".join(flow) + "\n"
@@ -106,8 +133,13 @@ def main(argv: list[str]) -> int:
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     p.add_argument("script"), p.add_argument("watch_log"), p.add_argument("out_dir"), p.add_argument("name")
     p.add_argument("--word", default="*0x4f5578+0x3dc"), p.add_argument("--min-frames", type=int, default=150), p.add_argument("--timeout", type=int, default=9000)
+    p.add_argument("--loop", action="append", default=[], metavar="MAP:FILE:FRAMES", help="after the recorded inputs of place MAP play the script FILE (frames), for at most FRAMES")
     a = p.parse_args(argv)
-    files = build(Path(a.script).read_text("utf-8"), Path(a.watch_log).read_text("utf-8", errors="replace"), a.out_dir, a.name, a.word, a.min_frames, a.timeout)
+    loops = {}
+    for spec in a.loop:
+        value, path, span = spec.split(":")
+        loops[int(value, 0)] = (Path(path).read_text("utf-8"), int(span))
+    files = build(Path(a.script).read_text("utf-8"), Path(a.watch_log).read_text("utf-8", errors="replace"), a.out_dir, a.name, a.word, a.min_frames, a.timeout, loops)
     out = Path(a.out_dir)
     out.mkdir(parents=True, exist_ok=True)
     for fname, text in files.items():

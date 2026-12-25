@@ -51,7 +51,7 @@ class FlowBuildTests(unittest.TestCase):
         waits = [l for l in flow if l.startswith("waitmem")]
         self.assertEqual(waits, [f"waitmem *0x4f5578+0x3dc {v} {t}f quit" for v, t in (("0x62", 7000), ("0x64", 7000), ("0x49", 7000))])
         # a place the reference needed more than half the timeout to reach gets twice the reference time
-        slow = flow_build.build(SCRIPT, LOG.replace("at frame 3000", "at frame 13000").replace("at frame 5000", "at frame 15000"), "d", "x", "0x1", 1000, 7000)["x.flow"]
+        slow = flow_build.build(SCRIPT.replace("press B 5100f", "press B 15100f"), LOG.replace("at frame 3000", "at frame 13000").replace("at frame 5000", "at frame 15000"), "d", "x", "0x1", 1000, 7000)["x.flow"]
         self.assertIn("waitmem 0x1 0x64 24000f quit", slow)
         self.assertIn("waitmem 0x1 0x49 7000f quit", slow)
         # a wait comes before the play of its own part, every file named by a play exists, the order is the order of the run
@@ -71,6 +71,17 @@ class FlowBuildTests(unittest.TestCase):
             flow_build.build(SCRIPT, "nothing here", "d", "x", "0x1", 150, 100)
         with self.assertRaises(ValueError):
             flow_build.events("press A 1.5 0.3\n")
+
+
+    def test_loop_after_recorded_inputs_then_clear(self):
+        # place 0x64 is a battle: its recorded A series ends 300+8 frames in, the loop starts 60 later and the next wait allows its span
+        files = flow_build.build(SCRIPT, LOG, "d", "t", "W", 150, 100, loops={0x64: ("press A 0f 10f every 50f until 400f\n", 5000)})
+        part = files["t-02.txt"].splitlines()
+        self.assertEqual(part[-1], "press A 368f 10f every 50f until 768f")
+        lines = files["t.flow"].splitlines()
+        i = lines.index("waitmem W 0x49 5000f quit")  # the wait for the place after the loop holds for the span of the loop, and drops what is left
+        self.assertEqual(lines[i + 1], "clear")
+        self.assertNotIn("clear", lines[:i])
 
 
 if __name__ == "__main__":
