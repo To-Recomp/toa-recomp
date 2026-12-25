@@ -1,0 +1,12 @@
+# The first fight in gle_d01e, from its map line. Tear's bubbles (cross each), then "Use R1 and [left stick]": hold R1 and push the LEFT stick straight right
+# (not diagonally: 1.0 0.7 did not change the target) until the target moves to the enemy in the rear, then tap R1 for the closest enemy and confirm.
+press cross 6.9 0.1
+press cross 10.25 0.1
+press cross 13.6 0.1
+press cross 16.26 0.1
+press cross 18.93 0.1
+press r1 40.4 2.0
+stick 127 0 40.4 1.7
+press cross 43.6 0.1 every 1.2 until 47.2
+press r1 48.5 0.1 every 1.5 until 50
+press cross 52 0.1 every 1.5 until 58

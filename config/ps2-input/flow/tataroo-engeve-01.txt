@@ -1,0 +1,42 @@
+# Tataroo Valley, from the save point to the exit (gle_d00 -> gle_d01e): a seeded random walk (biased down and right), cross every 0.7 s for the random battles.
+# Found by trying six seeds on the US card; the walk is deterministic in the program's time. Starts when the save is loaded; the flow stops it with `clear` when gle_d01e is logged.
+stick 127 -127 0.00 1.8
+stick -127 0 1.80 1.8
+stick 127 127 3.60 1.8
+stick 0 -127 5.40 1.8
+stick 127 0 7.20 1.8
+stick 127 -127 9.00 1.8
+stick 0 -127 10.80 1.8
+stick -127 -127 12.60 1.8
+stick 0 -127 14.40 1.8
+stick -127 0 16.20 1.8
+stick 0 127 18.00 1.8
+stick 127 -127 19.80 1.8
+stick 127 0 21.60 1.8
+stick 127 127 23.40 1.8
+stick 0 -127 25.20 1.8
+stick 127 -127 27.00 1.8
+stick 0 -127 28.80 1.8
+stick -127 -127 30.60 1.8
+stick 127 0 32.40 1.8
+stick 127 -127 34.20 1.8
+stick -127 -127 36.00 1.8
+stick 127 0 37.80 1.8
+stick -127 -127 39.60 1.8
+stick 0 -127 41.40 1.8
+stick -127 -127 43.20 1.8
+stick 127 0 45.00 1.8
+stick -127 -127 46.80 1.8
+stick -127 -127 48.60 1.8
+stick 0 -127 50.40 1.8
+stick 0 -127 52.20 1.8
+stick -127 -127 54.00 1.8
+stick -127 -127 55.80 1.8
+stick -127 -127 57.60 1.8
+stick -127 -127 59.40 1.8
+stick 127 -127 61.20 1.8
+stick -127 0 63.00 1.8
+stick -127 -127 64.80 1.8
+stick 127 127 66.60 1.8
+stick -127 -127 68.40 1.8
+press cross 0 0.1 every 0.7 until 70

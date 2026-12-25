@@ -1,0 +1,2 @@
+# continue-slot1: slot 1 from the title (cross confirms); times from the moment the flow starts the part
+press cross 0 0.2
