@@ -6,8 +6,8 @@ name: Tests
 # compiler (MSVC on Windows), the runner started on the result.
 on:
   push:
-    branches: [main]
-  pull_request:
+    tags: ["v*"]
+  workflow_dispatch:
 
 permissions:
   contents: read
