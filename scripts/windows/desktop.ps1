@@ -9,7 +9,6 @@ Add-Type -AssemblyName System.Windows.Forms, System.Drawing
 Add-Type -TypeDefinition @"
 using System; using System.Collections.Generic; using System.Runtime.InteropServices; using System.Text;
 public static class DeskHelper {
-  [ComImport, Guid("BCDE0395-E52F-467C-8E3D-C4579291692E")] class MMDeviceEnumerator {}
   [ComImport, Guid("A95664D2-9614-4F35-A746-DE8DB63617E6"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)] interface IMMDeviceEnumerator {
     int EnumAudioEndpoints(int flow, int mask, out IMMDeviceCollection devices); int GetDefaultAudioEndpoint(int flow, int role, out IMMDevice device); }
   [ComImport, Guid("0BD7A1BE-7A1A-44DB-8397-CC5392387B5E"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)] interface IMMDeviceCollection {
@@ -20,12 +19,12 @@ public static class DeskHelper {
   [ComImport, Guid("C02216F6-8C67-4B5B-9D00-D008E73E0064"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)] interface IAudioMeterInformation {
     int GetPeakValue(out float peak); }
   public static float Peak() {
-    var e = (IMMDeviceEnumerator)new MMDeviceEnumerator(); IMMDevice d; e.GetDefaultAudioEndpoint(0, 1, out d);
+    var e = (IMMDeviceEnumerator)Activator.CreateInstance(Type.GetTypeFromCLSID(new Guid("BCDE0395-E52F-467C-8E3D-C4579291692E"))); IMMDevice d; e.GetDefaultAudioEndpoint(0, 1, out d);
     Guid iid = new Guid("C02216F6-8C67-4B5B-9D00-D008E73E0064"); object o; d.Activate(ref iid, 23, IntPtr.Zero, out o);
     float p; ((IAudioMeterInformation)o).GetPeakValue(out p); return p; }
   // every active playback device: "endpoint-id=peak", so that a sound on a device other than the default is seen too
   public static List<string> Peaks() {
-    var res = new List<string>(); var e = (IMMDeviceEnumerator)new MMDeviceEnumerator(); IMMDeviceCollection c; e.EnumAudioEndpoints(0, 1, out c); uint n; c.GetCount(out n);
+    var res = new List<string>(); var e = (IMMDeviceEnumerator)Activator.CreateInstance(Type.GetTypeFromCLSID(new Guid("BCDE0395-E52F-467C-8E3D-C4579291692E"))); IMMDeviceCollection c; e.EnumAudioEndpoints(0, 1, out c); uint n; c.GetCount(out n);
     for (uint i = 0; i < n; i++) { IMMDevice d; c.Item(i, out d); string id; d.GetId(out id); Guid iid = new Guid("C02216F6-8C67-4B5B-9D00-D008E73E0064"); object o; d.Activate(ref iid, 23, IntPtr.Zero, out o);
       float p; ((IAudioMeterInformation)o).GetPeakValue(out p); res.Add(id.Substring(id.LastIndexOf('.') + 1) + "=" + p.ToString("0.0000", System.Globalization.CultureInfo.InvariantCulture)); }
     return res; }
@@ -37,7 +36,7 @@ public static class DeskHelper {
     int GetMute([MarshalAs(UnmanagedType.Bool)] out bool m); }
   // every active playback device: "endpoint-id volume=0..1 muted=True/False"
   public static List<string> Volumes() {
-    var res = new List<string>(); var e = (IMMDeviceEnumerator)new MMDeviceEnumerator(); IMMDeviceCollection c; e.EnumAudioEndpoints(0, 1, out c); uint n; c.GetCount(out n);
+    var res = new List<string>(); var e = (IMMDeviceEnumerator)Activator.CreateInstance(Type.GetTypeFromCLSID(new Guid("BCDE0395-E52F-467C-8E3D-C4579291692E"))); IMMDeviceCollection c; e.EnumAudioEndpoints(0, 1, out c); uint n; c.GetCount(out n);
     for (uint i = 0; i < n; i++) { IMMDevice d; c.Item(i, out d); string id; d.GetId(out id); Guid iid = new Guid("5CDF2C82-841E-4546-9722-0CF74078229A"); object o; d.Activate(ref iid, 23, IntPtr.Zero, out o);
       var v = (IAudioEndpointVolume)o; float l; bool m; v.GetMasterVolumeLevelScalar(out l); v.GetMute(out m);
       res.Add(id.Substring(id.LastIndexOf('.') + 1) + " volume=" + l.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture) + " muted=" + m); }
@@ -51,8 +50,9 @@ public static class DeskHelper {
   [DllImport("user32.dll")] static extern IntPtr GetForegroundWindow();
   [DllImport("user32.dll")] static extern bool BringWindowToTop(IntPtr h);
   public static bool Focus(uint pid, string titlePart) {
-    IntPtr found = IntPtr.Zero;
-    EnumWindows((h, l) => { uint p; GetWindowThreadProcessId(h, out p); if (p == pid && IsWindowVisible(h)) { var s = new StringBuilder(256); GetWindowText(h, s, 256); if (s.ToString().Contains(titlePart)) found = h; } return true; }, IntPtr.Zero);
+    IntPtr found = IntPtr.Zero, partial = IntPtr.Zero;   // a window titled exactly titlePart wins: the console window of a runner is titled with its path, which contains the name
+    EnumWindows((h, l) => { uint p; GetWindowThreadProcessId(h, out p); if (p == pid && IsWindowVisible(h)) { var s = new StringBuilder(256); GetWindowText(h, s, 256); string t = s.ToString(); if (t == titlePart) found = h; else if (t.Contains(titlePart)) partial = h; } return true; }, IntPtr.Zero);
+    if (found == IntPtr.Zero) found = partial;
     if (found == IntPtr.Zero) return false;
     BringWindowToTop(found); SetForegroundWindow(found);
     return GetForegroundWindow() == found; }
