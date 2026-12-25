@@ -1,0 +1,3 @@
+# continue-slot1-jp: slot 1 from the title (circle confirms); times from the moment the flow starts the part
+press up 0 0.12 every 0.5 until 3
+press circle 4.3 0.2

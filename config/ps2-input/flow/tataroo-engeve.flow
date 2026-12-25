@@ -1,0 +1,18 @@
+# Tataroo Valley save point (slot 2) -> the exit gle_d01e -> Tear's R1 tutorial -> the coachman -> Engeve. Waits for the game's own map lines; a place that does not come ends the run (status 4).
+# scripts/ps2-flow.sh GAME_RUN EXE ISO CARD OUTDIR tataroo-engeve   (CARD: the card with the Tataroo save in slot 2, see M23-ps2)
+include continue-slot2
+play config/ps2-input/flow/tataroo-engeve-01.txt
+waitlog map/gle_d01e\.pkb 200 quit
+clear
+play config/ps2-input/flow/tataroo-engeve-02.txt
+waitlog map/_special_encount\.pkb 120 quit
+clear
+play config/ps2-input/flow/tataroo-engeve-03.txt
+wait 52
+screenshot OUT/after-tutorial.png
+play config/ps2-input/flow/tataroo-engeve-04.txt
+waitlog map/ani_t01e\.pkb 900 quit
+clear
+wait 6
+screenshot OUT/engeve.png
+quit

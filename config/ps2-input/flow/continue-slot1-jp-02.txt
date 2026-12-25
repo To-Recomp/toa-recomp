@@ -1,0 +1,2 @@
+# continue-slot1-jp: slot 1 from the title (circle confirms); times from the moment the flow starts the part
+press circle 0 0.67

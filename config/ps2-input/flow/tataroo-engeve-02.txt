@@ -1,0 +1,4 @@
+# gle_d01e, the cliff path: down and to the left (the first fight, a scripted one, starts after about 20 s of it).
+stick -90 -127 0 8
+stick -127 -127 8.1 20
+press cross 0 0.1 every 3.3 until 20

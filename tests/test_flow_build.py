@@ -84,5 +84,73 @@ class FlowBuildTests(unittest.TestCase):
         self.assertNotIn("clear", lines[:i])
 
 
+PS2_LOG = """[ee @ 100.500] setup mapfile name -----> [map/gle_d00.pkb]
+[ee @ 130.000] setup mapfile name -----> [map/_special_encount.pkb]
+[ee @ 130.100] setup mapfile name -----> [map/gle_d00.pkb]
+[ee @ 200.250] noise
+[ee @ 300.000] setup mapfile name -----> [map/gle_d01e.pkb]
+[ee @ 400.000] setup mapfile name -----> [map/gle_d02.pkb]
+"""
+PS2_SCRIPT = """press cross 110 0.3
+press cross 120 0.3 every 2 until 126
+stick 0 127 305 20
+press circle 12000f 0.2
+rstick 0 0 399.5 1
+"""
+
+
+PLACE = r"mapfile name -+> \[map/(\w+)\.pkb\]"
+WAIT = r"map/{}\.pkb"
+
+
+class Ps2FlowBuildTests(unittest.TestCase):
+    def test_places_are_the_maps_that_lasted(self):
+        # the battle map was left again after 0.1 s: it, and the repeated name around it, are one stay in gle_d00
+        self.assertEqual(flow_build.places_ps2(PS2_LOG, PLACE, 5000), [("gle_d00", 100500), ("gle_d01e", 300000), ("gle_d02", 400000)])
+
+    def test_parts_count_from_the_map_event_in_seconds(self):
+        files = flow_build.build_ps2(PS2_SCRIPT, PS2_LOG, "x", "t", PLACE, WAIT, 5, 60)
+        # gle_d00 entered at 100.5 s: the crosses at 110 and 120..126; the circle (12000 frames = 200.2 s) is still in it
+        self.assertEqual(files["t-00.txt"].splitlines()[1:], ["press cross 9.500 0.300", "press cross 19.500 0.300 every 2.000 until 25.500", "press circle 99.700 0.200"])
+        # gle_d01e entered at 300 s; gle_d02 (400 s) has nothing after it in the script, so it gets no part
+        self.assertEqual(files["t-01.txt"].splitlines()[1:], ["stick 0 127 5.000 20.000", "rstick 0 0 99.500 1.000"])
+        self.assertNotIn("t-02.txt", files)
+
+    def test_flow_waits_on_the_log_line_then_plays(self):
+        files = flow_build.build_ps2(PS2_SCRIPT, PS2_LOG, "cfg/x", "t", PLACE, WAIT, 5, 60)
+        flow = files["t.flow"].splitlines()
+        waits = [line for line in flow if line.startswith("waitlog")]
+        # at least 60 s; gle_d01e came 199.5 s after gle_d00, twice that is 399
+        self.assertEqual(waits, ["waitlog map/gle_d00\\.pkb 60.000 quit", "waitlog map/gle_d01e\\.pkb 399.000 quit"])
+        for w in waits:
+            self.assertEqual(len(w.split()), 4)  # the control command splits at spaces: the regular expression is one word
+        plays = [line for line in flow if line.startswith("play")]
+        self.assertEqual(plays, ["play cfg/x/t-00.txt", "play cfg/x/t-01.txt"])
+        self.assertLess(flow.index(waits[0]), flow.index(plays[0]))
+        self.assertLess(flow.index(plays[0]), flow.index(waits[1]))
+
+    def test_parts_are_plain_scripts(self):
+        files = flow_build.build_ps2(PS2_SCRIPT, PS2_LOG, "x", "t", PLACE, WAIT, 5, 60)
+        for fname, text in files.items():
+            if fname.endswith(".txt"):
+                for line in text.splitlines():
+                    if not line.startswith("#"):
+                        self.assertRegex(line, r"^(press \w+|r?stick -?\d+ -?\d+) \d+\.\d{3} \d+\.\d{3}( every \d+\.\d{3} until \d+\.\d{3})?$")
+
+    def test_battle_loop_in_seconds(self):
+        script = PS2_SCRIPT + "press circle 410 0.2\n"
+        files = flow_build.build_ps2(script, PS2_LOG, "d", "t", PLACE, WAIT, 5, 60, loops={"gle_d01e": ("press cross 0 0.1 every 1 until 20\n", 900000)})
+        # the recorded inputs of gle_d01e end at 99.5 + 1 s, the loop starts 60 frames (1.001 s) later
+        self.assertEqual(files["t-01.txt"].splitlines()[-1], "press cross 101.501 0.100 every 1.000 until 121.501")
+        lines = files["t.flow"].splitlines()
+        i = lines.index("waitlog map/gle_d02\\.pkb 900.000 quit")  # the wait that follows the loop holds for its span, then drops what is left
+        self.assertEqual(lines[i + 1], "clear")
+        self.assertNotIn("clear", lines[:i])
+
+    def test_a_log_without_timed_places_is_refused(self):
+        with self.assertRaises(ValueError):
+            flow_build.build_ps2(PS2_SCRIPT, "[ee] setup mapfile name -----> [map/a.pkb]\n", "x", "t", PLACE, WAIT, 5, 60)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,13 @@
+# Flow `continue-slot2`: loads save slot 2 from the title screen (tools/ps2_continue.py; game_run ... --control continue-slot2.flow --log-times, from the repository root).
+play config/ps2-input/flow/continue-slot2-01.txt
+waitlog map/title\.pkb 120 quit
+wait 36
+play config/ps2-input/flow/continue-slot2-02.txt
+waitlog BinManager 30 quit
+wait 4
+play config/ps2-input/flow/continue-slot2-03.txt
+wait 11.8
+play config/ps2-input/flow/continue-slot2-04.txt
+wait 24
+play config/ps2-input/flow/continue-slot2-05.txt
+waitlog setup\smapfile 60 quit
