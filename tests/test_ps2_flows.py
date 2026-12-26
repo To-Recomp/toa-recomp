@@ -87,3 +87,14 @@ def test_committed_continue_flows_are_what_the_tool_writes():
             name = f"continue-slot{slot}" + ("-jp" if jp else "")
             for fname, text in ps2_continue.build(slot, "config/ps2-input/flow", name, jp).items():
                 assert (FLOW / fname).read_text(encoding="utf-8") == text, fname
+
+
+def swap_confirm(text):
+    return re.sub(r"\b(cross|circle)\b", lambda m: "circle" if m.group(1) == "cross" else "cross", text)
+
+
+@pytest.mark.parametrize("jp", sorted(FLOW.glob("tataroo-engeve-jp-0*.txt")), ids=lambda p: p.name)
+def test_jp_flow_part_is_the_us_part_with_cross_and_circle_swapped(jp):
+    us = FLOW / jp.name.replace("-jp-", "-")
+    body = lambda p: [l for l in p.read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")]  # noqa: E731
+    assert [swap_confirm(l) for l in body(us)] == body(jp)

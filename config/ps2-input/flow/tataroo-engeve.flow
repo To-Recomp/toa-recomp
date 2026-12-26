@@ -2,7 +2,7 @@
 # scripts/ps2-flow.sh GAME_RUN EXE ISO CARD OUTDIR tataroo-engeve   (CARD: the card of to-tataroo-save, Tataroo save in slot 2; the walk of part 01 is tools/ps2_randwalk.py 11 70)
 include continue-slot2
 play config/ps2-input/flow/tataroo-engeve-01.txt
-waitlog map/gle_d01e\.pkb 200 quit
+waitlog map/gle_d01e\.pkb 420 quit
 clear
 play config/ps2-input/flow/tataroo-engeve-02.txt
 waitlog map/_special_encount\.pkb 120 quit
