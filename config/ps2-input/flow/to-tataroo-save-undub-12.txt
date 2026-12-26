@@ -1,0 +1,15 @@
+# to-tataroo-save-undub, place cap_t05 (entered at 1440.792 of the reference run); times from entering it
+press cross 4.098 0.170
+press cross 5.538 0.170
+press cross 6.968 0.170
+press cross 8.338 0.170
+press cross 9.778 0.160
+press cross 11.178 0.170
+press cross 12.608 0.170
+press cross 14.018 0.170
+press cross 15.478 0.170
+press cross 16.948 0.200
+press cross 18.648 0.200
+press cross 20.349 0.200
+press cross 21.719 0.160
+press cross 23.019 0.170

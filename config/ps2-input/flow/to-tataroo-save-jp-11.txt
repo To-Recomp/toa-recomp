@@ -1,0 +1,5 @@
+# to-tataroo-save-jp, place cap_i06_00 (entered at 1421.589 of the reference run); times from entering it
+press circle 1.951 0.300
+press circle 4.321 0.230
+press circle 7.021 0.300
+press circle 9.461 0.270

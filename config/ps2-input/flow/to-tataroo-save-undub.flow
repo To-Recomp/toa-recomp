@@ -1,0 +1,39 @@
+# Tataroo Valley save point (undub): from the hall save (slot 1) the story to the first fight in the valley, the scene by the waterfall, the save point on the path, saved in slot 2.
+# scripts/ps2-flow.sh GAME_RUN EXE ISO CARD OUTDIR to-tataroo-save --undub   (CARD: the hall save in slot 1: new-game-undub walk to-save-point-undub save-undub); cut from the recorded scripts like to-tataroo-save.flow.
+include continue-slot1
+play config/ps2-input/flow/to-tataroo-save-undub-01.txt
+waitlog map/cap_i06_02\.pkb 860.360 quit
+play config/ps2-input/flow/to-tataroo-save-undub-02.txt
+waitlog map/cap_t05\.pkb 300.000 quit
+play config/ps2-input/flow/to-tataroo-save-undub-03.txt
+waitlog map/cap_i06_05\.pkb 300.000 quit
+play config/ps2-input/flow/to-tataroo-save-undub-04.txt
+waitlog map/cap_t05\.pkb 559.294 quit
+play config/ps2-input/flow/to-tataroo-save-undub-05.txt
+waitlog map/cap_i06_02\.pkb 300.000 quit
+play config/ps2-input/flow/to-tataroo-save-undub-06.txt
+waitlog map/cap_i06_00\.pkb 300.000 quit
+play config/ps2-input/flow/to-tataroo-save-undub-07.txt
+waitlog map/cap_i06_01\.pkb 300.000 quit
+play config/ps2-input/flow/to-tataroo-save-undub-08.txt
+waitlog map/cap_i06_03\.pkb 434.636 quit
+play config/ps2-input/flow/to-tataroo-save-undub-09.txt
+waitlog map/cap_t05\.pkb 300.000 quit
+play config/ps2-input/flow/to-tataroo-save-undub-10.txt
+waitlog map/cap_i06_00\.pkb 300.000 quit
+play config/ps2-input/flow/to-tataroo-save-undub-11.txt
+waitlog map/cap_t05\.pkb 300.000 quit
+play config/ps2-input/flow/to-tataroo-save-undub-12.txt
+waitlog map/_special_encount\.pkb 300.000 quit
+play config/ps2-input/flow/to-tataroo-save-undub-13.txt
+waitlog map/cap_t05\.pkb 1729.930 quit
+play config/ps2-input/flow/to-tataroo-save-undub-14.txt
+waitlog map/gle_d00\.pkb 300.000 quit
+play config/ps2-input/flow/to-tataroo-save-undub-15.txt
+waitlog map/_special_encount\.pkb 503.970 quit
+play config/ps2-input/flow/to-tataroo-save-undub-16.txt
+waitlog map/gle_d00\.pkb 300.000 quit
+play config/ps2-input/flow/to-tataroo-save-undub-17.txt
+wait 96
+screenshot OUT/saved.png
+quit

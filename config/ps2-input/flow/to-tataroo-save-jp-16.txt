@@ -1,0 +1,10 @@
+# to-tataroo-save-jp, place _special_encount (entered at 2663.832 of the reference run); times from entering it
+press circle 2.198 0.300
+press circle 4.788 0.280
+press circle 7.338 0.300
+press circle 9.868 0.270
+press circle 12.278 0.270
+press circle 14.348 0.250
+press circle 17.098 0.350
+press circle 40.168 0.200
+press circle 42.668 0.200
