@@ -944,3 +944,18 @@ Confirmed by the user: nothing. Verified by me: the above. Never tested: JP past
 **fps (`speed 1` windows, 1 800 display transfers after 600 settling; 900 in battle; host load average 5 to 7 on 16 cores, three runs in parallel).** Town (hall 0x62) 44.1 fps, field (0x139) 45.0 fps, battle 48 to 50 fps (more transfers per frame in a fight), in all of US, EU and JP in each of the runs 30 and 33.
 
 **Not done.** US battle with level-up/artes/items and the Status page, and a field battle on map 0x1f40, were not driven (no Engeve save to resume from; the chain runs only quit at 0x3c). The JP tutorial battle (target selection, HP bars, battle text) renders in the captured shots; its result screen was not captured.
+
+
+## M22-3ds findings (3DS US: from the post-Guy save through Engeve to the first field battle; hand-driven, one run each, screenshots looked at)
+
+**Route in Engeve (US).** From the post-Guy save the existing `to-engeve.flow` reaches 0x3c at frame about 276 765. The inn door of the market (market map 0x3b, inn map 0x3f) is at about (-717, 1015) and is approached from the south; the storehouse scene (Kelly, Jade) starts on the way at about (-523, 949). Inside the inn there is a save point (slot 2 saved here: Engeve, Luke Lv 3). Talking to Kelly ("A Talk") starts the night scene; the inn's "A Exit" returns to 0x3b; "A To Field" at the west end of 0x3c enters the field map 0x1f40. `steer` with the matrix `1 0 0 -1` works in town. Waypoints that worked (x z): lane (-884 459), (-915 -269); west (-1456 318), (-1970 54), (-2310 15); 0x3c (5 -142), (-640 -43), (-1113 100), (-1594 1035). The lane's north end is a dead-end alley; the grocer, the apple boy and Rose's house are optional.
+
+**Scene flag.** The word `0x50b690` (US) is 1 during event scenes (inn entry, the Kelly night scene) and 0 in control. NPC talks do not set it, so gating A taps on it avoids re-triggering talks. Not verified for the coachman, cooking and apple scenes. The cooking choice appears at about (-1581, 384): DOWN then A is "Just head on in".
+
+**Field 0x1f40.** Two battles won (5 EXP each). The results screen needs B (A only pages messages). No random encounter in the first 27 000 frames of random walking, so walk long straight segments.
+
+**Menus.** X opens the main menu on Artes; the order is Artes, Equip, Items, Battle, Cooking, Status, Library, System. D-pad holds of 20 frames with 70 frames between are reliable. Status: 5 x DOWN, A, A (character select), START for page 2, B back (Luke Lv 3, EXP 41, NEXT 11). Equip: 1 x DOWN, A (not captured).
+
+**Second visit of 0x13a.** The plain steer to the coachman (1018, 2172) with sidestep reaches x about 640, z about 158 in 3 000 frames; the arena x 330 to 950, z -380 to 490 has a solid wall at z about 485. The way past is not found (steers to (300, 430) and (250, 600) timed out); west of x 330 is unexplored.
+
+Confirmed by the user: nothing. Verified by me: the above. Never tested: EU and JP past Engeve's gate, artes and items from the battle menu, the level-up screen.
