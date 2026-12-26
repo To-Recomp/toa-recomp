@@ -1,0 +1,3 @@
+# JP: the US part with cross and circle swapped (circle confirms and is the normal attack). After the tutorial: fight on (circle) while walking down the path, past the coachman's event (the bubbles need circle too) to the next map.
+stick 0 -127 0 400
+press circle 0 0.1 every 0.6 until 400

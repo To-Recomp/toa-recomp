@@ -1,0 +1,4 @@
+# JP: the US part with cross and circle swapped (circle confirms and is the normal attack). gle_d01e, the cliff path: down and to the left (the first fight, a scripted one, starts after about 20 s of it).
+stick -90 -127 0 8
+stick -127 -127 8.1 20
+press circle 0 0.1 every 3.3 until 20

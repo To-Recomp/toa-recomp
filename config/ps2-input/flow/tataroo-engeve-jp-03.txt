@@ -1,0 +1,63 @@
+# JP: the US part with cross and circle swapped. The first fight in gle_d01e, from its map line: Tear's bubbles need a confirm each, then "Use R1 and [left stick]": hold R1 and push the LEFT stick straight right (not diagonally) until the target moves to the enemy in the rear,
+# then tap R1 for the closest enemy and confirm. The moment the prompt is ready to take the input differs by a few seconds from run to run (the US pass took it at 40 s, JP and the undub were still on the prompt at 100 s with one try), so the sequence is repeated every 10 s for 100 s;
+# once the tutorial has been passed the repeats are ordinary fighting (confirm, R1 for the target, a short push to the right).
+press circle 0.5 0.1
+press circle 3 0.1
+press r1 4 2.0
+stick 127 0 4 1.7
+press circle 6.5 0.1 every 1.2 until 8.5
+press r1 9 0.1
+press circle 10.5 0.1
+press circle 13 0.1
+press r1 14 2.0
+stick 127 0 14 1.7
+press circle 16.5 0.1 every 1.2 until 18.5
+press r1 19 0.1
+press circle 20.5 0.1
+press circle 23 0.1
+press r1 24 2.0
+stick 127 0 24 1.7
+press circle 26.5 0.1 every 1.2 until 28.5
+press r1 29 0.1
+press circle 30.5 0.1
+press circle 33 0.1
+press r1 34 2.0
+stick 127 0 34 1.7
+press circle 36.5 0.1 every 1.2 until 38.5
+press r1 39 0.1
+press circle 40.5 0.1
+press circle 43 0.1
+press r1 44 2.0
+stick 127 0 44 1.7
+press circle 46.5 0.1 every 1.2 until 48.5
+press r1 49 0.1
+press circle 50.5 0.1
+press circle 53 0.1
+press r1 54 2.0
+stick 127 0 54 1.7
+press circle 56.5 0.1 every 1.2 until 58.5
+press r1 59 0.1
+press circle 60.5 0.1
+press circle 63 0.1
+press r1 64 2.0
+stick 127 0 64 1.7
+press circle 66.5 0.1 every 1.2 until 68.5
+press r1 69 0.1
+press circle 70.5 0.1
+press circle 73 0.1
+press r1 74 2.0
+stick 127 0 74 1.7
+press circle 76.5 0.1 every 1.2 until 78.5
+press r1 79 0.1
+press circle 80.5 0.1
+press circle 83 0.1
+press r1 84 2.0
+stick 127 0 84 1.7
+press circle 86.5 0.1 every 1.2 until 88.5
+press r1 89 0.1
+press circle 90.5 0.1
+press circle 93 0.1
+press r1 94 2.0
+stick 127 0 94 1.7
+press circle 96.5 0.1 every 1.2 until 98.5
+press r1 99 0.1
