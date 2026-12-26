@@ -8,7 +8,7 @@ play config/ps2-input/flow/tataroo-engeve-jp-02.txt
 waitlog map/_special_encount\.pkb 120 quit
 clear
 play config/ps2-input/flow/tataroo-engeve-jp-03.txt
-wait 52
+wait 105
 screenshot OUT/after-tutorial.png
 play config/ps2-input/flow/tataroo-engeve-jp-04.txt
 waitlog map/ani_t01e\.pkb 900 quit

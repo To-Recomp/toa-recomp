@@ -692,6 +692,13 @@ Three runs per class exist only for the town (the three releases); field and bat
 
 **Not done (honest list):** real SDL window on `DISPLAY=:0` with the Wayland driver for a walked segment (the build has Wayland linked and a 12 s run on PulseAudio worked, the window was not captured and `parec` was not run), the Windows console window with SendInput, the level-up screen, game over then Load, JP and undub menu pages, JP past the valley, Engeve inn and shop, the quiet-host speed table.
 
+## M26-ps2 findings (PS2: JP and undub through the valley, Engeve, menus, window, speed; `toa-recomp` PR; written in increments, see the end of the section for what is still open)
+
+**Verified by me (scratch builds of `ps2recomp` main c675cc4 for US, JP and the undub, GL, headless; cards made from scratch on this host: `new-game walk to-save-point save`, then for JP and undub the absolute chain `continue ramdas to-guy-scene to-drawing-room to-courtyard-scene to-training-battle to-first-battle to-tataroo to-tataroo-save` (`scripts/ps2-walk.sh`), for US the `to-tataroo-save` flow; pictures looked at, none committed; pokes: none).**
+- **The `to-tataroo-save-jp` and `-undub` flows do not replay from a freshly made hall card** (the M25-ps2 text said they were cut from one reference run each and not replayed): JP stopped waiting for `cap_i06_01` (the corridor, 300 s), the undub for `cap_i06_02`. The absolute scripts of M20-ps2 do replay on both (JP and undub chains above reach the save point with the "Save" / "セーブ" prompt and write slot 2), so the Tataroo cards of this pass come from those chains.
+- **Why JP "did not reach `gle_d01e`" (M25-ps2) and why the US walk is fragile:** the walk file was 70 s long and the flow then stood still for 130 s. The walk file is now 400 s (same seed 11, same first 70 s) and runs until the game logs `gle_d01e`; US, undub and JP all reach it (`tataroo-engeve`, new `tataroo-engeve-jp` flow with circle for cross).
+- **The R1 tutorial fight is not time-stable:** with the old part 03 (one try at 40 s) US passed and JP and the undub stayed on Tear's bubble "Use R1 and [left stick]" for 100 s (screenshots), so part 04 walked in a fight that never ended. Part 03 now repeats the confirm, R1 + stick-right, R1 tap sequence every 10 s for 100 s.
+
 ## Order of work
 
 1. PS2 US (`ps2-us`): find why the CEI sound slot never completes (see M1 findings), then the first GS draw. Reference: PCSX2.
