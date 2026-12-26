@@ -3,6 +3,7 @@
 #
 #   play.ps1 -Data DIR -Label NAME [-Root ROOT] [-RunArgs 'ARGS FOR THE RUNNER'] [-Seconds 120] [-ShotEvery 30] [-Env 'A=1;B=2'] [-StopAfterFile FILE]
 #
+# -FocusShots brings the game window to the front before each desktop picture (the runner's console window otherwise covers it).
 # -Keys 'SECONDS:KEY;SECONDS:KEY' presses real keys (SendInput, after bringing the window of the game, titled WindowTitle, to the front) at those seconds;
 #   what happened is in keys.txt. -Seconds is the limit; -StopAfterFile ends the run 3 s after FILE appears (the runner's last screenshot of a route), so a route does not wait for its limit.
 #
@@ -10,7 +11,7 @@
 # route from config\ps2-input or config\3ds-input. Files: run.log (the runner's stderr and stdout), samples.csv (seconds, peak levels of every active
 # default playback device, window titles and sizes), screen-N.png (desktop), result.txt (exit code, or `killed at the end`).
 param([Parameter(Mandatory)][string]$Data, [Parameter(Mandatory)][string]$Label, [string]$Root = (Join-Path $env:USERPROFILE 'w\toa'),
-      [string]$RunArgs = '', [double]$Seconds = 120, [double]$ShotEvery = 30, [string]$Env = '', [string]$StopAfterFile = '', [string]$Keys = '', [string]$WindowTitle = '', [switch]$Loopback)
+      [string]$RunArgs = '', [double]$Seconds = 120, [double]$ShotEvery = 30, [string]$Env = '', [string]$StopAfterFile = '', [string]$Keys = '', [string]$WindowTitle = '', [switch]$Loopback, [switch]$FocusShots)
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'desktop.ps1')
 $out = Join-Path $Root "out\$Label"; New-Item -ItemType Directory -Force $out | Out-Null
@@ -32,7 +33,7 @@ while (-not $p.HasExited -and $t.Elapsed.TotalSeconds -lt $Seconds) {
     if ($Loopback) { "{0:N2},{1},{2},{3}" -f $t.Elapsed.TotalSeconds, (Get-AudioPeaks), (Read-Loopback), $w | Add-Content "$out\samples.csv" }
     else { "{0:N2},{1},{2}" -f $t.Elapsed.TotalSeconds, (Get-AudioPeaks), $w | Add-Content "$out\samples.csv" }
     if ($StopAfterFile -and (Test-Path $StopAfterFile) -and ((Get-Date) - (Get-Item $StopAfterFile).LastWriteTime).TotalSeconds -gt 3) { $stopped = $true; break }
-    if ($t.Elapsed.TotalSeconds -ge $nextShot) { $shot++; Save-Screen "$out\screen-$shot.png"; $nextShot += $ShotEvery }
+    if ($t.Elapsed.TotalSeconds -ge $nextShot) { if ($FocusShots) { $null = Set-GameFocus $p.Id $WindowTitle; Start-Sleep -Milliseconds 700 }; $shot++; Save-Screen "$out\screen-$shot.png"; $nextShot += $ShotEvery }
 }
 Save-Screen "$out\screen-end.png"
 if ($Loopback) { Stop-Loopback; "sessions at the end:" | Set-Content "$out\sessions.txt"; Get-AudioSessions | Add-Content "$out\sessions.txt" }
