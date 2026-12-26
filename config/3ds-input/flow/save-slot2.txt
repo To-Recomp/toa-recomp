@@ -1,8 +1,9 @@
-# At the save point of the Engeve inn ("A Save", slot 2 empty, the save directory formatted), in frames: A opens the Save screen, DOWN moves to slot 2, A picks it, "Creating new data?" starts on No: UP then A;
+# At the save point of the Engeve inn ("A Save", slot 2 empty, the save directory formatted), in frames: A opens the Save screen, which comes up 1 500 to 2 000 frames later and shows "Checking save data" for another 800 or so,
+# then puts its cursor back on slot 1 (a DOWN pressed before that is lost and the A then overwrites slot 1, the hall save); DOWN moves to slot 2, A picks it, "Creating new data?" starts on No: UP then A;
 # "Finished saving" takes an A. Gaps are long on purpose: a press while a notice is being drawn is lost.
 press A 0f 27f
-press DOWN 500f 27f
-press A 800f 27f
-press UP 1200f 27f
-press A 1500f 27f
-press A 2200f 27f
+press DOWN 4000f 27f
+press A 4300f 27f
+press UP 4700f 27f
+press A 5000f 27f
+press A 5800f 27f
