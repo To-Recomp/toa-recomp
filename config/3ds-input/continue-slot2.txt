@@ -1,0 +1,7 @@
+# Title screen with a save in slot 2 (the Engeve inn save, same --save-dir as the saving run): as continue.txt, with DOWN on the Load screen to move to slot 2 before A opens "Load selected data?".
+press START 1500f 27f every 600f until 4500f
+press DOWN 5700f 27f
+press A 6000f 27f
+press UP 6300f 27f
+press A 6600f 27f
+press A 7000f 27f
