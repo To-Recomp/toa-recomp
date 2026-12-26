@@ -10,7 +10,7 @@ press A 1000f 8f
 press A 1150f 8f
 press A 1300f 8f
 press A 1450f 8f
-press A 1800f 10f every 50f until 30000f
-press B 1825f 10f every 130f until 30000f
-stick 156 0 1800f 25f every 200f until 30000f
-stick -156 0 1900f 25f every 200f until 30000f
+press A 1800f 10f every 50f until 300000f
+press B 1825f 10f every 130f until 300000f
+stick 156 0 1800f 25f every 200f until 300000f
+stick -156 0 1900f 25f every 200f until 300000f

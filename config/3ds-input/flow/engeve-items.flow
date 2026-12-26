@@ -1,7 +1,7 @@
 # Flow after the Engeve inn save (US words; entered at the save point of map 0x3f, with engeve-inn.flow before or `continue-slot2.txt` from the slot 2 save): Kelly at the counter starts the night scene
 # (scene flag 0x50b690 = 1 for about 12 000 frames: scene-a.txt), the inn "A Exit" to the market 0x3b, west to 0x3c ("A To Field" at its west end, near (-1697, 1070)) and the field map 0x1f40 with
 # a random fight in which Luke uses an Apple Gel (battle-items.txt while the mode word is 6: the same flow as engeve-night.flow, with the item fight in place of the plain one).
-# Kelly is talked to from the left end of the counter (330, 728); A taps are played there only while Luke stands at x 300 to 340 of the inn, in control (field-a.txt).
+# Kelly is talked to from the left end of the counter (330, 728); A taps are played there only while Luke stands at x 300 to 340 and z below 760 of the inn, in control (field-a.txt; the girl who talks first stands in front of the counter at times and the pad stops Luke at z 753 against her, the taps talk to her).
 watch 0x50b690
 watch 0x50b3dc
 waitmem *0x4f5578+0x3dc 0x3f 30000f quit
@@ -9,15 +9,17 @@ clear
 gate config/3ds-input/flow/scene-a.txt 0x50b690==1 *0x4f5578+0x3dc!=0x3c
 gate config/3ds-input/flow/scene-down.txt 0x50b690==1 *0x4f5578+0x3dc==0x3c
 gate config/3ds-input/flow/menu-close.txt 0x4d0a1c==1
-gate config/3ds-input/flow/field-a.txt 0x50b3dc==3 0x4d0a1c==0 0x50b690==0 *0x4f5578+0x3dc==0x3f *0x4fcf7c+0xd8>f300 *0x4fcf7c+0xd8<f340 *0x4fcf7c+0xe0<f740
+gate config/3ds-input/flow/field-a.txt 0x50b3dc==3 0x4d0a1c==0 0x50b690==0 *0x4f5578+0x3dc==0x3f *0x4fcf7c+0xd8>f300 *0x4fcf7c+0xd8<f340 *0x4fcf7c+0xe0<f760
 wait 1500f
 steer *0x4fcf7c+0xd8 *0x4fcf7c+0xe0 330 745 8 400f 1 0 0 -1 *0x4f5578+0x3dc==0x3f while 0x50b3dc==3 0x4d0a1c==0 0x50b690==0
 steer *0x4fcf7c+0xd8 *0x4fcf7c+0xe0 330 730 8 400f 1 0 0 -1 *0x4f5578+0x3dc==0x3f while 0x50b3dc==3 0x4d0a1c==0 0x50b690==0
-waitmem 0x50b690 1 6000f quit
+# the scene starts within a few hundred frames of the A taps at the counter, possibly while the steers above are still walking (a steer is paused for it): after this wait the flag is 1 (the scene runs) or
+# it is 0 for good (it has run); a scene that did not start leaves the flag 0 and the map wait below ends the run
+wait 1500f
 waitmem 0x50b690 0 30000f quit
 # the fade after the scene takes a few hundred frames (an A before it is lost)
 wait 400f
-steer *0x4fcf7c+0xd8 *0x4fcf7c+0xe0 393 790 6 300f 1 0 0 -1 *0x4f5578+0x3dc==0x3f while 0x50b3dc==3 0x4d0a1c==0 0x50b690==0
+steer *0x4fcf7c+0xd8 *0x4fcf7c+0xe0 393 790 6 900f 1 0 0 -1 *0x4f5578+0x3dc==0x3f while 0x50b3dc==3 0x4d0a1c==0 0x50b690==0
 press A 8f
 waitmem *0x4f5578+0x3dc 0x3b 3000f quit
 steer *0x4fcf7c+0xd8 *0x4fcf7c+0xe0 -390 1095 60 600f 1 0 0 -1 *0x4f5578+0x3dc==0x3b while 0x50b3dc==3 0x4d0a1c==0 0x50b690==0
