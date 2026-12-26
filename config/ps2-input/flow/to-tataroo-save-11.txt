@@ -1,0 +1,5 @@
+# to-tataroo-save, place cap_i06_00 (entered at 1420.438 of the reference run); times from entering it
+press cross 3.102 0.300
+press cross 5.472 0.230
+press cross 8.172 0.300
+press cross 10.612 0.270

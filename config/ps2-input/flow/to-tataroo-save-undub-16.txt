@@ -1,0 +1,11 @@
+# to-tataroo-save-undub, place _special_encount (entered at 2660.645 of the reference run); times from entering it
+press cross 2.885 0.130
+press cross 5.385 0.300
+press cross 7.975 0.280
+press cross 10.525 0.300
+press cross 13.055 0.270
+press cross 15.465 0.270
+press cross 17.535 0.250
+press cross 20.285 0.350
+press cross 39.355 0.200
+press cross 41.855 0.200

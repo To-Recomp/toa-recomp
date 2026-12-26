@@ -1,0 +1,5 @@
+# to-tataroo-save-undub, place cap_i06_03 (entered at 1347.032 of the reference run); times from entering it
+press up 16.528 2.700
+press right 19.438 1.430
+press up 27.848 1.540
+press cross 36.588 0.200

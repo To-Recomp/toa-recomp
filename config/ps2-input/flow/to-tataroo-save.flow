@@ -1,0 +1,40 @@
+# Tataroo Valley save point: from the hall save (slot 1) the story to the first fight in the valley, the scene by the waterfall, the save point on the path, saved in slot 2 (US).
+# scripts/ps2-flow.sh GAME_RUN EXE ISO CARD OUTDIR to-tataroo-save   (CARD: a card with the hall save in slot 1: new-game walk to-save-point save)
+# Cut from the recorded scripts (continue ramdas ... to-first-battle, to-tataroo-save.txt) at the game's own map lines, so a slower load moves the parts with it; the card keeps slot 2 for tataroo-engeve.
+include continue-slot1
+play config/ps2-input/flow/to-tataroo-save-01.txt
+waitlog map/cap_i06_02\.pkb 860.394 quit
+play config/ps2-input/flow/to-tataroo-save-02.txt
+waitlog map/cap_t05\.pkb 300.000 quit
+play config/ps2-input/flow/to-tataroo-save-03.txt
+waitlog map/cap_i06_05\.pkb 300.000 quit
+play config/ps2-input/flow/to-tataroo-save-04.txt
+waitlog map/cap_t05\.pkb 559.326 quit
+play config/ps2-input/flow/to-tataroo-save-05.txt
+waitlog map/cap_i06_02\.pkb 300.000 quit
+play config/ps2-input/flow/to-tataroo-save-06.txt
+waitlog map/cap_i06_00\.pkb 300.000 quit
+play config/ps2-input/flow/to-tataroo-save-07.txt
+waitlog map/cap_i06_01\.pkb 300.000 quit
+play config/ps2-input/flow/to-tataroo-save-08.txt
+waitlog map/cap_i06_03\.pkb 434.668 quit
+play config/ps2-input/flow/to-tataroo-save-09.txt
+waitlog map/cap_t05\.pkb 300.000 quit
+play config/ps2-input/flow/to-tataroo-save-10.txt
+waitlog map/cap_i06_00\.pkb 300.000 quit
+play config/ps2-input/flow/to-tataroo-save-11.txt
+waitlog map/cap_t05\.pkb 300.000 quit
+play config/ps2-input/flow/to-tataroo-save-12.txt
+waitlog map/_special_encount\.pkb 300.000 quit
+play config/ps2-input/flow/to-tataroo-save-13.txt
+waitlog map/cap_t05\.pkb 1729.898 quit
+play config/ps2-input/flow/to-tataroo-save-14.txt
+waitlog map/gle_d00\.pkb 300.000 quit
+play config/ps2-input/flow/to-tataroo-save-15.txt
+waitlog map/_special_encount\.pkb 521.854 quit
+play config/ps2-input/flow/to-tataroo-save-16.txt
+waitlog map/gle_d00\.pkb 300.000 quit
+play config/ps2-input/flow/to-tataroo-save-17.txt
+wait 96
+screenshot OUT/saved.png
+quit
