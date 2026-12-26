@@ -1,0 +1,6 @@
+# A walk of straight segments in a field map (played by `gate` while the mode word 0x50b3dc is 3, control): 400 frames east, south, west, north in turn, so that a random fight starts (none in the first 27 000 frames of random walking
+# along short steps; long straight segments find one in a few thousand) and the walk stays in the area. A fight pauses the clock; the battle loop plays meanwhile.
+stick 156 0 0f 400f every 1600f until 400000f
+stick 0 -156 400f 400f every 1600f until 400000f
+stick -156 0 800f 400f every 1600f until 400000f
+stick 0 156 1200f 400f every 1600f until 400000f

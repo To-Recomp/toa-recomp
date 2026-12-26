@@ -1,0 +1,4 @@
+# Event scenes in Engeve's lane 0x3c (played by `gate` while the scene flag word 0x50b690 is 1): A pages the boxes, DOWN between the taps moves a choice to its second answer
+# before the next A takes it ("Just head on in" at the cooking smell).
+press A 0f 8f every 100f until 200000f
+press DOWN 50f 8f every 100f until 200000f

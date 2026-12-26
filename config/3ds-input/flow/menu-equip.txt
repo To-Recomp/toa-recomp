@@ -1,0 +1,11 @@
+# The main menu in the field, Equip page (X opens the menu on Artes, one DOWN to Equip, A opens it, A takes the character): the equipment list of the first character; B back, B back, B closes the menu.
+press X 0f 8f
+press DOWN 200f 20f
+press A 400f 8f
+press A 600f 8f
+press DOWN 900f 20f
+press A 1100f 8f
+press B 1400f 8f
+press B 1600f 8f
+press B 1800f 8f
+press B 2000f 8f

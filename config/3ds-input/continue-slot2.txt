@@ -1,0 +1,8 @@
+# Title screen with the Engeve inn save (slot 2 saved last, same --save-dir as the saving run), in frames: START skips the movies and the cursor sits on CONTINUE; a second START picks it. The Load screen
+# puts its cursor on the slot saved last (here slot 2: a DOWN would move it to the empty slot 3), A opens "Load selected data?" (starts on No), UP then A loads, A closes "Load completed".
+# Gaps are long on purpose: the screens draw their notices slowly ("Checking save data") and a press while one is drawn is lost.
+press START 1500f 27f every 600f until 4500f
+press A 6000f 27f
+press UP 6900f 27f
+press A 7800f 27f
+press A 8700f 27f

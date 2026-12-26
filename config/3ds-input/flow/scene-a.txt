@@ -1,0 +1,2 @@
+# Event scenes (scene flag word 0x50b690 = 1, played by `gate`): A pages the boxes and takes the first answer of a choice (the grocer's favour: "No one's stopping you from asking")
+press A 0f 8f every 100f until 200000f
