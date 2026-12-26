@@ -89,6 +89,14 @@ class FlowFilesTests(unittest.TestCase):
                 us = us.replace(a, b)
             self.assertEqual(us, self.body(jp_name), jp_name)
 
+    def test_items_flows_differ_from_the_night_flows_by_the_fight_gate_only(self):
+        for night, items in (("engeve-night.flow", "engeve-items.flow"), ("jp-engeve-night.flow", "jp-engeve-items.flow")):
+            a, b = self.body(night).splitlines(), self.body(items).splitlines()
+            self.assertEqual(len(a), len(b))
+            diff = [(x, y) for x, y in zip(a, b) if x != y]
+            self.assertEqual(len(diff), 1, items)
+            self.assertEqual(diff[0][0].replace("battle-loop.txt", "battle-items.txt"), diff[0][1])
+
     def test_every_played_file_exists_and_the_steer_lines_stay_in_their_place(self):
         text = (self.FLOW / "to-engeve.flow").read_text("utf-8")
         for line in text.splitlines():

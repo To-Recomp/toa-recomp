@@ -1,14 +1,16 @@
-# The in-fight menu, in frames from the start of the fight (played by `gate` while mode 0x50b3dc is 6; the fight begins with about 300 frames of camera): X opens it (the cursor stays where it was left), the circle pad pushed left five times brings it to Artes, three pushes right to Items (Artes, Strat, Equip, Items, Escape),
-# A opens the item list, A takes the first item, A the first target. A fight goes on in real time under the menu: play it in a fight that is not nearly over.
-press X 300f 8f
-stick -156 0 420f 25f
-stick -156 0 540f 25f
-stick -156 0 660f 25f
-stick -156 0 780f 25f
-stick -156 0 900f 25f
-stick 156 0 1020f 25f
-stick 156 0 1140f 25f
-stick 156 0 1260f 25f
-press A 1400f 8f
-press A 1550f 8f
-press A 1700f 8f
+# Uses an item in a fight (played by `gate` while mode 0x50b3dc is 6, in frames from the start of the fight: about 600 frames of camera and loading before the command menu answers). Checked on US: Luke's Apple Gel in a
+# field fight ("Apple Gel" banner, HP rising). X opens the command menu with the cursor on Artes (Artes, Strat, Equip, Items, Escape; it stays where it was left in a later fight), one push of the circle pad
+# to the right moves it one place, so three pushes to Items; A opens the item list (a full screen with a transition), A takes the first item (Apple Gel), "Select target" shows Luke, A confirms. The inputs are 100 to 150 frames apart: the list screens need that long.
+# A fight goes on in real time under the menu: play it in a fight that is not nearly over. From 1800 frames on the fight is played as in battle-loop.txt.
+press X 600f 8f
+stick 156 0 700f 25f
+stick 156 0 800f 25f
+stick 156 0 900f 25f
+press A 1000f 8f
+press A 1150f 8f
+press A 1300f 8f
+press A 1450f 8f
+press A 1800f 10f every 50f until 30000f
+press B 1825f 10f every 130f until 30000f
+stick 156 0 1800f 25f every 200f until 30000f
+stick -156 0 1900f 25f every 200f until 30000f
