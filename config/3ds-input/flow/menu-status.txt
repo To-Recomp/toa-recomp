@@ -1,0 +1,15 @@
+# The main menu in the field, in frames from its start (X opens it on Artes; D-pad pushes of 20 frames with 70 between are reliable, the menu is not touched faster): the page order is Artes, Equip, Items, Battle, Cooking, Status,
+# Library, System. Status: five DOWN, A opens the page, A takes the character, START turns to page 2, B back, B back, B closes the menu.
+press B 0f 8f
+press X 200f 8f
+press DOWN 400f 20f
+press DOWN 490f 20f
+press DOWN 580f 20f
+press DOWN 670f 20f
+press DOWN 760f 20f
+press A 900f 8f
+press A 1100f 8f
+press START 1400f 8f
+press B 1700f 8f
+press B 1900f 8f
+press B 2100f 8f

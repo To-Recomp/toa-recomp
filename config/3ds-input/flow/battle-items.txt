@@ -1,0 +1,13 @@
+# The in-fight menu, in frames from its start: X opens it (the cursor stays where it was left), the circle pad pushed left four times brings it to Artes, three pushes right to Items (Artes, Strat, Equip, Items, Escape), A opens the item
+# list, A takes the first item, A the first target. A fight goes on in real time under the menu: play it in a fight that is not nearly over.
+press X 0f 8f
+stick -156 0 100f 20f
+stick -156 0 190f 20f
+stick -156 0 280f 20f
+stick -156 0 370f 20f
+stick 156 0 460f 20f
+stick 156 0 550f 20f
+stick 156 0 640f 20f
+press A 760f 8f
+press A 900f 8f
+press A 1040f 8f
