@@ -1,13 +1,14 @@
-# The in-fight menu, in frames from its start: X opens it (the cursor stays where it was left), the circle pad pushed left four times brings it to Artes, three pushes right to Items (Artes, Strat, Equip, Items, Escape), A opens the item
-# list, A takes the first item, A the first target. A fight goes on in real time under the menu: play it in a fight that is not nearly over.
-press X 0f 8f
-stick -156 0 100f 20f
-stick -156 0 190f 20f
-stick -156 0 280f 20f
-stick -156 0 370f 20f
-stick 156 0 460f 20f
-stick 156 0 550f 20f
-stick 156 0 640f 20f
-press A 760f 8f
-press A 900f 8f
-press A 1040f 8f
+# The in-fight menu, in frames from the start of the fight (played by `gate` while mode 0x50b3dc is 6; the fight begins with about 300 frames of camera): X opens it (the cursor stays where it was left), the circle pad pushed left five times brings it to Artes, three pushes right to Items (Artes, Strat, Equip, Items, Escape),
+# A opens the item list, A takes the first item, A the first target. A fight goes on in real time under the menu: play it in a fight that is not nearly over.
+press X 300f 8f
+stick -156 0 420f 25f
+stick -156 0 540f 25f
+stick -156 0 660f 25f
+stick -156 0 780f 25f
+stick -156 0 900f 25f
+stick 156 0 1020f 25f
+stick 156 0 1140f 25f
+stick 156 0 1260f 25f
+press A 1400f 8f
+press A 1550f 8f
+press A 1700f 8f
