@@ -28,7 +28,7 @@ class ScriptTests(unittest.TestCase):
                     self.assertRegex(rest[3], TIME, f"{f.name}:{no}")
 
     def test_flows_wait_for_places_and_play_existing_parts(self):
-        """A flow is a `3ds-run --control` file: `watch`/`waitmem WORD VALUE TIMEOUT quit`/`play FILE`/`gate FILE CONDS`/`steer ...`/`clear`, run from the repository root."""
+        """A flow is a `3ds-run --control` file: `watch`/`waitmem WORD VALUE TIMEOUT quit`/`press`/`stick`/`wait`/`play FILE`/`gate FILE CONDS`/`steer ...`/`clear`, run from the repository root."""
         root = DIR.parent.parent
         flows = sorted((DIR / "flow").glob("*.flow"))
         self.assertTrue(flows)
@@ -55,6 +55,10 @@ class ScriptTests(unittest.TestCase):
                     self.assertEqual(len(w), 2, where)
                     self.assertGreater(waited, 0, f"{where}: play before the first waitmem")
                     self.assertTrue((root / w[1]).is_file(), f"{where}: {w[1]} does not exist")
+                elif w[0] in ("press", "stick", "wait"):  # live input from now: press KEY DURATION, stick X Y DURATION, wait TIME (all in frames)
+                    self.assertEqual(len(w), {"press": 3, "stick": 4, "wait": 2}[w[0]], where)
+                    self.assertRegex(w[-1], TIME, where)
+                    self.assertGreater(waited, 0, f"{where}: input before the first waitmem")
                 elif w[0] == "clear":
                     self.assertEqual(len(w), 1, where)
                     self.assertGreater(waited, 0, f"{where}: clear before the first waitmem")
