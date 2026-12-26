@@ -81,6 +81,14 @@ class FlowFilesTests(unittest.TestCase):
             us = us.replace(a, b)
         self.assertEqual(us, self.body("jp-to-engeve.flow"))
 
+    def test_jp_engeve_flows_are_the_us_flows_with_the_jp_words(self):
+        # the scene flag is at the same distance from the map word in both builds (0x50b690 - 0x4f5578 = 0x506618 - 0x4f0500)
+        for us_name, jp_name in (("engeve-inn.flow", "jp-engeve-inn.flow"), ("engeve-night.flow", "jp-engeve-night.flow")):
+            us = self.body(us_name)
+            for a, b in (("*0x4f5578+0x3dc", "*0x4f0500+0x3dc"), ("*0x4fcf7c", "*0x4f7f04"), ("0x50b3dc", "0x506374"), ("0x4d0a1c", "0x4cba1c"), ("0x50b690", "0x506618")):
+                us = us.replace(a, b)
+            self.assertEqual(us, self.body(jp_name), jp_name)
+
     def test_every_played_file_exists_and_the_steer_lines_stay_in_their_place(self):
         text = (self.FLOW / "to-engeve.flow").read_text("utf-8")
         for line in text.splitlines():
