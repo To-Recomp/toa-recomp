@@ -1,0 +1,5 @@
+# Engeve inn (US): out of the inn (down to the Exit, confirm), to the south gate and To Field (confirm); the world map follows.
+stick 0 -127 0.00 2.5
+press cross 3.00 0.15
+stick 127 -38 11.00 2.5
+press cross 14.00 0.15
