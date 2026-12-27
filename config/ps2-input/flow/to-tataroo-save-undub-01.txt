@@ -1,67 +1,70 @@
-# to-tataroo-save-undub, place cap_i06_00 (entered at 140.108 of the reference run); times from entering it
-press right 74.522 3.770
-press up 78.562 2.740
-press up 93.242 5.440
-press left 98.952 2.900
-press up 128.382 2.200
-press right 130.782 4.300
-press left 143.222 0.900
-press up 151.632 1.630
-press right 153.472 1.830
-press right 164.482 2.840
-press down 176.962 1.030
-press right 178.192 3.070
-press left 189.142 2.270
-press right 198.312 1.200
-press up 199.752 1.870
-press right 201.852 1.340
-press left 211.962 1.670
-press right 221.832 0.430
-press cross 222.502 0.300
-press left 231.512 0.700
-press down 232.412 0.330
-press right 240.552 1.600
-press left 255.442 1.740
-press right 264.782 0.500
-press up 266.782 0.600
-press left 268.282 0.250
-press cross 269.282 0.300
-press right 270.782 0.250
-press left 271.782 0.900
-press right 273.282 0.700
-press left 274.782 0.300
-press left 275.782 0.150
-press right 276.582 0.050
-press cross 277.382 0.300
-press right 279.382 0.067
-press right 280.082 0.067
-press down 280.782 0.067
-press up 281.482 0.100
-press cross 282.182 0.300
-press cross 284.682 0.200
-press cross 287.082 0.200
-press cross 289.482 0.200
-press cross 291.882 0.200
-press cross 294.282 0.200
-press cross 296.682 0.200
-press cross 299.083 0.200
-press cross 301.483 0.200
-press cross 303.883 0.200
-press cross 306.283 0.200
-press cross 308.683 0.200
-press cross 311.083 0.200
-press cross 313.483 0.200
-press cross 315.883 0.200
-press cross 318.283 0.200
-press cross 320.683 0.200
-press cross 323.083 0.200
-press cross 325.483 0.200
-press cross 327.883 0.200
-press cross 330.283 0.200
-press right 382.832 3.500
-press left 394.672 0.800
-press up 395.742 1.300
-press right 408.262 1.500
-press left 418.102 0.500
-press up 418.872 0.700
-press cross 427.272 0.330
+# to-tataroo-save-undub, place cap_i06_00 (entered at 137.7 of the run); times from entering it. Walked and read by hand on the undub (screenshots looked at, tools/ps2_control_log.py style): the
+# hall save point, the way up the steps and left along the ledge to Ramdas ("Talk" prompt), the talk with confirm taps (one box stalls for tens of seconds until a tap after it), the last tap that closes it
+# (a later cross starts the talk again); then the old walk on (shifted by 55 s) to the door that loads cap_i06_02.
+stick 127 0 92.942 3.770
+stick 0 127 96.946 2.740
+stick 0 127 99.983 3.000
+stick 0 -127 135.819 3.000
+stick 127 0 139.022 2.000
+stick 127 0 141.257 2.000
+stick 127 0 143.459 2.000
+stick 127 0 145.685 2.000
+stick 127 0 147.897 2.000
+stick 0 -127 173.289 1.500
+stick -127 0 175.091 2.000
+stick -127 0 177.293 2.000
+stick -127 38 179.496 2.000
+stick -127 38 181.731 2.000
+stick -127 38 183.934 2.000
+stick 127 0 225.308 3.500
+stick 0 127 229.112 1.500
+stick -76 127 230.943 2.000
+stick -127 38 233.249 2.000
+stick -127 38 235.552 2.000
+stick -127 38 237.854 2.000
+press cross 260.243 0.200
+press cross 262.662 0.200
+press cross 265.064 0.200
+press cross 267.467 0.200
+press cross 269.869 0.200
+press cross 272.272 0.200
+press cross 274.674 0.200
+press cross 277.076 0.200
+press cross 279.479 0.200
+press cross 281.915 0.200
+press cross 284.317 0.200
+press cross 286.719 0.200
+press cross 289.122 0.200
+press cross 291.524 0.200
+press cross 293.927 0.200
+press cross 296.329 0.200
+press cross 298.731 0.200
+press cross 317.083 0.200
+press cross 319.486 0.200
+press cross 321.888 0.200
+press cross 324.290 0.200
+press cross 326.693 0.200
+press cross 329.095 0.200
+press cross 331.498 0.200
+press cross 333.900 0.200
+press cross 336.302 0.200
+press cross 338.705 0.200
+press cross 341.141 0.200
+press cross 343.543 0.200
+press cross 345.945 0.200
+press cross 348.348 0.200
+press cross 350.750 0.200
+press cross 353.153 0.200
+press cross 355.555 0.200
+press cross 357.957 0.200
+press cross 360.360 0.200
+press cross 362.762 0.200
+press cross 395.485 0.200
+press cross 431.564 0.200
+press right 437.832 3.500
+press left 449.672 0.800
+press up 450.742 1.300
+press right 463.262 1.500
+press left 473.102 0.500
+press up 473.872 0.700
+press cross 482.272 0.330
