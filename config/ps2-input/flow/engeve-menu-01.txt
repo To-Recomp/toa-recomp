@@ -1,0 +1,2 @@
+# Main menu (triangle) on the world map; Luke and Tear with their levels (the fade in takes about 20 s of the program's time).
+press triangle 0 0.15

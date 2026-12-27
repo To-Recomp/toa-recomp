@@ -1,0 +1,4 @@
+# continue-slot3: slot 3 from the title (cross confirms); times from the moment the flow starts the part
+press up 0 0.12 every 0.5 until 3
+press down 4 0.12 every 0.5 until 4.5
+press cross 5.3 0.2

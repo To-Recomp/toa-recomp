@@ -1,0 +1,241 @@
+# The world map outside Engeve (US): the stick walks in four directions in turn (12 s each), confirm every 20 s (results screens); in a fight the stick moves Luke (Tear fights on her own).
+stick 0 -127 0.00 12
+stick 127 -64 12.00 12
+stick 0 127 24.00 12
+stick -127 -38 36.00 12
+stick 0 -127 48.00 12
+stick 127 -64 60.00 12
+stick 0 127 72.00 12
+stick -127 -38 84.00 12
+stick 0 -127 96.00 12
+stick 127 -64 108.00 12
+stick 0 127 120.00 12
+stick -127 -38 132.00 12
+stick 0 -127 144.00 12
+stick 127 -64 156.00 12
+stick 0 127 168.00 12
+stick -127 -38 180.00 12
+stick 0 -127 192.00 12
+stick 127 -64 204.00 12
+stick 0 127 216.00 12
+stick -127 -38 228.00 12
+stick 0 -127 240.00 12
+stick 127 -64 252.00 12
+stick 0 127 264.00 12
+stick -127 -38 276.00 12
+stick 0 -127 288.00 12
+stick 127 -64 300.00 12
+stick 0 127 312.00 12
+stick -127 -38 324.00 12
+stick 0 -127 336.00 12
+stick 127 -64 348.00 12
+stick 0 127 360.00 12
+stick -127 -38 372.00 12
+stick 0 -127 384.00 12
+stick 127 -64 396.00 12
+stick 0 127 408.00 12
+stick -127 -38 420.00 12
+stick 0 -127 432.00 12
+stick 127 -64 444.00 12
+stick 0 127 456.00 12
+stick -127 -38 468.00 12
+stick 0 -127 480.00 12
+stick 127 -64 492.00 12
+stick 0 127 504.00 12
+stick -127 -38 516.00 12
+stick 0 -127 528.00 12
+stick 127 -64 540.00 12
+stick 0 127 552.00 12
+stick -127 -38 564.00 12
+stick 0 -127 576.00 12
+stick 127 -64 588.00 12
+stick 0 127 600.00 12
+stick -127 -38 612.00 12
+stick 0 -127 624.00 12
+stick 127 -64 636.00 12
+stick 0 127 648.00 12
+stick -127 -38 660.00 12
+stick 0 -127 672.00 12
+stick 127 -64 684.00 12
+stick 0 127 696.00 12
+stick -127 -38 708.00 12
+stick 0 -127 720.00 12
+stick 127 -64 732.00 12
+stick 0 127 744.00 12
+stick -127 -38 756.00 12
+stick 0 -127 768.00 12
+stick 127 -64 780.00 12
+stick 0 127 792.00 12
+stick -127 -38 804.00 12
+stick 0 -127 816.00 12
+stick 127 -64 828.00 12
+stick 0 127 840.00 12
+stick -127 -38 852.00 12
+stick 0 -127 864.00 12
+stick 127 -64 876.00 12
+stick 0 127 888.00 12
+stick -127 -38 900.00 12
+stick 0 -127 912.00 12
+stick 127 -64 924.00 12
+stick 0 127 936.00 12
+stick -127 -38 948.00 12
+stick 0 -127 960.00 12
+stick 127 -64 972.00 12
+stick 0 127 984.00 12
+stick -127 -38 996.00 12
+stick 0 -127 1008.00 12
+stick 127 -64 1020.00 12
+stick 0 127 1032.00 12
+stick -127 -38 1044.00 12
+stick 0 -127 1056.00 12
+stick 127 -64 1068.00 12
+stick 0 127 1080.00 12
+stick -127 -38 1092.00 12
+stick 0 -127 1104.00 12
+stick 127 -64 1116.00 12
+stick 0 127 1128.00 12
+stick -127 -38 1140.00 12
+stick 0 -127 1152.00 12
+stick 127 -64 1164.00 12
+stick 0 127 1176.00 12
+stick -127 -38 1188.00 12
+stick 0 -127 1200.00 12
+stick 127 -64 1212.00 12
+stick 0 127 1224.00 12
+stick -127 -38 1236.00 12
+stick 0 -127 1248.00 12
+stick 127 -64 1260.00 12
+stick 0 127 1272.00 12
+stick -127 -38 1284.00 12
+stick 0 -127 1296.00 12
+stick 127 -64 1308.00 12
+stick 0 127 1320.00 12
+stick -127 -38 1332.00 12
+stick 0 -127 1344.00 12
+stick 127 -64 1356.00 12
+stick 0 127 1368.00 12
+stick -127 -38 1380.00 12
+stick 0 -127 1392.00 12
+stick 127 -64 1404.00 12
+stick 0 127 1416.00 12
+stick -127 -38 1428.00 12
+stick 0 -127 1440.00 12
+stick 127 -64 1452.00 12
+stick 0 127 1464.00 12
+stick -127 -38 1476.00 12
+stick 0 -127 1488.00 12
+stick 127 -64 1500.00 12
+stick 0 127 1512.00 12
+stick -127 -38 1524.00 12
+stick 0 -127 1536.00 12
+stick 127 -64 1548.00 12
+stick 0 127 1560.00 12
+stick -127 -38 1572.00 12
+stick 0 -127 1584.00 12
+stick 127 -64 1596.00 12
+stick 0 127 1608.00 12
+stick -127 -38 1620.00 12
+stick 0 -127 1632.00 12
+stick 127 -64 1644.00 12
+stick 0 127 1656.00 12
+stick -127 -38 1668.00 12
+stick 0 -127 1680.00 12
+stick 127 -64 1692.00 12
+stick 0 127 1704.00 12
+stick -127 -38 1716.00 12
+stick 0 -127 1728.00 12
+stick 127 -64 1740.00 12
+stick 0 127 1752.00 12
+stick -127 -38 1764.00 12
+stick 0 -127 1776.00 12
+stick 127 -64 1788.00 12
+press cross 11.00 0.1
+press cross 31.00 0.1
+press cross 51.00 0.1
+press cross 71.00 0.1
+press cross 91.00 0.1
+press cross 111.00 0.1
+press cross 131.00 0.1
+press cross 151.00 0.1
+press cross 171.00 0.1
+press cross 191.00 0.1
+press cross 211.00 0.1
+press cross 231.00 0.1
+press cross 251.00 0.1
+press cross 271.00 0.1
+press cross 291.00 0.1
+press cross 311.00 0.1
+press cross 331.00 0.1
+press cross 351.00 0.1
+press cross 371.00 0.1
+press cross 391.00 0.1
+press cross 411.00 0.1
+press cross 431.00 0.1
+press cross 451.00 0.1
+press cross 471.00 0.1
+press cross 491.00 0.1
+press cross 511.00 0.1
+press cross 531.00 0.1
+press cross 551.00 0.1
+press cross 571.00 0.1
+press cross 591.00 0.1
+press cross 611.00 0.1
+press cross 631.00 0.1
+press cross 651.00 0.1
+press cross 671.00 0.1
+press cross 691.00 0.1
+press cross 711.00 0.1
+press cross 731.00 0.1
+press cross 751.00 0.1
+press cross 771.00 0.1
+press cross 791.00 0.1
+press cross 811.00 0.1
+press cross 831.00 0.1
+press cross 851.00 0.1
+press cross 871.00 0.1
+press cross 891.00 0.1
+press cross 911.00 0.1
+press cross 931.00 0.1
+press cross 951.00 0.1
+press cross 971.00 0.1
+press cross 991.00 0.1
+press cross 1011.00 0.1
+press cross 1031.00 0.1
+press cross 1051.00 0.1
+press cross 1071.00 0.1
+press cross 1091.00 0.1
+press cross 1111.00 0.1
+press cross 1131.00 0.1
+press cross 1151.00 0.1
+press cross 1171.00 0.1
+press cross 1191.00 0.1
+press cross 1211.00 0.1
+press cross 1231.00 0.1
+press cross 1251.00 0.1
+press cross 1271.00 0.1
+press cross 1291.00 0.1
+press cross 1311.00 0.1
+press cross 1331.00 0.1
+press cross 1351.00 0.1
+press cross 1371.00 0.1
+press cross 1391.00 0.1
+press cross 1411.00 0.1
+press cross 1431.00 0.1
+press cross 1451.00 0.1
+press cross 1471.00 0.1
+press cross 1491.00 0.1
+press cross 1511.00 0.1
+press cross 1531.00 0.1
+press cross 1551.00 0.1
+press cross 1571.00 0.1
+press cross 1591.00 0.1
+press cross 1611.00 0.1
+press cross 1631.00 0.1
+press cross 1651.00 0.1
+press cross 1671.00 0.1
+press cross 1691.00 0.1
+press cross 1711.00 0.1
+press cross 1731.00 0.1
+press cross 1751.00 0.1
+press cross 1771.00 0.1
+press cross 1791.00 0.1

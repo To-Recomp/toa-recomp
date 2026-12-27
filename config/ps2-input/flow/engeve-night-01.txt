@@ -1,0 +1,58 @@
+# Engeve inn (US): from the slot 3 load at the save point: Kelly at the counter (stick values are 1 = 127, y up), the talk, the room scene with Tear and the night, back in the lobby in the morning: confirm every 2.5 s; times from the start of the part.
+stick 76 127 0.00 1.2
+stick -127 -64 1.60 0.9
+stick 0 127 2.90 0.5
+stick 127 25 3.90 0.8
+stick -51 -127 5.10 0.9
+stick 0 127 6.40 0.7
+press cross 7.40 0.15
+press cross 10.40 0.1
+press cross 12.90 0.1
+press cross 15.40 0.1
+press cross 17.90 0.1
+press cross 20.40 0.1
+press cross 22.90 0.1
+press cross 25.40 0.1
+press cross 27.90 0.1
+press cross 30.40 0.1
+press cross 32.90 0.1
+press cross 35.40 0.1
+press cross 37.90 0.1
+press cross 40.40 0.1
+press cross 42.90 0.1
+press cross 45.40 0.1
+press cross 47.90 0.1
+press cross 50.40 0.1
+press cross 52.90 0.1
+press cross 55.40 0.1
+press cross 57.90 0.1
+press cross 60.40 0.1
+press cross 62.90 0.1
+press cross 65.40 0.1
+press cross 67.90 0.1
+press cross 70.40 0.1
+press cross 72.90 0.1
+press cross 75.40 0.1
+press cross 77.90 0.1
+press cross 80.40 0.1
+press cross 82.90 0.1
+press cross 85.40 0.1
+press cross 87.90 0.1
+press cross 90.40 0.1
+press cross 92.90 0.1
+press cross 95.40 0.1
+press cross 97.90 0.1
+press cross 100.40 0.1
+press cross 102.90 0.1
+press cross 105.40 0.1
+press cross 107.90 0.1
+press cross 110.40 0.1
+press cross 112.90 0.1
+press cross 115.40 0.1
+press cross 117.90 0.1
+press cross 120.40 0.1
+press cross 122.90 0.1
+press cross 125.40 0.1
+press cross 127.90 0.1
+press cross 130.40 0.1
+press cross 132.90 0.1
