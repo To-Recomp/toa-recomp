@@ -93,7 +93,8 @@ def swap_confirm(text):
     return re.sub(r"\b(cross|circle)\b", lambda m: "circle" if m.group(1) == "cross" else "cross", text)
 
 
-@pytest.mark.parametrize("jp", sorted(FLOW.glob("tataroo-engeve-jp-0*.txt")), ids=lambda p: p.name)
+# part 05 on JP is taps and walking in turn, not a US recording: not compared
+@pytest.mark.parametrize("jp", sorted(FLOW.glob("tataroo-engeve-jp-0[1-4].txt")), ids=lambda p: p.name)
 def test_jp_flow_part_is_the_us_part_with_cross_and_circle_swapped(jp):
     us = FLOW / jp.name.replace("-jp-", "-")
     body = lambda p: [l for l in p.read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")]  # noqa: E731
