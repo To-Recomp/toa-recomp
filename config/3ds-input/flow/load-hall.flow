@@ -1,0 +1,5 @@
+# Flow of the hall load (US/EU words), for tools/arm11_soak.py: `--script config/3ds-input/continue.txt` from a card with the hall save (slot 1) loads it; the map word must read the hall 0x62.
+watch *0x4f5578+0x3dc
+waitmem *0x4f5578+0x3dc 0x288 6000f quit
+waitmem *0x4f5578+0x3dc 0x62 9000f quit
+wait 900f

@@ -775,6 +775,24 @@ The three runs agree to 0.02 to 0.1 (the runs are deterministic; what moves is t
 
 **Pitfall.** A scratch build without SDL2 has no window and silently runs headless-realtime: build with `scripts/ps2-scratch.sh ... --cmake -DSDL2_DIR=DIR` (new `--cmake`) or `-DPS2RT_FETCH_SDL=ON`; `ps2_soak.py --window` reports a missing window.
 
+## M31-3ds findings (3DS: realtime soak of the state-driven flows in US, EU and JP, window runs, SIGSTOP stalls; `tools` PR #36 + `toa-recomp` PR)
+
+**Method.** `tools/arm11_soak.py` (the 3DS twin of `tools/ps2_soak.py`, which supplies its `[speed]` parser, hang watchdog, stall thread and thread dump: one convention, one `verdict.txt` row, `--table OUTDIR...` prints the table of both) and `scripts/arm11-soak.sh`. Instances prepared with `toa-prepare` from `tools` main 8c3da79 plus `--log-speed` (#36: `3ds-run` prints the PS2 runner's `[speed] guest S s: F fps, X x real time, P pictures shown` once a second; P is GX display transfers per wall second). Every run is realtime (`--speed` left at 1). Headless means `SDL_VIDEODRIVER=offscreen`, GL, no sound; a window run is `DISPLAY=:0`, `SDL_VIDEODRIVER=wayland`, sound on the PipeWire sink. A hang is no picture for 60 s or no `[speed]` line for 40 s (thread backtraces and a core, then kill); a crash an exit other than 0, 124 or 4; a desync a `waitmem` of the flow that timed out. The tool takes the `quit` off the flow's `waitmem` lines so the run is not lost at once: on the first timeout it writes `shot desync-1.png` (the window the game is drawn in) and `quit` into a second `--control` file, then classifies (a timeout with the pictures stopped for 15 s is a hang). A chain that should write the inn save and did not (`TOA_001`) is a desync too. Stalls: `SIGSTOP` of 50 to 400 ms at random wall times (a stall every 4 to 900 s, depending on the run, seeds 1 up; two fixed stalls in the hall-load window runs).
+
+**Flows.** `engeve` (`continue.txt`, `to-engeve` + `engeve-inn` + `engeve-night`: post-Guy hall save to Engeve, the inn save into slot 2, the night, a field fight; 75 minutes of guest time, headless and in a window), `engeve-items` (the same with the Apple Gel fight), `night` and `items` (from the slot 2 save the chain wrote, in a new process: save and continue), `load-hall` and `load-slot2` (new, `flow/load-hall.flow`, `flow/load-slot2.flow` and `jp-` copies: the load alone, as short soaks of the load path, every wait on the map word). The first `engeve` run of each release wrote the slot 2 card the later runs start from.
+
+| Release | Runs | Guest min (window) | Stalled runs / stalls | Hangs | Crashes | Flow desyncs |
+| --- | --- | --- | --- | --- | --- | --- |
+| US | 30 | 351 (86) | 30 / 330 | 0 | 0 | 0 |
+| EU | 30 | 350 (86) | 30 / 347 | 0 | 0 | 0 |
+| JP | 30 | 336 (86) | 30 / 331 | 0 | 0 | 0 |
+
+Per release: 3 + 4 headless hall loads, 3 + 4 slot 2 loads, 2 + 2 night and 2 + 2 items runs (stalls every 25 s, 120 s, then every 4 s and 15 s), 2 full chains and 1 more with a stall every 45 s, and in the window one hall load, one slot 2 load, a night, an items run and a full chain. 1.00x real time on average in every run; the slowest second after a stall was 0.71x (the display clock catches up in a burst). In the window runs the sink never lost sound (`dropped 0.0 s` in all 15, `consumed by the device` equal to what was pushed). Linux and Windows: tools ctest 41/41 and 39/39 (two GL tests skipped there), pytest 297 passed 15 skipped.
+
+**What was not a fault.** The first attempt (six chain runs) desynced in every release at the same place, `waitmem 0x63` after the hall (screenshot: Luke at the Drawing Room door with "A Enter", the steer to (-896, 958) stuck at z 1096 to 1138), also at `--speed 8`: the card was the pre-Guy hall save (`new-game`...`save`), not the post-Guy one the flows start from. The runs are not in the table. EU uses the US post-Guy save, the JP one is made by `continue` + `jp-to-guy-scene` + `jp-to-hall-save` (about 10 minutes at `--speed 4`; the save flow's last picture shows the hall save point). No runtime fault was found, so no runtime change besides `--log-speed`; the desync detection and the picture were tried on a flow started on the wrong card (`load-slot2` from a hall card: `desync-1.png` showed the hall at the timeout).
+
+**Not covered.** No Windows soak of the game (the box ran the test suites only), no run longer than the 75 minute chain, no stall longer than 400 ms, nothing past the first field fight; the desync path found nothing in the 90 counted runs, so its pictures were looked at only for the wrong-card cases.
+
 ## Order of work
 
 1. PS2 US (`ps2-us`): find why the CEI sound slot never completes (see M1 findings), then the first GS draw. Reference: PCSX2.
