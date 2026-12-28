@@ -759,6 +759,22 @@ The three runs agree to 0.02 to 0.1 (the runs are deterministic; what moves is t
 
 **Windows window and sound, US, current main (`ps2recomp` after #89, rebuilt on the box with `toa-prepare --resume`).** Real window ("game", 656x519) in the console session, real `SendInput` Returns at 50 to 180 s, `--gs gl --speed --stop-at 240 --wav`: the title bar reads "game - 60.5 fps, 59.6 shown, 1.00x" and the window shows the Load screen with slot 1 (Baticul, Luke's Residence, Luke Lv 2, 0:11:27); the runner reports 240.30 s of guest time in 240.29 s of wall time (1.000x, 59.9 frames per second, 52.9 pictures shown per second), and "audio: wasapi, 48000 Hz; the device asked for 240.0 s of sound". The `--wav` recording: 166 s, 52 % of the seconds not silent, RMS 4831, 0 % clipped. WASAPI loopback was silent as before (box limitation of M27), so that the sound left the speakers is not proven; nobody listened.
 
+## M30-ps2 findings (PS2: realtime soak of the flows in US, JP and undub, window runs, SIGSTOP stalls; `ps2recomp` PR + `toa-recomp` PR)
+
+**Method.** Scratch builds of `ps2recomp` main e0dc6df (after #91), `tools/ps2_soak.py`: realtime (`--realtime`, host clock), headless `--gs gl` or a window (`DISPLAY=:0`, Wayland driver, sink recorded with `parec`, `wav-check`), flows `continue-slot2`, `tataroo-engeve`, `engeve-night`, `to-tataroo-save` and a cut of the first valley fight. Stalls: `SIGSTOP` of 50 to 400 ms at random wall times, at 288.7 s (the old JP repro) or right after the `gle_d01e` map line. A hang is no new picture for 60 s (`--speed` now counts pictures without a window too: the 60 Hz samples in which the GS was written), a crash an exit by signal or other than 0, 3 or 4. The undub loads the US Tataroo card.
+
+| Release | Runs | Guest min (window) | Stalled runs / stalls | Hangs | Crashes | Flow desyncs |
+| --- | --- | --- | --- | --- | --- | --- |
+| US | 36 | 319 (31) | 30 / 138 | 0 | 0 | 5 |
+| JP | 37 | 486 (33) | 32 / 163 | 0 | 0 | 10 |
+| undub | 9 | 146 (32) | 5 / 84 | 0 | 0 | 2 |
+
+1.00x real time in every run. Window runs: two per release (one stalled), 95 % of the seconds of the sink recording not silent, the device never short of sound. The old JP hang (black screen after `sdm_stk_slot_entry(3, SE/map_gle.se2)`) did not recur in about 40 runs stalled at the second `gle_d01e` load (about half hung before #91).
+
+**Flow desyncs (a `waitlog ... quit` did not match; the game kept running).** The flows press recorded buttons at fixed guest times, which drift in realtime, more so after a stall. Typical: Luke stands idle in `gle_d01e` after the first fight (8 runs photographed: valley map, water animating, thread dumps as in a good run; an input probe walked Luke normally), the Engeve market tap trains miss `ani_t00e`. Not a runtime fault; the flows were not made state-driven. **Unexamined:** no picture of the undub/JP `ani_t00e` desyncs, nor of `jp-tts-1` (last part, stalled); `jp-tts-2` (stalled, missed `cap_i06_02` at 959 s) shows Luke alive in the courtyard. Undub got fewer runs than US and JP; no Windows soak.
+
+**Pitfall.** A scratch build without SDL2 has no window and silently runs headless-realtime: build with `scripts/ps2-scratch.sh ... --cmake -DSDL2_DIR=DIR` (new `--cmake`) or `-DPS2RT_FETCH_SDL=ON`; `ps2_soak.py --window` reports a missing window.
+
 ## Order of work
 
 1. PS2 US (`ps2-us`): find why the CEI sound slot never completes (see M1 findings), then the first GS draw. Reference: PCSX2.
