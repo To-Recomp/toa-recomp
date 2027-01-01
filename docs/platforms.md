@@ -1177,6 +1177,7 @@ Confirmed by the user: nothing. Verified by me: the above. Never tested: EU and 
 
 - **Road to St. Binah.** `st-binah.flow` (`jp-` copy) from the save after `camp-talks`: the world map keeps Luke's world position in a global (0x554f98 x, +8 z; JP 0x550330), so the route is a plain `steer` (pad matrix -1 0 0 1). The citadel's prompt is at about (44500, -4200), just east of the camp. The flow saves on the world map beside the gate, enters, and plays the scenes up to free control in the citadel (map 0x1d1), where the System menu has no Save entry. US, EU and JP reached it; each gate save reloads at the prompt (screenshots looked at).
 - **St. Binah inn.** `binah-inn.flow` (`jp-` copy) from the gate save: into the citadel, across the plaza to the inn (map 0x1d3; town positions at *0x4fcf7c+0xd8, JP *0x4f7f04+0xd8) and a save on its save point. US, EU and JP saved there and reload on the save point (screenshots looked at). Not done: the Malkuth base where Anise waits.
+- **The Malkuth base.** `malkuth-base.flow` (`jp-` copy) from the inn save: the Oracle Knights at the west gate, the base (maps 0x1d7, 0x1d4), the gate scene, a night at the inn and a save on its save point. US, EU and JP saved there and reload (screenshots looked at). In the inn lobby the position read through *0x4fcf7c+0xd8 does not follow Luke, so the counter and the save point are reached by timed pushes.
 
 ## M36-ps2 findings (PS2: Luke's position, the Cheagle route in one run on US, JP and undub; a stale overlay on JP)
 

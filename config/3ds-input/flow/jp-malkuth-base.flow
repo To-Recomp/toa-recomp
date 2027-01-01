@@ -1,0 +1,108 @@
+# The Malkuth base of St. Binah (JP words), from the save after flow/jp-binah-inn.flow (on the inn's save point, map 0x1d3): out into the citadel (map 0x1d1), the Oracle Knights at the
+# west gate, into the base (the meeting with McGovern, map 0x1d7, out through the lobby 0x1d4), the gate scene that sends the party to the inn, a night there and a save on its save point.
+# Places are Luke's at *0x4f7f04+0xd8 (x, z at +8), pad matrix 1 0 0 -1.
+waitmem *0x4f0500+0x3dc 0x1d3 30000f quit
+clear
+wait 900f
+steer *0x4f7f04+0xd8 *0x4f7f04+0xe0 -106 869 15 900f 1 0 0 -1 quit *0x4f0500+0x3dc==0x1d3
+stick 156 0 20f
+wait 40f
+stick 0 -156 6f
+wait 60f
+press A 10f
+waitmem *0x4f0500+0x3dc 0x1d1 9000f quit
+wait 900f
+gate config/3ds-input/flow/scene-a.txt 0x506618==1
+gate config/3ds-input/flow/scene-a.txt 0x519f68==1
+# toward the west gate until the Oracle Knights' scene starts
+steer *0x4f7f04+0xd8 *0x4f7f04+0xe0 498 1500 20 900f 1 0 0 -1 quit *0x4f0500+0x3dc==0x1d1 0x506618==0
+steer *0x4f7f04+0xd8 *0x4f7f04+0xe0 500 1990 20 900f 1 0 0 -1 quit *0x4f0500+0x3dc==0x1d1 0x506618==0
+steer *0x4f7f04+0xd8 *0x4f7f04+0xe0 -400 2000 20 900f 1 0 0 -1 quit *0x4f0500+0x3dc==0x1d1 0x506618==0
+steer *0x4f7f04+0xd8 *0x4f7f04+0xe0 -700 2000 20 900f 1 0 0 -1 *0x4f0500+0x3dc==0x1d1 0x506618==0
+steer *0x4f7f04+0xd8 *0x4f7f04+0xe0 -1000 1900 20 900f 1 0 0 -1 *0x4f0500+0x3dc==0x1d1 0x506618==0
+steer *0x4f7f04+0xd8 *0x4f7f04+0xe0 -1200 1600 20 900f 1 0 0 -1 *0x4f0500+0x3dc==0x1d1 0x506618==0
+waitmem 0x506618 1 3000f quit
+wait 6000f
+waitmem 0x506618 0 30000f quit
+wait 900f
+# up the stairs to the base's door: the guards' scene takes the party in
+steer *0x4f7f04+0xd8 *0x4f7f04+0xe0 1900 1600 20 900f 1 0 0 -1 quit *0x4f0500+0x3dc==0x1d1
+steer *0x4f7f04+0xd8 *0x4f7f04+0xe0 1750 1350 20 900f 1 0 0 -1 quit *0x4f0500+0x3dc==0x1d1
+steer *0x4f7f04+0xd8 *0x4f7f04+0xe0 1620 940 20 900f 1 0 0 -1 *0x4f0500+0x3dc==0x1d1 0x506618==0
+steer *0x4f7f04+0xd8 *0x4f7f04+0xe0 1610 580 20 900f 1 0 0 -1 *0x4f0500+0x3dc==0x1d1 0x506618==0
+steer *0x4f7f04+0xd8 *0x4f7f04+0xe0 1860 680 20 900f 1 0 0 -1 *0x4f0500+0x3dc==0x1d1 0x506618==0
+wait 60f
+stick 40 156 60f
+waitmem *0x4f0500+0x3dc 0x1d7 30000f quit
+wait 20000f
+waitmem 0x506618 0 30000f quit
+wait 900f
+# out by the stairs on the left, through the lobby
+stick -156 0 90f
+wait 150f
+press A 10f
+waitmem *0x4f0500+0x3dc 0x1d4 9000f quit
+wait 900f
+stick 0 -156 60f
+wait 90f
+steer *0x4f7f04+0xd8 *0x4f7f04+0xe0 97 1154 15 400f 1 0 0 -1 *0x4f0500+0x3dc==0x1d4
+wait 30f
+stick -156 0 90f
+wait 150f
+press A 10f
+waitmem *0x4f0500+0x3dc 0x1d1 9000f quit
+wait 900f
+# back to the west gate, "To Field": the party stops Luke there
+stick -40 -156 40f
+wait 60f
+steer *0x4f7f04+0xd8 *0x4f7f04+0xe0 1750 1350 30 900f 1 0 0 -1 *0x4f0500+0x3dc==0x1d1 while 0x506618==0
+steer *0x4f7f04+0xd8 *0x4f7f04+0xe0 2000 1650 30 900f 1 0 0 -1 *0x4f0500+0x3dc==0x1d1 while 0x506618==0
+steer *0x4f7f04+0xd8 *0x4f7f04+0xe0 1200 1915 30 900f 1 0 0 -1 *0x4f0500+0x3dc==0x1d1 while 0x506618==0
+steer *0x4f7f04+0xd8 *0x4f7f04+0xe0 500 2000 30 900f 1 0 0 -1 quit *0x4f0500+0x3dc==0x1d1 while 0x506618==0
+steer *0x4f7f04+0xd8 *0x4f7f04+0xe0 -400 2000 30 900f 1 0 0 -1 quit *0x4f0500+0x3dc==0x1d1 while 0x506618==0
+steer *0x4f7f04+0xd8 *0x4f7f04+0xe0 -900 1950 30 900f 1 0 0 -1 *0x4f0500+0x3dc==0x1d1 while 0x506618==0
+steer *0x4f7f04+0xd8 *0x4f7f04+0xe0 -1150 1750 30 900f 1 0 0 -1 *0x4f0500+0x3dc==0x1d1 while 0x506618==0
+steer *0x4f7f04+0xd8 *0x4f7f04+0xe0 -1300 1300 30 900f 1 0 0 -1 quit *0x4f0500+0x3dc==0x1d1 while 0x506618==0
+wait 120f
+press A 10f
+wait 6000f
+press A 10f
+wait 600f
+# to the inn
+steer *0x4f7f04+0xd8 *0x4f7f04+0xe0 -900 1950 30 900f 1 0 0 -1 *0x4f0500+0x3dc==0x1d1 while 0x506618==0
+steer *0x4f7f04+0xd8 *0x4f7f04+0xe0 -400 2000 30 900f 1 0 0 -1 quit *0x4f0500+0x3dc==0x1d1 while 0x506618==0
+steer *0x4f7f04+0xd8 *0x4f7f04+0xe0 500 1990 30 900f 1 0 0 -1 quit *0x4f0500+0x3dc==0x1d1 while 0x506618==0
+steer *0x4f7f04+0xd8 *0x4f7f04+0xe0 498 1126 20 900f 1 0 0 -1 quit *0x4f0500+0x3dc==0x1d1 while 0x506618==0
+stick 0 156 10f
+wait 60f
+press A 10f
+waitmem *0x4f0500+0x3dc 0x1d3 9000f quit
+wait 900f
+# the innkeeper, across the counter: "Stay" (the place read here does not change in the lobby, so the walk is by pushes against the counter)
+stick 0 156 28f
+wait 60f
+stick -156 0 70f
+wait 100f
+stick 0 156 4f
+wait 40f
+stick -156 0 6f
+wait 90f
+press A 10f
+wait 400f
+press A 10f
+wait 200f
+press A 10f
+wait 16000f
+waitmem 0x506618 0 30000f quit
+wait 6000f
+clear
+wait 300f
+# down onto the save point
+stick 0 -156 20f
+wait 60f
+stick -100 -156 10f
+wait 60f
+stick 0 -156 10f
+wait 300f
+play config/3ds-input/flow/overwrite-save.txt
+wait 7600f
