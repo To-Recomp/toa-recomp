@@ -1162,3 +1162,9 @@ Confirmed by the user: nothing. Verified by me: the above. Never tested: EU and 
 **Fix (`ps2recomp`):** a sector takes 0.37 ms (4x DVD, 5.5 MB/s), so that read lands after about 75 ms. Test: `test_cd_read` asks for at least 62 ms for 170 sequential sectors (fails on the old code). The runner also reports a fault instead of hanging when `--control` waits in `run` (`ps2_runner_fault_control`). Loads take longer in guest time; flows wait on the game's log lines.
 
 **Checks:** Linux ctest 69/69, pytest 310 passed, 15 skipped; Windows box ctest 65/65, pytest 321 passed, 7 skipped.
+
+## M35-ps2 findings (PS2 US: a position-steered walker, the Liger Queen beaten)
+
+**Walker (`tools/ps2_walk.py`, tests `tests/test_ps2_walk.py`).** The field camera is two static vectors of the executable (eye `0x005f4f70`, target `0x005f4f80` = Luke, 87 units up; found by diffing memory dumps, read only). The walker holds the program (`--control`, `run`), reads them, pushes the stick towards the next point of a route and presses confirm when Luke does not move (dialogue, scene, battle). Route: `config/ps2-input/walk/cheagle-liger.walk`, from save slot 4 through Cheagle Woods (`myu_d00e`, `d02`, `d03`, `d04`, `d05`, `d06`) to the cavern's save point. The route was recorded map by map in live sessions; it was **not** replayed in one run from slot 4 to its end (`d00e` was). In `myu_d06` the camera stops at x 1053, so the position there is not Luke's: the last steps to the save point and the save were by hand.
+
+**Story, US (screenshots looked at).** Saved in the cavern (slot 5), the Liger Queen beaten by hand (Luke on Semi-Auto, a Life Bottle and an Apple Gel; on Auto the party was wiped out), Jade joined, saved again (slot 6). JP and undub were not run.
