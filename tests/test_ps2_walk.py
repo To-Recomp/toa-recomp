@@ -56,9 +56,17 @@ class Field:
                 self.maps.append(name)
 
     def read(self, address: int, size: int) -> bytes:
-        assert address == ps2_walk.EYE
-        target = (self.x, ps2_walk.HEAD, self.z)
-        eye = (self.x - self.fx * 1500, 800.0, self.z - self.fz * 1500)
+        player, actor, body = ps2_walk.US[1], 0x1000000, 0x1200000
+        if address == player:
+            return struct.pack("<I", actor)
+        if address == actor + ps2_walk.BODY:
+            return struct.pack("<I", body)
+        if address == body + ps2_walk.POSITION:
+            return struct.pack("<3f", self.x, 0.0, self.z)
+        assert address == ps2_walk.US[0]
+        # The camera follows him but stops at x 1000, as at a map's edge.
+        target = (min(self.x, 1000.0), 87.0, self.z)
+        eye = (target[0] - self.fx * 1500, 800.0, target[2] - self.fz * 1500)
         return struct.pack("<7f", *eye, 0.0, *target)[:size]
 
 
@@ -68,6 +76,25 @@ def test_goto_reaches_the_point_under_any_camera(yaw):
     ps2_walk.Walker(field).goto(900.0, -1300.0)
     assert math.hypot(field.x - 900, field.z + 1300) <= 70
     assert field.stick == (0.0, 0.0) and not field.pressed
+
+
+def test_goto_reaches_a_point_the_camera_does_not_follow_to():
+    field = Field()
+    ps2_walk.Walker(field).goto(1600.0, -900.0)
+    assert math.hypot(field.x - 1600, field.z + 900) <= 70
+
+
+def test_exit_takes_the_prompt_at_its_point():
+    field = Field()
+
+    def press_examine(*commands):
+        Field.send(field, *commands)
+        if any(c.startswith("gpress") for c in commands) and math.hypot(field.x - 600, field.z) <= 70:
+            field.maps.append("b")
+
+    field.send = press_examine
+    ps2_walk.Walker(field).do("exit", [600.0, 0.0, "b"])
+    assert field.maps[-1] == "b"
 
 
 def test_goto_confirms_a_dialogue_away_with_the_regions_button():

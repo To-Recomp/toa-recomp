@@ -4,8 +4,8 @@
     tools/ps2_walk.py GAME_RUN EXE ISO CARD OUTDIR ROUTE [--jp] [--load SLOT]
 
 The runner is started with a FIFO `--control` and the program is held (`run`) between decisions, so the walk does not depend on the host's speed. Each
-step reads the follow camera (eye and target, two static vectors of the executable): the target is Luke's position 87 units up, and the direction from
-eye to target is what "up" on the stick means. The stick is pushed towards the next point of the route for a fraction of a second, and the position is
+step reads Luke's position (the player actor, behind a static pointer of the executable) and the follow camera (eye and target, two static vectors): the
+direction from eye to target is what "up" on the stick means. The camera itself stops at the edges of some maps, so it does not say where Luke is. The stick is pushed towards the next point of the route for a fraction of a second, and the position is
 read again. A Luke who does not move the way he was pushed is in a dialogue, a scene or a battle (the party fights on its own on Auto): the confirm
 button is pressed (cross; circle with `--jp`) until he walks again, and after some confirms without effect he is taken to stand against something and
 is steered sideways. A map is known by the game's own line `setup mapfile name -----> [map/NAME.pkb]`.
@@ -14,7 +14,7 @@ ROUTE is a text file (`config/ps2-input/walk/*.walk`), one step per line, `#` st
 
     map NAME               the walk is (or has to be) in map NAME
     goto X Z [RADIUS]      walk to the point
-    exit X Z NAME          walk towards the point until map NAME is loaded
+    exit X Z NAME          walk towards the point until map NAME is loaded; standing on the point, press confirm (a prompt taken there)
     press BUTTON           one press (`confirm` and `cancel` are the region's buttons), then 1 s
     stick X Y SECONDS      one blind push (y negative is up), for the rare spot where the position is not Luke's
     scene [SECONDS]        let SECONDS of the program's time pass, then press confirm until Luke walks again
@@ -40,10 +40,11 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ps2_continue  # noqa: E402
 
-# The follow camera of the field, the same address in every map: eye, target (Luke, HEAD units up).
-EYE = 0x5F4F70
-TARGET = 0x5F4F80
-HEAD = 87.0
+# Static addresses, the same in every map: the field camera's eye (its target 16 bytes on) and the pointer to the player's actor. The undub has the US ones.
+US = (0x5F4F70, 0x5E55F0)
+JP = (0x5F7870, 0x5E7F00)
+BODY = 0x104  # actor + BODY: pointer to its body
+POSITION = 0x18  # body + POSITION: x, y, z
 
 MAP_LINE = re.compile(r"setup mapfile name -----> \[map/(\w+)\.pkb\]")
 STEP = 0.25  # seconds of the program's time between two looks at the position
@@ -140,8 +141,9 @@ class Game:
 
 
 class Walker:
-    def __init__(self, game, confirm: str = "cross", cancel: str = "circle", say=lambda text: None):
+    def __init__(self, game, confirm: str = "cross", cancel: str = "circle", say=lambda text: None, addresses: tuple[int, int] = US):
         self.game, self.confirm, self.cancel, self.say = game, confirm, cancel, say
+        self.eye, self.player = addresses
 
     @property
     def map(self) -> str:
@@ -149,12 +151,23 @@ class Walker:
 
     def camera(self) -> tuple[tuple[float, float, float], tuple[float, float, float]]:
         """(eye, target) of the follow camera."""
-        v = struct.unpack("<7f", self.game.read(EYE, TARGET - EYE + 12))
+        v = struct.unpack("<7f", self.game.read(self.eye, 28))
         return v[0:3], v[4:7]
 
-    def position(self) -> tuple[float, float, float]:
-        _, t = self.camera()
-        return t[0], t[1] - HEAD, t[2]
+    def position(self) -> tuple[float, float, float] | None:
+        """Where Luke is; None while there is no actor of his (title, world map, loading)."""
+        address = self.player
+        for offset in (BODY, POSITION):
+            address = struct.unpack("<I", self.game.read(address, 4))[0]
+            if not 0x100000 <= address < 0x2000000:
+                return None
+            address += offset
+        return struct.unpack("<3f", self.game.read(address, 12))
+
+    def moved(self, before: tuple | None) -> float:
+        """How far Luke is from `before` on the ground."""
+        after = self.position()
+        return math.hypot(after[0] - before[0], after[2] - before[2]) if before and after else 0.0
 
     def run(self, seconds: float):
         self.game.send(f"run {seconds:g}")
@@ -189,17 +202,25 @@ class Walker:
                     pass
                 elif not self.map.startswith("_") and self.map != here:
                     raise WalkError(f"map {self.map} loaded on the way in {here}")
-            eye, target = self.camera()
-            dx, dz = x - target[0], z - target[2]
-            if not until and math.hypot(dx, dz) <= radius:
-                self.release(STEP)
-                return
-            sx, sy = stick_for((dx, dz), (eye[0], eye[2]), (target[0], target[2]), TURNS[turn] if turn_left else 0.0)
-            self.hold(sx, sy, STEP)
+            here_now = self.position()
+            if here_now:
+                dx, dz = x - here_now[0], z - here_now[2]
+                if math.hypot(dx, dz) <= radius:
+                    self.release(STEP)
+                    if not until:
+                        return
+                    self.press(self.confirm)  # an exit that is a prompt to be taken where he stands
+                    spent += 1.5
+                    continue
+                eye, target = self.camera()
+                sx, sy = stick_for((dx, dz), (eye[0], eye[2]), (target[0], target[2]), TURNS[turn] if turn_left else 0.0)
+                self.hold(sx, sy, STEP)
+            else:
+                self.run(STEP)
             spent += STEP
             turn_left = max(0, turn_left - 1)
-            _, after = self.camera()
-            if math.hypot(after[0] - target[0], after[2] - target[2]) >= MOVED:
+            # In a battle (a map named _*) the actor moves on its own: only the confirm presses count there.
+            if not self.map.startswith("_") and self.moved(here_now) >= MOVED:
                 still, confirms = 0, 0
                 continue
             still += 1
@@ -212,8 +233,12 @@ class Walker:
             spent += 0.9
             if confirms >= 3:
                 turn, turns, turn_left, confirms = turns % len(TURNS), turns + 1, 4, 0
-                self.say(f"blocked at {target[0]:.0f} {target[2]:.0f}, turning {TURNS[turn]}")
-        raise WalkError(f"did not reach {until or (x, z)} in {limit:g} s (at {self.position()[0]:.0f} {self.position()[2]:.0f} in {self.map})")
+                self.say(f"blocked at {self.where()}, turning {TURNS[turn]}")
+        raise WalkError(f"did not reach {until or (x, z)} in {limit:g} s (at {self.where()} in {self.map})")
+
+    def where(self) -> str:
+        p = self.position()
+        return f"{p[0]:.0f} {p[2]:.0f}" if p else "no actor"
 
     def scene(self, at_least: float = 0.0, limit: float = 900.0) -> None:
         """Lets `at_least` seconds pass, then presses confirm until Luke walks again. He is tried after every press: once the dialogue is over, one more
@@ -234,16 +259,16 @@ class Walker:
             before = self.position()
             for _ in range(round(START / STEP)):
                 self.hold(x, y, STEP)
-                if math.dist(before, self.position()) >= MOVED:
+                if self.moved(before) >= MOVED:
                     break
             self.release()
-            if math.dist(before, self.position()) < MOVED:
+            if self.moved(before) < MOVED:
                 continue
-            # A scene's camera also moves: it has to stop once the stick is let go.
+            # A scene also moves actors: he has to stop once the stick is let go.
             self.run(START)
             rest = self.position()
             self.run(STEP)
-            if math.dist(rest, self.position()) < 1.0:
+            if self.position() == rest:
                 return True
         return False
 
@@ -289,7 +314,7 @@ def main(argv=None) -> int:
     out.mkdir(parents=True, exist_ok=True)
     shutil.copy(a.card, out / "card.ps2")
     game = Game(["nice", "-n", "19", "ionice", "-c3", a.run, a.exe, "--iso", a.iso, "--memcard", str(out / "card.ps2"), "--headless", "--gs", "gl", "--speed"], out)
-    walker = Walker(game, "circle" if a.jp else "cross", "cross" if a.jp else "circle", say=lambda t: print(t, flush=True))
+    walker = Walker(game, "circle" if a.jp else "cross", "cross" if a.jp else "circle", say=lambda t: print(t, flush=True), addresses=JP if a.jp else US)
     try:
         if a.load:
             load_save(game, a.load, a.jp, out)
