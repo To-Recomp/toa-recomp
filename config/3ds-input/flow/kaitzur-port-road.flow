@@ -1,0 +1,35 @@
+# From Kaitzur down the coast to the naval port (US/EU words), from the save after flow/kaitzur-border.flow (on the world map south of the fortress): south along the road to the
+# signpost, west to the coast and down to the port's "Enter", and a save from the menu beside it. The camera faces north after the load: pad matrix 1 0 0 -1.
+waitmem *0x4f5578+0x3dc 0x1f40 30000f quit
+clear
+wait 900f
+gate config/3ds-input/flow/scene-a.txt 0x50b690==1
+gate config/3ds-input/flow/scene-a.txt 0x51efdc==1
+gate config/3ds-input/flow/battle-loop.txt 0x50b3dc==6
+steer 0x554f98 0x554fa0 35800 15500 300 4000f 1 0 0 -1 quit *0x4f5578+0x3dc==0x1f40 while 0x50b3dc==3 0x50b690==0
+steer 0x554f98 0x554fa0 37000 18000 300 4000f 1 0 0 -1 quit *0x4f5578+0x3dc==0x1f40 while 0x50b3dc==3 0x50b690==0
+steer 0x554f98 0x554fa0 37600 21000 300 4000f 1 0 0 -1 quit *0x4f5578+0x3dc==0x1f40 while 0x50b3dc==3 0x50b690==0
+steer 0x554f98 0x554fa0 37200 24000 300 4000f 1 0 0 -1 quit *0x4f5578+0x3dc==0x1f40 while 0x50b3dc==3 0x50b690==0
+steer 0x554f98 0x554fa0 36700 24800 300 4000f 1 0 0 -1 quit *0x4f5578+0x3dc==0x1f40 while 0x50b3dc==3 0x50b690==0
+steer 0x554f98 0x554fa0 36100 27100 300 4000f 1 0 0 -1 quit *0x4f5578+0x3dc==0x1f40 while 0x50b3dc==3 0x50b690==0
+steer 0x554f98 0x554fa0 34200 27400 300 4000f 1 0 0 -1 quit *0x4f5578+0x3dc==0x1f40 while 0x50b3dc==3 0x50b690==0
+steer 0x554f98 0x554fa0 34250 28350 150 4000f 1 0 0 -1 quit *0x4f5578+0x3dc==0x1f40 while 0x50b3dc==3 0x50b690==0
+steer 0x554f98 0x554fa0 34220 29130 100 4000f 1 0 0 -1 quit *0x4f5578+0x3dc==0x1f40 while 0x50b3dc==3 0x50b690==0
+wait 600f
+waitmem 0x50b3dc 3 30000f quit
+waitmem 0x50b690 0 9000f quit
+# the gates off for the menu: on the Save screen their A presses would answer "No" to the overwrite question
+clear
+wait 300f
+press X 10f
+wait 200f
+press UP 10f
+wait 60f
+press A 10f
+wait 120f
+play config/3ds-input/flow/overwrite-save.txt
+wait 7600f
+press B 10f
+wait 200f
+press B 10f
+wait 300f
