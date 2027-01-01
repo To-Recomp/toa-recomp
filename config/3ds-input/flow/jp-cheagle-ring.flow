@@ -1,4 +1,5 @@
 # JP words of flow/cheagle-ring.flow
+waitmem *0x4f0500+0x3dc 0x1a9 30000f quit
 clear
 watch *0x4f0500+0x3dc
 gate config/3ds-input/flow/scene-a.txt 0x506618==1

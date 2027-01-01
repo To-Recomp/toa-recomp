@@ -1,10 +1,10 @@
 # The way to the Liger Queen with Mieu's fire (Y), the boss, and the way out to the Tartarus, from the world map at the "Cheagle Woods / Enter" prompt (the save outside the
 # woods after the ring, or the end of flow/cheagle-ring.flow). Saves over the newest slot at the cavern save point (before and after the boss) and in the Tartarus cabin.
+waitmem *0x4f5578+0x3dc 0x1f40 30000f quit
 clear
 watch *0x4f5578+0x3dc
 gate config/3ds-input/flow/scene-a.txt 0x50b690==1
 gate config/3ds-input/flow/battle-loop.txt 0x50b3dc==6
-waitmem *0x4f5578+0x3dc 0x1f40 30000f quit
 wait 600f
 press A 8f
 waitmem *0x4f5578+0x3dc 0x1a6 6000f quit

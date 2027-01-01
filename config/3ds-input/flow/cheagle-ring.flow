@@ -1,5 +1,6 @@
 # The apples at the big tree (proof), the Cheagle village, Mieu and the sorcerer's ring, and back out to the world map: run after flow/cheagle-woods.flow, which ends in
 # map 0x1a9. The box "So, that's a cheagle?" has no scene flag, so it is paged by hand; steers are skipped once their map is left.
+waitmem *0x4f5578+0x3dc 0x1a9 30000f quit
 clear
 watch *0x4f5578+0x3dc
 gate config/3ds-input/flow/scene-a.txt 0x50b690==1

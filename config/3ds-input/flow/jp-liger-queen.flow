@@ -1,9 +1,9 @@
 # JP words of flow/liger-queen.flow
+waitmem *0x4f0500+0x3dc 0x1f40 30000f quit
 clear
 watch *0x4f0500+0x3dc
 gate config/3ds-input/flow/scene-a.txt 0x506618==1
 gate config/3ds-input/flow/battle-loop.txt 0x506374==6
-waitmem *0x4f0500+0x3dc 0x1f40 30000f quit
 wait 600f
 press A 8f
 waitmem *0x4f0500+0x3dc 0x1a6 6000f quit
