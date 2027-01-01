@@ -1,0 +1,56 @@
+# US only, before flow/naval-port.flow: the road to the port leaves Luke knocked out on US. From the menu a Life Bottle on Luke, then Tear's First Aid twice on Luke and once on Guy.
+waitmem *0x4f5578+0x3dc 0x1f40 30000f quit
+clear
+wait 900f
+# Items: right column (Life Bottle), Luke
+press X 8f
+wait 200f
+press DOWN 8f
+wait 200f
+press DOWN 8f
+wait 200f
+press A 8f
+wait 200f
+press RIGHT 8f
+wait 200f
+press A 8f
+wait 200f
+press A 8f
+wait 200f
+press B 8f
+wait 200f
+press B 8f
+wait 200f
+# Artes: Tear's page, First Aid (X uses it)
+press UP 8f
+wait 200f
+press UP 8f
+wait 200f
+press A 8f
+wait 200f
+press DOWN 8f
+wait 200f
+press A 8f
+wait 200f
+press DOWN 8f
+wait 200f
+press RIGHT 8f
+wait 200f
+press X 8f
+wait 200f
+press A 8f
+wait 200f
+press A 8f
+wait 200f
+press DOWN 8f
+wait 200f
+press A 8f
+wait 200f
+press B 8f
+wait 200f
+press B 8f
+wait 200f
+press B 8f
+wait 200f
+wait 300f
+waitmem 0x50b3dc 3 9000f quit
