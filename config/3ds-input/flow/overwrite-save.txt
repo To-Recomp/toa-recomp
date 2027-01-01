@@ -1,0 +1,9 @@
+# At a save point with the Save screen's cursor on the slot of the save loaded last ("A Save" showing), in frames: A opens the screen ("Checking save data" takes a while), A picks the slot,
+# "Overwrite selected data?" starts on No: UP then A; "Finished saving" takes an A, then B B leaves the screen.
+press A 0f 10f
+press A 3000f 10f
+press UP 3900f 10f
+press A 4100f 10f
+press A 6100f 10f
+press B 6700f 10f
+press B 7100f 10f

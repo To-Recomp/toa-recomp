@@ -1,0 +1,46 @@
+# JP words of flow/luke-agrees.flow (dialogue box word 0x519f68)
+waitmem *0x4f0500+0x3dc 0x1e7 30000f quit
+clear
+watch 0x506618
+wait 900f
+steer *0x4f7f04+0xd8 *0x4f7f04+0xe0 -150 815 30 500f 1 0 0 -1 *0x4f0500+0x3dc==0x1e7 while 0x506374==3 0x519f68==0
+wait 30f
+stick -156 0 60f
+wait 140f
+stick -110 -110 60f
+wait 140f
+stick -156 0 20f
+wait 60f
+stick 0 156 10f
+wait 60f
+press A 10f
+wait 250f
+press A 10f
+wait 200f
+press A 10f
+wait 200f
+press DOWN 10f
+wait 60f
+press A 10f
+# the talk with Tear before the scene is not yet a scene (0x506618 = 0), so the boxes themselves are paged
+gate config/3ds-input/flow/scene-a.txt 0x519f68!=0
+waitmem 0x506618 1 6000f quit
+waitmem 0x506618 0 60000f quit
+clear
+wait 600f
+steer *0x4f7f04+0xd8 *0x4f7f04+0xe0 181 813 5 600f 1 0 0 -1 *0x4f0500+0x3dc==0x1e7 while 0x506374==3 0x519f68==0 0x506618==0
+wait 90f
+stick 0 -156 12f
+wait 90f
+stick 0 -156 14f
+wait 90f
+stick 0 -156 8f
+wait 80f
+stick 156 0 6f
+wait 80f
+stick 0 -156 5f
+wait 80f
+stick 0 -156 8f
+wait 80f
+play config/3ds-input/flow/overwrite-save.txt
+wait 7600f

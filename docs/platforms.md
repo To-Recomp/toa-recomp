@@ -1143,6 +1143,13 @@ Confirmed by the user: nothing. Verified by me: the above. Never tested: EU and 
 - No runtime fault and no graphics defect was seen; the faint filler text in the Save screen header and the battle arte panels is repeated Italian placeholder text, taken to be part of the game's art [INFERENCE].
 
 
+## M34-3ds findings (3DS: Luke agrees to help, replayed by flow on US, EU and JP)
+
+**Verified by me** (offscreen GL, `--speed 4`, screenshots looked at, no pokes), all three from the US Tartarus cabin save:
+
+- `flow/luke-agrees.flow` (US, EU) and `flow/jp-luke-agrees.flow` (JP): Marco at the far left of the cabin, "Yeah" to "Do you wish to speak with Colonel Jade?", the scene, then a save over the loaded slot. The talks with Anise, Ion and Jade outside the cabin are not required.
+- Dialogue box word (non-zero while a box is up): `0x51efdc` US/EU, `0x519f68` JP.
+
 ## M32-ps2 findings (PS2 US: the Cheagle Woods stop found and fixed, slot 4 flows; `ps2recomp` PR + `toa-recomp` PR)
 
 **Stop in Cheagle Woods: cause.** `range of 16384 bytes at 0xcb93f079 is not plain memory (last function entered: 0x00103264)`, three times in the woods, intermittent under hand-driven control. The RAM dump and the IOP log of one run: the sound bank whose header lies at 0x9407a0 was being sent to the SPU2 in three parts about 27 ms apart (4639.376, .403, .431 s) while the game's read of 170 sectors (lbn 1207808) into 0x920f40, asked for at 4639.373 s, covered that header. The runtime delivered the sectors about 38 ms later (12 ms of seek, 0.15 ms a sector), before the third part: source and size came from file data (header words +36 and +48: 0xcaffe8d9, 0x37c4c8fc). The same class as M27; the seek did not cover it because the two files lie close. The drive model transferred 13.6 MB/s, more than a PS2 DVD drive reads.
