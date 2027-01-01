@@ -1,0 +1,22 @@
+# Into Kaitzur (US/EU words), from the save after flow/kaitzur-gate.flow (on the world map before the gate's "Enter"): into the border fortress (map 292), to the inn's door and to
+# the save point in its lobby (map 294). In town +z is toward the camera (pad matrix 1 0 0 -1).
+waitmem *0x4f5578+0x3dc 0x1f40 30000f quit
+clear
+wait 900f
+press A 10f
+waitmem *0x4f5578+0x3dc 292 9000f quit
+gate config/3ds-input/flow/scene-a.txt 0x50b690==1
+wait 900f
+waitmem 0x50b690 0 9000f quit
+steer **0x4d0a2c+0xc4+0x2a4 **0x4d0a2c+0xc4+0x2ac 0 -2400 30 600f 1 0 0 -1 quit *0x4f5578+0x3dc==292 while 0x50b690==0
+steer **0x4d0a2c+0xc4+0x2a4 **0x4d0a2c+0xc4+0x2ac -561 -2575 10 600f 1 0 0 -1 quit *0x4f5578+0x3dc==292 while 0x50b690==0
+wait 60f
+press A 10f
+waitmem *0x4f5578+0x3dc 294 9000f quit
+wait 600f
+steer **0x4d0a2c+0xc4+0x2a4 **0x4d0a2c+0xc4+0x2ac -150 150 15 600f 1 0 0 -1 quit *0x4f5578+0x3dc==294 while 0x50b690==0
+# the gate off: on the Save screen its A presses would answer "No" to the overwrite question
+clear
+wait 300f
+play config/3ds-input/flow/overwrite-save.txt
+wait 7600f
