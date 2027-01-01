@@ -1,0 +1,110 @@
+# The cargo room of the right-front door (JP words), from the save after flow/jp-tartarus-equipment.flow (on the save point of map 0x1f0): out and forward along the corridor to the far right door
+# (closed to the story until the equipment is back), the crate puzzle of map 0x1f2, the yellow crate Mieu blows open, the Long Sword chest and out through the hole onto the deck (0x1ec).
+# The puzzle is played by timed pushes: the crates and walls stop Luke, so each place is reached from the one before. "A Grab" + the stick moves a crate: the middle one is pushed up to the
+# wall, the one below it in the same column pulled up beside its neighbour, which opens the way along the bottom to the right-hand side.
+waitmem *0x4f0500+0x3dc 0x1f0 30000f quit
+clear
+gate config/3ds-input/flow/scene-a.txt 0x506618==1
+gate config/3ds-input/flow/scene-a.txt 0x519f68!=0 *0x4f0500+0x3dc==0x1f2
+wait 900f
+steer *0x4f7f04+0xd8 *0x4f7f04+0xe0 150 670 10 600f 1 0 0 -1 *0x4f0500+0x3dc==0x1f0 while 0x506374==3
+wait 6f
+steer *0x4f7f04+0xd8 *0x4f7f04+0xe0 40 690 10 600f 1 0 0 -1 *0x4f0500+0x3dc==0x1f0 while 0x506374==3
+wait 6f
+steer *0x4f7f04+0xd8 *0x4f7f04+0xe0 -20 660 10 600f 1 0 0 -1 *0x4f0500+0x3dc==0x1f0 while 0x506374==3
+wait 6f
+steer *0x4f7f04+0xd8 *0x4f7f04+0xe0 -170 680 10 600f 1 0 0 -1 *0x4f0500+0x3dc==0x1f0 while 0x506374==3
+wait 6f
+press A 10f
+waitmem *0x4f0500+0x3dc 0x1ef 6000f quit
+wait 900f
+steer *0x4f7f04+0xd8 *0x4f7f04+0xe0 0 500 20 900f 1 0 0 -1 *0x4f0500+0x3dc==0x1ef while 0x506374==3
+steer *0x4f7f04+0xd8 *0x4f7f04+0xe0 0 1500 20 900f 1 0 0 -1 *0x4f0500+0x3dc==0x1ef while 0x506374==3
+steer *0x4f7f04+0xd8 *0x4f7f04+0xe0 380 1960 10 900f 1 0 0 -1 *0x4f0500+0x3dc==0x1ef while 0x506374==3
+wait 6f
+stick 156 0 14f
+wait 30f
+press A 10f
+waitmem *0x4f0500+0x3dc 0x1f2 6000f quit
+wait 600f
+# the talk before it runs under the scene gates
+wait 5000f
+# the three crate notices and "Got it"
+press A 8f
+wait 90f
+press A 8f
+wait 90f
+press A 8f
+wait 90f
+press A 8f
+wait 90f
+press A 8f
+wait 90f
+press A 8f
+wait 90f
+press A 8f
+wait 90f
+press A 8f
+wait 90f
+wait 300f
+stick 0 -156 10f
+wait 20f
+stick 0 -156 40f
+wait 40f
+stick 156 0 40f
+wait 40f
+stick 0 156 26f
+wait 40f
+stick 0 156 5f
+wait 20f
+stick 156 0 40f
+wait 40f
+stick 0 156 40f
+wait 40f
+# push the middle crate up
+press A 220f
+wait 40f
+stick 0 156 120f
+wait 240f
+stick 0 -156 90f
+wait 90f
+# pull the lower crate up
+press A 220f
+wait 40f
+stick 0 156 120f
+wait 240f
+# round it, along the bottom, to the right-hand side
+stick -156 0 45f
+wait 60f
+stick 0 -156 70f
+wait 90f
+stick 0 156 27f
+wait 50f
+stick 156 0 50f
+wait 70f
+stick 0 -156 40f
+wait 60f
+stick 156 0 60f
+wait 90f
+# the yellow crate's scene
+waitmem 0x506618 1 3000f quit
+waitmem 0x506618 0 20000f quit
+wait 600f
+# the Long Sword
+stick 0 156 150f
+wait 170f
+stick 156 0 12f
+wait 40f
+press A 10f
+wait 200f
+press A 10f
+wait 160f
+# round the chest and out through the hole
+stick -156 0 10f
+wait 30f
+stick 0 -156 60f
+wait 70f
+stick 156 0 70f
+wait 90f
+waitmem *0x4f0500+0x3dc 0x1ec 3000f quit
+wait 600f
