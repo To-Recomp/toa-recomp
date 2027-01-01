@@ -1,0 +1,49 @@
+# From St. Binah to the Fubras River (JP words), from the save after flow/jp-malkuth-base.flow (on the inn's save point, map 0x1d3): out of the inn, through the citadel to the west
+# gate (the scene of the broken bridge), over the field along the gorge to the place shown as "???????" and a save from the menu beside it. On the field (map 0x1f40) Luke's world
+# position is at 0x550330 (x, z at +8), pad matrix 0 -1 -1 0 (the compass shows west up).
+waitmem *0x4f0500+0x3dc 0x1d3 30000f quit
+clear
+wait 900f
+steer *0x4f7f04+0xd8 *0x4f7f04+0xe0 -106 869 15 900f 1 0 0 -1 quit *0x4f0500+0x3dc==0x1d3
+stick 156 0 20f
+wait 40f
+stick 0 -156 6f
+wait 60f
+press A 10f
+waitmem *0x4f0500+0x3dc 0x1d1 9000f quit
+wait 900f
+gate config/3ds-input/flow/scene-a.txt 0x506618==1
+gate config/3ds-input/flow/scene-a.txt 0x519f68==1
+steer *0x4f7f04+0xd8 *0x4f7f04+0xe0 500 1990 30 900f 1 0 0 -1 quit *0x4f0500+0x3dc==0x1d1 while 0x506618==0
+steer *0x4f7f04+0xd8 *0x4f7f04+0xe0 -400 2000 30 900f 1 0 0 -1 quit *0x4f0500+0x3dc==0x1d1 while 0x506618==0
+steer *0x4f7f04+0xd8 *0x4f7f04+0xe0 -900 1950 30 900f 1 0 0 -1 *0x4f0500+0x3dc==0x1d1 while 0x506618==0
+steer *0x4f7f04+0xd8 *0x4f7f04+0xe0 -1150 1750 30 900f 1 0 0 -1 *0x4f0500+0x3dc==0x1d1 while 0x506618==0
+steer *0x4f7f04+0xd8 *0x4f7f04+0xe0 -1300 1300 30 900f 1 0 0 -1 quit *0x4f0500+0x3dc==0x1d1 while 0x506618==0
+wait 120f
+press A 10f
+waitmem *0x4f0500+0x3dc 0x1f40 60000f quit
+gate config/3ds-input/flow/battle-loop.txt 0x506374==6
+wait 900f
+steer 0x550330 0x550338 39000 -4500 300 4000f 0 -1 -1 0 *0x4f0500+0x3dc==0x1f40 while 0x506374==3 0x506618==0
+steer 0x550330 0x550338 36200 -4200 300 4000f 0 -1 -1 0 *0x4f0500+0x3dc==0x1f40 while 0x506374==3 0x506618==0
+steer 0x550330 0x550338 33900 -1800 200 4000f 0 -1 -1 0 *0x4f0500+0x3dc==0x1f40 while 0x506374==3 0x506618==0
+steer 0x550330 0x550338 36800 3400 300 4000f 0 -1 -1 0 *0x4f0500+0x3dc==0x1f40 while 0x506374==3 0x506618==0
+steer 0x550330 0x550338 37660 5660 150 4000f 0 -1 -1 0 quit *0x4f0500+0x3dc==0x1f40 while 0x506374==3 0x506618==0
+wait 600f
+waitmem 0x506374 3 30000f quit
+waitmem 0x506618 0 9000f quit
+# the gates off for the menu: on the Save screen their A presses would answer "No" to the overwrite question
+clear
+wait 300f
+press X 10f
+wait 200f
+press UP 10f
+wait 60f
+press A 10f
+wait 120f
+play config/3ds-input/flow/overwrite-save.txt
+wait 7600f
+press B 10f
+wait 200f
+press B 10f
+wait 300f
