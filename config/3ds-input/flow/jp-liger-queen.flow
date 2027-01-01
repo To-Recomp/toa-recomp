@@ -419,34 +419,3 @@ steer *0x4f7f04+0xd8 *0x4f7f04+0xe0 157 1703 80 900f 1 0 0 -1 *0x4f0500+0x3dc==0
 waitmem *0x4f0500+0x3dc 0x1e7 20000f quit
 wait 900f
 waitmem 0x506618 0 60000f quit
-wait 300f
-stick -110 -110 80f
-wait 110f
-waitmem 0x506374 3 30000f quit
-stick 0 -156 150f
-wait 180f
-waitmem 0x506374 3 30000f quit
-stick 156 0 150f
-wait 180f
-waitmem 0x506374 3 30000f quit
-stick -60 -120 10f
-wait 40f
-waitmem 0x506374 3 30000f quit
-stick 0 -150 8f
-wait 38f
-waitmem 0x506374 3 30000f quit
-stick 0 -150 8f
-wait 38f
-waitmem 0x506374 3 30000f quit
-steer *0x4f7f04+0xd8 *0x4f7f04+0xe0 172 816 6 300f 1 0 0 -1 *0x4f0500+0x3dc==0x1e7 while 0x506374==3 0x506618==0
-wait 300f
-press A 27f
-wait 4000f
-press A 8f
-wait 600f
-press UP 8f
-wait 100f
-press A 8f
-wait 900f
-press A 8f
-wait 900f

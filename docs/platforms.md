@@ -1134,8 +1134,11 @@ Confirmed by the user: nothing. Verified by me: the above. Never tested: EU and 
 **Verified by me** (US instance of M32-3ds, offscreen GL, `--speed 4`, screenshots looked at, no pokes):
 
 - `cheagle-woods.flow` + `cheagle-ring.flow` from the woods entrance save go through the proof scene, the Cheagle village and the ring, and back to the world map. The apples are examined with A ("A Examine") on the grass by the big tree; the proof scene leads straight into the village. The way out of the woods is the "A To Field" prompt at the south-west end of map 0x1a6.
-- `liger-queen.flow` from the ring save ends in the Tartarus cabin (map 0x1e7, `sea_d00`, place "Tartarus, Cabin") and saves there; exit status 0.
+- `liger-queen.flow` from the ring save ends in the Tartarus cabin (map 0x1e7, `sea_d00`); exit status 0. It does not save there.
 - The trees are burnt with Mieu's fire (Y). At the first stream (map 0x1a8), walking into the water first starts a talk that puts Luke back at (-60, 151); the second shot from there fells the tree. Past it and on the cavern's ramp the camera turns, so the flow pushes the stick instead of steering.
-- The flow's attempt to save at the cavern before the boss does not reach the save point.
+- The flow's saves at the cavern save point are not reliable: one US replay saved after the boss, the EU replay saved nothing.
+- **EU:** the three woods flows in one run from the US woods entrance save (`--speed 6`) ended in the Tartarus cabin, exit status 0. `engeve-night.flow` from the EU run's own inn save ended on the world map.
+- **JP:** `jp-cheagle-woods.flow` and `jp-cheagle-ring.flow` from the US save passed; in `jp-liger-queen.flow` a random fight in the cavern killed the party before the boss (the battle loop only attacks), game over and the Load screen rendered correctly. `jp-engeve-night.flow` from the JP run's own inn save ended on the world map.
+- **World-map walk to the woods: no flow.** The field position words change frame between runs (camera turns and walking both change them), so waypoints taken in one run do not hold in another. One live EU run reached the woods prompt by `steer` after the night; that run was not reproducible.
 - No runtime fault and no graphics defect was seen; the faint filler text in the Save screen header and the battle arte panels is repeated Italian placeholder text, taken to be part of the game's art [INFERENCE].
 
