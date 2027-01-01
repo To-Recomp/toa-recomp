@@ -1,0 +1,38 @@
+# Into Kaitzur's naval port (JP words), from the save after flow/jp-kaitzur-port-road.flow (on the world map before the port's "Enter"; on US run flow/port-heal.flow in front):
+# in (map 297), the scene at the entrance, down the walk into the monsters' attack and the scenes after it, back from the dock to the inn (map 298) and a save on its save point.
+# The port's camera is turned 45 degrees (pad matrix 0.7 0.7 0.7 -0.7), the inn's is not (1 0 0 -1).
+waitmem *0x4f0500+0x3dc 0x1f40 30000f quit
+clear
+wait 900f
+press A 10f
+waitmem *0x4f0500+0x3dc 297 9000f quit
+gate config/3ds-input/flow/scene-a.txt 0x506618==1
+gate config/3ds-input/flow/scene-a.txt 0x519f68==1
+gate config/3ds-input/flow/battle-loop.txt 0x506374==6
+wait 900f
+waitmem 0x506618 0 30000f quit
+wait 300f
+steer **0x4cba2c+0xc4+0x2a4 **0x4cba2c+0xc4+0x2ac -800 229 60 1500f 0.7 0.7 0.7 -0.7 quit *0x4f0500+0x3dc==297 while 0x506618==0
+steer **0x4cba2c+0xc4+0x2a4 **0x4cba2c+0xc4+0x2ac -1700 229 60 1500f 0.7 0.7 0.7 -0.7 quit *0x4f0500+0x3dc==297 while 0x506618==0
+wait 600f
+waitmem 0x506618 0 60000f quit
+wait 1200f
+waitmem 0x506618 0 60000f quit
+steer **0x4cba2c+0xc4+0x2a4 **0x4cba2c+0xc4+0x2ac -2500 229 60 1500f 0.7 0.7 0.7 -0.7 quit *0x4f0500+0x3dc==297 while 0x506618==0
+steer **0x4cba2c+0xc4+0x2a4 **0x4cba2c+0xc4+0x2ac -1500 229 60 1500f 0.7 0.7 0.7 -0.7 quit *0x4f0500+0x3dc==297 while 0x506618==0
+steer **0x4cba2c+0xc4+0x2a4 **0x4cba2c+0xc4+0x2ac -700 229 60 1500f 0.7 0.7 0.7 -0.7 quit *0x4f0500+0x3dc==297 while 0x506618==0
+steer **0x4cba2c+0xc4+0x2a4 **0x4cba2c+0xc4+0x2ac -425 -122 60 1500f 0.7 0.7 0.7 -0.7 quit *0x4f0500+0x3dc==297 while 0x506618==0
+steer **0x4cba2c+0xc4+0x2a4 **0x4cba2c+0xc4+0x2ac -716 -170 60 1500f 0.7 0.7 0.7 -0.7 quit *0x4f0500+0x3dc==297 while 0x506618==0
+steer **0x4cba2c+0xc4+0x2a4 **0x4cba2c+0xc4+0x2ac -1142 -445 60 1500f 0.7 0.7 0.7 -0.7 quit *0x4f0500+0x3dc==297 while 0x506618==0
+steer **0x4cba2c+0xc4+0x2a4 **0x4cba2c+0xc4+0x2ac -1300 -459 30 1500f 0.7 0.7 0.7 -0.7 quit *0x4f0500+0x3dc==297 while 0x506618==0
+wait 120f
+press A 10f
+waitmem *0x4f0500+0x3dc 298 9000f quit
+wait 600f
+steer **0x4cba2c+0xc4+0x2a4 **0x4cba2c+0xc4+0x2ac 17 -400 60 1500f 1 0 0 -1 quit *0x4f0500+0x3dc==298 while 0x506618==0
+steer **0x4cba2c+0xc4+0x2a4 **0x4cba2c+0xc4+0x2ac 17 -705 15 1500f 1 0 0 -1 quit *0x4f0500+0x3dc==298 while 0x506618==0
+# the gates off for the menu: on the Save screen their A presses would answer "No" to the overwrite question
+clear
+wait 300f
+play config/3ds-input/flow/overwrite-save.txt
+wait 7600f
