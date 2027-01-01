@@ -1,0 +1,40 @@
+# Anise, Asch and Van at Kaitzur (US/EU words), from the save after flow/kaitzur-inn.flow (on the inn lobby's save point, map 294): a night at the inn, out, south to the border
+# bridge into the scene with Anise, Asch and Van, and back to the save point. The inn's rest leaves the scene flag (0x50b690) set until the next scene ends, so it is not waited on.
+waitmem *0x4f5578+0x3dc 294 30000f quit
+clear
+wait 900f
+steer **0x4d0a2c+0xc4+0x2a4 **0x4d0a2c+0xc4+0x2ac -200 0 20 900f 1 0 0 -1 quit *0x4f5578+0x3dc==294
+wait 60f
+press A 10f
+# the innkeeper's lines, then "Stay"
+gate config/3ds-input/flow/scene-a.txt 0x51efdc==1
+waitmem 0x51efdc 9 9000f quit
+wait 60f
+press A 10f
+waitmem *0x4f5578+0x3dc 67 9000f quit
+gate config/3ds-input/flow/scene-a.txt 0x50b690==1
+waitmem *0x4f5578+0x3dc 294 60000f quit
+clear
+wait 900f
+steer **0x4d0a2c+0xc4+0x2a4 **0x4d0a2c+0xc4+0x2ac 46 0 12 900f 1 0 0 -1 quit *0x4f5578+0x3dc==294
+wait 60f
+press A 10f
+waitmem *0x4f5578+0x3dc 292 9000f quit
+wait 900f
+steer **0x4d0a2c+0xc4+0x2a4 **0x4d0a2c+0xc4+0x2ac -200 -2300 30 900f 1 0 0 -1 quit *0x4f5578+0x3dc==292
+steer **0x4d0a2c+0xc4+0x2a4 **0x4d0a2c+0xc4+0x2ac 0 -2000 30 900f 1 0 0 -1 quit *0x4f5578+0x3dc==292
+steer **0x4d0a2c+0xc4+0x2a4 **0x4d0a2c+0xc4+0x2ac 0 -1200 30 900f 1 0 0 -1 quit 0x51efdc==0
+gate config/3ds-input/flow/scene-a.txt 0x50b690==1
+waitmem 0x50b690 0 60000f quit
+clear
+wait 900f
+steer **0x4d0a2c+0xc4+0x2a4 **0x4d0a2c+0xc4+0x2ac 0 -2400 30 900f 1 0 0 -1 quit *0x4f5578+0x3dc==292
+steer **0x4d0a2c+0xc4+0x2a4 **0x4d0a2c+0xc4+0x2ac -561 -2575 10 900f 1 0 0 -1 quit *0x4f5578+0x3dc==292
+wait 60f
+press A 10f
+waitmem *0x4f5578+0x3dc 294 9000f quit
+wait 600f
+steer **0x4d0a2c+0xc4+0x2a4 **0x4d0a2c+0xc4+0x2ac -150 150 15 900f 1 0 0 -1 quit *0x4f5578+0x3dc==294
+wait 300f
+play config/3ds-input/flow/overwrite-save.txt
+wait 7600f
