@@ -7,18 +7,18 @@ wait 900f
 gate config/3ds-input/flow/scene-a.txt 0x506618==1
 gate config/3ds-input/flow/scene-a.txt 0x519f68!=0 *0x4f0500+0x3dc==0x43
 # Mieu
-steer 0x86e4d54 0x86e4d5c -10 180 8 300f 0.944 0.33 0.33 -0.944 quit
+steer 0x86e4d54 0x86e4d5c -10 180 8 300f 0.944 0.33 0.33 -0.944 quit *0x4f0500+0x3dc==0x43
 wait 60f
-steer 0x86e4d54 0x86e4d5c -60 60 8 300f 0.944 0.33 0.33 -0.944
+steer 0x86e4d54 0x86e4d5c -60 60 8 300f 0.944 0.33 0.33 -0.944 *0x4f0500+0x3dc==0x43
 wait 60f
 stick 0 156 2f
 wait 60f
 press A 10f
 wait 2400f
 # Tear: the walk stops at the ledge behind her, then a short push turns Luke to her
-steer 0x86e4d54 0x86e4d5c 100 0 8 300f 0.944 0.33 0.33 -0.944
+steer 0x86e4d54 0x86e4d5c 100 0 8 300f 0.944 0.33 0.33 -0.944 *0x4f0500+0x3dc==0x43
 wait 60f
-steer 0x86e4d54 0x86e4d5c 170 -60 8 300f 0.944 0.33 0.33 -0.944
+steer 0x86e4d54 0x86e4d5c 170 -60 8 300f 0.944 0.33 0.33 -0.944 *0x4f0500+0x3dc==0x43
 wait 60f
 stick 0 156 2f
 wait 60f
@@ -27,9 +27,9 @@ wait 6000f
 waitmem 0x506618 0 30000f quit
 wait 600f
 # Mieu again: sleep
-steer 0x86e4d54 0x86e4d5c 60 -80 8 300f 0.944 0.33 0.33 -0.944
+steer 0x86e4d54 0x86e4d5c 60 -80 8 300f 0.944 0.33 0.33 -0.944 *0x4f0500+0x3dc==0x43
 wait 60f
-steer 0x86e4d54 0x86e4d5c 12 -118 8 300f 0.944 0.33 0.33 -0.944
+steer 0x86e4d54 0x86e4d5c 12 -118 8 300f 0.944 0.33 0.33 -0.944 *0x4f0500+0x3dc==0x43
 wait 60f
 press A 10f
 waitmem *0x4f0500+0x3dc 0x1f40 60000f quit
