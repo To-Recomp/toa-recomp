@@ -1,0 +1,96 @@
+# Tales of the Abyss PS2 (US): from save slot 6 (the cavern's save point, the Liger Queen beaten) back to the cheagle elder, out of the woods and into
+# the Tartarus, to the save point of its cabin (tools/ps2_walk.py ... --load 6).
+map myu_d06
+goto 900 750
+goto 172 753
+goto -400 700
+goto -912 417
+goto -900 -300
+goto -1476 -89
+goto -1923 -100
+exit -2300 -100 myu_d05
+wait 3
+goto 650 -5968
+goto 651 -5079
+goto 651 -4538
+goto 844 -4336
+goto 841 -3794
+goto 1051 -3496
+goto 1314 -3360
+goto 1313 -2818
+goto 1796 -2066
+goto 2037 -2250
+goto 1673 -1376
+goto 900 -700
+goto 387 -203
+goto 74 -65
+exit -400 300 myu_d02
+wait 3
+goto 2354 -3649
+goto 1724 -3479
+goto 1092 -3568
+goto 478 -3549
+goto -446 -3005
+goto -463 -2797
+goto -776 -2687
+goto -1056 -2331
+goto -1211 -2120
+goto -1345 -1920
+exit -2000 -1750 myu_d03
+wait 3
+goto -339 -741
+goto -606 -1077
+goto -918 -864
+goto -987 -402
+goto -1307 147
+goto -1894 24
+goto -2575 -567
+goto -2848 -1232
+exit -2950 -1500 myu_d04
+scene 10          # the elder: the monster is gone
+exit 0 2000 myu_d03
+scene 5
+goto -2575 -567
+goto -2276 -420
+goto -1894 24
+goto -1307 147
+goto -987 -402
+goto -872 -570
+goto -918 -864
+goto -606 -1077
+goto -339 -741
+goto -6 -377
+exit 900 200 myu_d02
+wait 3
+goto -1211 -2120
+goto -1056 -1969
+goto -669 -1538
+goto -335 -993
+goto -5 8
+exit 100 600 myu_d00e
+wait 3
+goto 3916 -4777
+goto 3536 -4279
+goto 3588 -3886
+goto 3433 -3694
+goto 3358 -3325
+goto 3481 -3039
+goto 3285 -2477
+goto 3362 -2126
+goto 3390 -1485
+goto 3064 -1137
+goto 2522 -1142
+goto 2078 -919
+goto 1776 -1045
+goto 1515 -1515
+goto 1199 -1975
+goto 1039 -1994
+goto 1060 -2342
+goto 1344 -1926
+goto 1390 -1060
+goto 1284 -241
+exit 134 72 sea_d00   # the Oracle's soldiers: aboard the Tartarus
+scene 30            # Jade's questions
+goto -200 0
+goto -244 -33 25    # the cabin's save point
+shot tartarus-cabin

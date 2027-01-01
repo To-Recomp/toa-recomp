@@ -1190,3 +1190,5 @@ Confirmed by the user: nothing. Verified by me: the above. Never tested: EU and 
 
 **Fix (`ps2recomp`):** `FlushCache(2)` / `(3)`, which a program issues after it writes code, makes every overlay be identified again by its contents. Test: `test_kernel` (the old code answers with the old overlay).
 
+
+**Story, US (screenshots looked at).** `woods-tartarus.walk` goes in one run from save slot 6 back to the cheagle elder, out of the woods, into the scene aboard the Tartarus and to the save point of its cabin, where the game saves ("Land Dreadnaught Tartarus, Cabin", slot 7). The woods can only be left after the elder is told.
