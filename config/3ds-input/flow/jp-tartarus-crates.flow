@@ -100,11 +100,6 @@ wait 200f
 press A 10f
 wait 160f
 # round the chest and out through the hole
-stick -156 0 10f
-wait 30f
-stick 0 -156 60f
-wait 70f
-stick 156 0 70f
-wait 90f
-waitmem *0x4f0500+0x3dc 0x1ec 3000f quit
+gate config/3ds-input/flow/crate-exit.txt *0x4f0500+0x3dc==0x1f2
+waitmem *0x4f0500+0x3dc 0x1ec 20000f quit
 wait 600f

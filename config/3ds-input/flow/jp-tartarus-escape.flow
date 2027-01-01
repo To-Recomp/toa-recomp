@@ -1,0 +1,88 @@
+# Off the Tartarus (JP words), continuing flow/jp-tartarus-crates.flow in the same run (Luke on the hull by the blown hole, map 0x1ec): up the two ladders ("A Go Up", then the stick up), round the
+# top deck by the left and the near walkway (monster fights) to the door at the right back ("A Enter"; no way back), the escape scenes (Guy joins) to the field (map 0x1f40), and a save from the
+# menu (System, Save) over the loaded slot. The walks are blind pushes along walls and rails; a fight a monster starts is waited out.
+waitmem *0x4f0500+0x3dc 0x1ec 60000f quit
+clear
+gate config/3ds-input/flow/battle-loop.txt 0x506374==6
+gate config/3ds-input/flow/scene-a.txt 0x506618==1
+gate config/3ds-input/flow/scene-a.txt 0x519f68!=0 *0x4f0500+0x3dc==0x1ec
+wait 900f
+# down the ledge first (a straight walk at the ladder goes back into the hole), then small steps to the spot that shows "Go Up"
+stick -110 -110 100f
+wait 150f
+stick 0 156 6f
+wait 40f
+stick -156 0 6f
+wait 40f
+press A 10f
+wait 900f
+stick 0 156 900f
+wait 1300f
+stick -156 0 6f
+wait 40f
+stick -156 0 6f
+wait 40f
+press A 10f
+wait 600f
+stick 0 156 900f
+wait 1300f
+stick -156 -40 150f
+wait 200f
+waitmem 0x506374 3 60000f quit
+wait 300f
+stick -156 0 150f
+wait 200f
+waitmem 0x506374 3 60000f quit
+wait 300f
+stick -156 0 150f
+wait 200f
+waitmem 0x506374 3 60000f quit
+wait 300f
+stick -156 0 150f
+wait 200f
+waitmem 0x506374 3 60000f quit
+wait 300f
+stick 0 -156 200f
+wait 250f
+waitmem 0x506374 3 60000f quit
+wait 300f
+stick 156 -100 200f
+wait 250f
+waitmem 0x506374 3 60000f quit
+wait 300f
+stick 156 0 200f
+wait 250f
+waitmem 0x506374 3 60000f quit
+wait 300f
+stick 156 -156 200f
+wait 250f
+waitmem 0x506374 3 60000f quit
+wait 300f
+stick 156 0 250f
+wait 300f
+waitmem 0x506374 3 60000f quit
+wait 300f
+stick 156 0 250f
+wait 300f
+waitmem 0x506374 3 60000f quit
+wait 300f
+stick 156 60 250f
+wait 300f
+waitmem 0x506374 3 60000f quit
+wait 300f
+steer *0x4f7f04+0xd8 *0x4f7f04+0xe0 4828 888 20 900f 1 0 0 -1 *0x4f0500+0x3dc==0x1ec while 0x506374==3 0x519f68==0
+wait 30f
+press A 10f
+waitmem *0x4f0500+0x3dc 0x1f40 60000f quit
+wait 900f
+waitmem 0x506618 0 20000f quit
+wait 900f
+# the menu: X, one UP wraps to System, A opens it with the cursor on Save
+press X 10f
+wait 200f
+press UP 10f
+wait 60f
+press A 10f
+wait 120f
+play config/3ds-input/flow/overwrite-save.txt
+wait 7600f
