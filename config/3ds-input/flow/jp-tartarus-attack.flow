@@ -1,0 +1,32 @@
+# JP words of flow/tartarus-attack.flow
+waitmem *0x4f0500+0x3dc 0x1e7 30000f quit
+clear
+gate config/3ds-input/flow/scene-a.txt 0x506618==1
+wait 900f
+steer *0x4f7f04+0xd8 *0x4f7f04+0xe0 181 813 5 600f 1 0 0 -1 *0x4f0500+0x3dc==0x1e7 while 0x506374==3
+wait 30f
+stick 0 156 10f
+wait 100f
+stick 0 156 30f
+wait 100f
+stick 0 156 5f
+wait 60f
+press A 10f
+waitmem *0x4f0500+0x3dc 0x1ea 12000f quit
+wait 300f
+waitmem 0x506618 0 60000f quit
+wait 600f
+# the flag can drop for a moment between two parts of Anise's question: wait for it again
+waitmem 0x506618 0 60000f quit
+wait 300f
+# conditions, not `while`: a steer paused by the scene would hold the rest of the file
+steer *0x4f7f04+0xd8 *0x4f7f04+0xe0 0 1900 30 400f 1 0 0 -1 *0x4f0500+0x3dc==0x1ea 0x506618==0 while 0x506374==3
+wait 30f
+steer *0x4f7f04+0xd8 *0x4f7f04+0xe0 20 600 30 900f 1 0 0 -1 *0x4f0500+0x3dc==0x1ea 0x506618==0 while 0x506374==3
+wait 300f
+# the same walk again, dropped by its conditions once the scene has started
+steer *0x4f7f04+0xd8 *0x4f7f04+0xe0 20 600 30 900f 1 0 0 -1 *0x4f0500+0x3dc==0x1ea 0x506618==0 while 0x506374==3
+waitmem *0x4f0500+0x3dc 0x1ec 60000f quit
+wait 900f
+waitmem 0x506618 0 60000f quit
+wait 600f

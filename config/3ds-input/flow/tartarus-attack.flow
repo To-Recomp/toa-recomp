@@ -1,0 +1,33 @@
+# The attack on the Tartarus (US/EU words), from the cabin save after Luke agreed (the end of flow/luke-agrees.flow): step out of the save circle, "A Exit" to the corridor (Anise's question), walk toward the
+# ladder (Jade's "flock of griffins" scene starts on the way) and let the scene run to the deck (map 0x1ec), where Luke is alone and in field control.
+waitmem *0x4f5578+0x3dc 0x1e7 30000f quit
+clear
+gate config/3ds-input/flow/scene-a.txt 0x50b690==1
+wait 900f
+steer *0x4fcf7c+0xd8 *0x4fcf7c+0xe0 181 813 5 600f 1 0 0 -1 *0x4f5578+0x3dc==0x1e7 while 0x50b3dc==3
+wait 30f
+stick 0 156 10f
+wait 100f
+stick 0 156 30f
+wait 100f
+stick 0 156 5f
+wait 60f
+press A 10f
+waitmem *0x4f5578+0x3dc 0x1ea 12000f quit
+wait 300f
+waitmem 0x50b690 0 60000f quit
+wait 600f
+# the flag can drop for a moment between two parts of Anise's question: wait for it again
+waitmem 0x50b690 0 60000f quit
+wait 300f
+# conditions, not `while`: a steer paused by the scene would hold the rest of the file
+steer *0x4fcf7c+0xd8 *0x4fcf7c+0xe0 0 1900 30 400f 1 0 0 -1 *0x4f5578+0x3dc==0x1ea 0x50b690==0 while 0x50b3dc==3
+wait 30f
+steer *0x4fcf7c+0xd8 *0x4fcf7c+0xe0 20 600 30 900f 1 0 0 -1 *0x4f5578+0x3dc==0x1ea 0x50b690==0 while 0x50b3dc==3
+wait 300f
+# the same walk again, dropped by its conditions once the scene has started
+steer *0x4fcf7c+0xd8 *0x4fcf7c+0xe0 20 600 30 900f 1 0 0 -1 *0x4f5578+0x3dc==0x1ea 0x50b690==0 while 0x50b3dc==3
+waitmem *0x4f5578+0x3dc 0x1ec 60000f quit
+wait 900f
+waitmem 0x50b690 0 60000f quit
+wait 600f
