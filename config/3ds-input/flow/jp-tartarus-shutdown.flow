@@ -1,0 +1,105 @@
+# The Tartarus shutdown (JP words), from the save after flow/tartarus-deck.flow (the save point in map 0x1f6): out by the door on the left to the upper deck (0x1ec), left along the walkway
+# (monster fights) to Jade's "not the normal route", back right, up the second ladder ("A Go Up", which only works after that talk; its prompt is a small spot at the ladder's near right side) to the
+# top deck (0x1ed), left along the walkway (griffin fights) to the scene at the far door, which ends with the ship stopped and Luke in field control in the lower corridor (0x1ef).
+# The walks are blind pushes (the camera turns along the walkways): after each push wait out a fight a monster may have started.
+waitmem *0x4f0500+0x3dc 0x1f6 30000f quit
+clear
+gate config/3ds-input/flow/battle-loop.txt 0x506374==6
+gate config/3ds-input/flow/scene-a.txt 0x506618==1
+# Jade's talk is a message box without the scene flag
+gate config/3ds-input/flow/scene-a.txt 0x519f68!=0 *0x4f0500+0x3dc==0x1ec
+wait 900f
+steer *0x4f7f04+0xd8 *0x4f7f04+0xe0 -299 739 15 600f 1 0 0 -1 *0x4f0500+0x3dc==0x1f6 while 0x506374==3
+wait 60f
+press A 10f
+waitmem *0x4f0500+0x3dc 0x1ec 6000f quit
+wait 900f
+stick -156 0 300f
+wait 360f
+waitmem 0x506374 3 60000f quit
+wait 300f
+stick -156 0 300f
+wait 360f
+waitmem 0x506374 3 60000f quit
+wait 300f
+stick -156 0 300f
+wait 360f
+waitmem 0x506374 3 60000f quit
+wait 300f
+stick -156 0 300f
+wait 360f
+waitmem 0x506374 3 60000f quit
+wait 300f
+steer *0x4f7f04+0xd8 *0x4f7f04+0xe0 4420 1300 15 900f 1 0 0 -1 *0x4f0500+0x3dc==0x1ec 0x519f68==0 while 0x506374==3
+wait 900f
+waitmem 0x519f68 0 60000f quit
+wait 600f
+stick 156 0 450f
+wait 510f
+waitmem 0x506374 3 60000f quit
+wait 300f
+stick 156 0 200f
+wait 260f
+waitmem 0x506374 3 60000f quit
+wait 300f
+stick 156 -50 200f
+wait 260f
+waitmem 0x506374 3 60000f quit
+wait 300f
+stick 156 0 200f
+wait 260f
+waitmem 0x506374 3 60000f quit
+wait 300f
+stick 156 0 300f
+wait 360f
+waitmem 0x506374 3 60000f quit
+wait 300f
+steer *0x4f7f04+0xd8 *0x4f7f04+0xe0 4600 1385 10 600f 1 0 0 -1 *0x4f0500+0x3dc==0x1ec while 0x506374==3
+wait 30f
+steer *0x4f7f04+0xd8 *0x4f7f04+0xe0 4482 1372 15 600f 1 0 0 -1 *0x4f0500+0x3dc==0x1ec while 0x506374==3
+wait 60f
+press A 10f
+wait 600f
+stick 0 156 900f
+waitmem *0x4f0500+0x3dc 0x1ed 12000f quit
+wait 900f
+stick -156 0 300f
+wait 360f
+waitmem 0x506374 3 60000f quit
+wait 300f
+stick -156 0 300f
+wait 360f
+waitmem 0x506374 3 60000f quit
+wait 300f
+stick -156 0 300f
+wait 360f
+waitmem 0x506374 3 60000f quit
+wait 300f
+stick -156 0 300f
+wait 360f
+waitmem 0x506374 3 60000f quit
+wait 300f
+stick -156 100 200f
+wait 260f
+waitmem 0x506374 3 60000f quit
+wait 300f
+stick -156 0 300f
+wait 360f
+waitmem 0x506374 3 60000f quit
+wait 300f
+stick -110 110 400f
+wait 460f
+waitmem 0x506374 3 60000f quit
+wait 300f
+stick -110 110 500f
+wait 560f
+waitmem 0x506374 3 60000f quit
+wait 300f
+stick -110 110 500f
+wait 560f
+waitmem 0x506374 3 60000f quit
+wait 300f
+waitmem *0x4f0500+0x3dc 0x1ef 60000f quit
+wait 300f
+waitmem 0x506618 0 60000f quit
+wait 900f
