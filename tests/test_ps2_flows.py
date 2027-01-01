@@ -82,7 +82,7 @@ def test_continue_goes_up_past_the_top_then_down_to_the_slot(slot, jp):
 
 
 def test_committed_continue_flows_are_what_the_tool_writes():
-    for slot in (1, 2, 3):
+    for slot in (1, 2, 3, 4):
         for jp in (False, True):
             name = f"continue-slot{slot}" + ("-jp" if jp else "")
             for fname, text in ps2_continue.build(slot, "config/ps2-input/flow", name, jp).items():

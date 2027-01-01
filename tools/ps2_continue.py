@@ -9,7 +9,7 @@ presses `up` more times than the list has rows on screen (the cursor stops at sl
 game's own log where it has a line for the moment: START skips the opening movie (60 s of the program's time), the title map is logged (`map/title.pkb`)
 and its menu is up 36 s later, Continue is confirmed, the game logs the title being left (`BinManager`), the list takes 4 s to appear and read the card, the
 dialog "Load selected game file?" is up 7 s after the slot is confirmed (its cursor starts on No: `up`, confirm), the load takes 24 s, then a confirm on
-"Load complete!"; the flow ends when the game logs a map of the save. The 36, 4, 7 and 24 s are the program's own clock, which does not depend on the
+"Load complete!"; the flow ends when the game logs the map of the save (or `Field init` for a save made on the world map). The 36, 4, 7 and 24 s are the program's own clock, which does not depend on the
 host's speed. Confirm is cross (US, undub) or circle (`--jp`). The flow writes OUT/NAME.flow and OUT/NAME-0K.txt parts; its `play` paths are written as OUT_DIR is
 given (run from the directory they are relative to).
 """
@@ -54,7 +54,7 @@ def build(slot: int, out_dir: str, name: str, jp: bool = False) -> dict[str, str
         f"play {where}/{name}-04.txt",
         "wait 24",
         f"play {where}/{name}-05.txt",
-        r"waitlog setup\smapfile 60 quit",
+        r"waitlog setup\smapfile|Field\sinit 60 quit",
     ]
     files[f"{name}.flow"] = "\n".join(flow) + "\n"
     return files

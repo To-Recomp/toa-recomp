@@ -10,4 +10,4 @@ wait 11.8
 play config/ps2-input/flow/continue-slot2-04.txt
 wait 24
 play config/ps2-input/flow/continue-slot2-05.txt
-waitlog setup\smapfile 60 quit
+waitlog setup\smapfile|Field\sinit 60 quit
