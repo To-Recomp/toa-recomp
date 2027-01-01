@@ -103,7 +103,7 @@ clear
 wait 150f
 # onto the save point: the prompt "A Save" shows only at the middle of the circle
 # the walk can end a step short of the point (seen once on JP): step off and walk in again
-steer **0x4cba2c+0xc4+0x2a4 **0x4cba2c+0xc4+0x2ac -465 248 8 900f 0.944 0.33 0.33 -0.944
+steer **0x4cba2c+0xc4+0x2a4 **0x4cba2c+0xc4+0x2ac -465 248 8 900f 0.944 0.33 0.33 -0.944 *0x4f0500+0x3dc==0x43
 stick 156 0 20f
 wait 40f
 steer **0x4cba2c+0xc4+0x2a4 **0x4cba2c+0xc4+0x2ac -465 248 8 900f 0.944 0.33 0.33 -0.944 quit
