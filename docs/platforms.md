@@ -1142,3 +1142,11 @@ Confirmed by the user: nothing. Verified by me: the above. Never tested: EU and 
 - **World-map walk to the woods: no flow.** The field position words change frame between runs (camera turns and walking both change them), so waypoints taken in one run do not hold in another. One live EU run reached the woods prompt by `steer` after the night; that run was not reproducible.
 - No runtime fault and no graphics defect was seen; the faint filler text in the Save screen header and the battle arte panels is repeated Italian placeholder text, taken to be part of the game's art [INFERENCE].
 
+
+## M32-ps2 findings (PS2 US: the Cheagle Woods stop found and fixed, slot 4 flows; `ps2recomp` PR + `toa-recomp` PR)
+
+**Stop in Cheagle Woods: cause.** `range of 16384 bytes at 0xcb93f079 is not plain memory (last function entered: 0x00103264)`, three times in the woods, intermittent under hand-driven control. The RAM dump and the IOP log of one run: the sound bank whose header lies at 0x9407a0 was being sent to the SPU2 in three parts about 27 ms apart (4639.376, .403, .431 s) while the game's read of 170 sectors (lbn 1207808) into 0x920f40, asked for at 4639.373 s, covered that header. The runtime delivered the sectors about 38 ms later (12 ms of seek, 0.15 ms a sector), before the third part: source and size came from file data (header words +36 and +48: 0xcaffe8d9, 0x37c4c8fc). The same class as M27; the seek did not cover it because the two files lie close. The drive model transferred 13.6 MB/s, more than a PS2 DVD drive reads.
+
+**Fix (`ps2recomp`):** a sector takes 0.37 ms (4x DVD, 5.5 MB/s), so that read lands after about 75 ms. Test: `test_cd_read` asks for at least 62 ms for 170 sequential sectors (fails on the old code). The runner also reports a fault instead of hanging when `--control` waits in `run` (`ps2_runner_fault_control`). Loads take longer in guest time; flows wait on the game's log lines.
+
+**Checks:** Linux ctest 69/69, pytest 310 passed, 15 skipped; Windows box ctest 65/65, pytest 321 passed, 7 skipped.
