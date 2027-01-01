@@ -89,6 +89,16 @@ class FlowFilesTests(unittest.TestCase):
                 us = us.replace(a, b)
             self.assertEqual(us, self.body(jp_name), jp_name)
 
+    def test_jp_cheagle_flows_are_the_us_flows_with_the_jp_words(self):
+        for name in ("cheagle-woods.flow", "cheagle-ring.flow", "liger-queen.flow"):
+            us = self.body(name)
+            for a, b in (("*0x4f5578+0x3dc", "*0x4f0500+0x3dc"), ("*0x4fcf7c", "*0x4f7f04"), ("0x50b3dc", "0x506374"), ("0x50b690", "0x506618")):
+                us = us.replace(a, b)
+            self.assertEqual(us, self.body("jp-" + name), name)
+            for line in us.splitlines():
+                if line.startswith("gate "):
+                    self.assertTrue(self.FLOW.parents[2].joinpath(line.split()[1]).is_file(), line)
+
     def test_items_flows_differ_from_the_night_flows_by_the_fight_gate_only(self):
         for night, items in (("engeve-night.flow", "engeve-items.flow"), ("jp-engeve-night.flow", "jp-engeve-items.flow")):
             a, b = self.body(night).splitlines(), self.body(items).splitlines()

@@ -1128,3 +1128,13 @@ Confirmed by the user: nothing. Verified by me: the above. Never tested: EU and 
 - **Not replayed on EU/JP:** the proof, the village, the ring and the exit (no flow yet). **Not reached:** the sorcerer's ring field use, the Liger Queen.
 - **No runtime fault** in the US runs (runner exit 0; 0 shader faults) and no graphics defect seen. One JP run stayed on the Load screen (the load script's confirm was lost); the next JP runs loaded; cause not looked at.
 - **Checkpoints** (outside git, `/var/tmp/soak3ds/cheagle/cards`): `us-field` (slot 3, world map after the night), `us-cheagle-entrance` (slot 4, at the prompt; the flow starts here), `us-cheagle-ring` (slot 4, after the ring, outside the woods).
+
+## M33-3ds findings (3DS US: Liger Queen beaten, Tartarus reached, by hand; not merged)
+
+**Verified by me** (US instance of M32-3ds, offscreen GL, `--speed 4`, live `--control`, screenshots looked at, no pokes; **not replayed by a flow**):
+
+- From the ring save: Mieu's fire (Y) burns the dead tree over the stream in map 0x1a8 (face up and right from x 17, z 127), which falls as a bridge. In map 0x1ab a second tree on the far bank of the northern stream (from x 2436, z 392, face up and left) makes the next bridge; north of it is the cavern (0x1ac).
+- The Liger Queen fight was won (Jade joins it), the Cheagle village scene followed, and leaving the woods took Luke to the Tartarus (map 0x1e7, `sea_d00`).
+- Saves: the cavern save point before and after the boss, and the Tartarus cabin (place "Tartarus, Cabin", 14:32). No runtime fault and no graphics defect was seen; the faint filler text in the Save screen header and the battle arte panels is repeated Italian placeholder text, taken to be part of the game's art [INFERENCE].
+- Checkpoints (outside git, `/var/tmp/soak3ds/liger/cards`): `us-cavern`, `us-boss`, `us-tartarus`.
+- **Flows (draft, not verified):** `cheagle-ring.flow` stops at the big tree's door ("we haven't found any proof yet"): the walk to the apples is missing. `liger-queen.flow` has not run. EU and JP were not replayed.
