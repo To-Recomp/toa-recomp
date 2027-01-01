@@ -1,0 +1,26 @@
+# From the gate of St. Binah (JP words), from the save after flow/jp-st-binah.flow (on the world map at the town's prompt): into the citadel again (the entrance scenes, free control on map
+# 0x1d1), up to the inn door across the plaza, in (map 0x1d3), and a save on the inn's save point over the loaded slot. The town and the inn give Luke's place at *0x4f7f04+0xd8 (x, z at +8),
+# pad matrix 1 0 0 -1.
+waitmem *0x4f0500+0x3dc 0x1f40 30000f quit
+clear
+gate config/3ds-input/flow/scene-a.txt 0x506618==1
+gate config/3ds-input/flow/scene-a.txt 0x519f68==1
+wait 600f
+press A 10f
+waitmem *0x4f0500+0x3dc 0x1d1 9000f quit
+waitmem *0x4f0500+0x3dc 0x42 30000f quit
+waitmem *0x4f0500+0x3dc 0x1d1 30000f quit
+wait 7000f
+steer *0x4f7f04+0xd8 *0x4f7f04+0xe0 492 1979 40 900f 1 0 0 -1 *0x4f0500+0x3dc==0x1d1 while 0x506618==0
+steer *0x4f7f04+0xd8 *0x4f7f04+0xe0 498 1126 20 900f 1 0 0 -1 quit *0x4f0500+0x3dc==0x1d1 while 0x506618==0
+wait 120f
+press A 10f
+waitmem *0x4f0500+0x3dc 0x1d3 9000f quit
+wait 900f
+# the scene gates off: on the Save screen their A presses would answer "No" to the overwrite question
+clear
+wait 300f
+steer *0x4f7f04+0xd8 *0x4f7f04+0xe0 -308 868 12 900f 1 0 0 -1 quit *0x4f0500+0x3dc==0x1d3
+wait 300f
+play config/3ds-input/flow/overwrite-save.txt
+wait 7600f
