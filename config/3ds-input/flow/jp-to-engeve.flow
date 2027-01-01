@@ -2,8 +2,7 @@
 # the places and the route are the same. Needs the JP hall save made by jp-to-hall-save.txt, `--script config/3ds-input/continue.txt --control config/3ds-input/flow/jp-to-engeve.flow` from the repository
 # root; a place that does not come in time ends the run with status 4. (tests/test_flow_build.py: this file is to-engeve.flow with the four words replaced.)
 watch *0x4f0500+0x3dc
-waitmem *0x4f0500+0x3dc 0x288 6000f quit
-waitmem *0x4f0500+0x3dc 0x62 10278f quit
+waitmem *0x4f0500+0x3dc 0x62 16000f quit
 gate config/3ds-input/flow/field-a.txt 0x506374==3 0x4cba1c==0
 gate config/3ds-input/flow/menu-close.txt 0x4cba1c==1
 steer *0x4f7f04+0xd8 *0x4f7f04+0xe0 -918 1507 80 4000f 1 0 0 -1 *0x4f0500+0x3dc==0x62 while 0x506374==3 0x4cba1c==0

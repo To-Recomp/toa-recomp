@@ -1,0 +1,18 @@
+# Continue from the title (US/EU words): `--control` this file on a card with a save (cat it in front of the flow that starts from the save). It loads the slot saved last: the Load
+# screen puts its cursor there. Each press waits for the screen before it: 0x551e80 is the Load screen's step (2 list, 4 "Load selected data?", which starts on No, 6 loading), 0x51ebbc is 3 on
+# "Load completed". A slow host only makes the waits longer.
+gate config/3ds-input/title-start.txt 0x551e80==0
+waitmem 0x551e80 2 60000f quit
+clear
+waitmem 0x51efdc 0 6000f quit
+wait 300f
+press A 27f
+waitmem 0x551e80 4 6000f quit
+wait 300f
+press UP 27f
+wait 300f
+press A 27f
+waitmem 0x51ebbc 3 12000f quit
+wait 300f
+press A 27f
+waitmem 0x551e80 0 6000f quit

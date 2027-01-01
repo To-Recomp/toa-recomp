@@ -17,7 +17,7 @@ def test_the_quit_of_a_waitmem_is_taken_off_so_the_run_can_be_photographed_and_t
     text = t.flow_text(["to-engeve"], jp=False)
     lines = text.splitlines()
     assert not any(l.startswith("waitmem") and l.endswith(" quit") for l in lines)
-    assert "waitmem *0x4f5578+0x3dc 0x62 10278f" in lines
+    assert "waitmem *0x4f5578+0x3dc 0x62 16000f" in lines
     assert lines[-1] == "quit" and lines.count("quit") == 1
 
 
@@ -28,9 +28,9 @@ def test_a_chain_is_its_parts_one_after_the_other_and_jp_uses_the_jp_words():
     assert "waitmem *0x4f0500+0x3dc 0x3f 9000f" in jp and not any("0x4f5578" in l for l in jp)
 
 
-def test_every_flow_has_its_script_and_parts():
-    for name, (script, parts, card, _) in t.FLOWS.items():
-        assert (t.INPUT / f"{script}.txt").is_file(), name
+def test_every_flow_has_its_parts_and_starts_by_loading_its_save():
+    for name, (parts, card, _) in t.FLOWS.items():
+        assert parts[0] == "continue", name
         for jp in (False, True):
             assert t.flow_text(parts, jp), name
         assert card in ("hall", "slot2")
