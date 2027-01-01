@@ -1186,11 +1186,11 @@ Confirmed by the user: nothing. Verified by me: the above. Never tested: EU and 
 - **Into Kaitzur.** `kaitzur-inn.flow` (`jp-` copy) from the gate save: into the border fortress (map 292), to the inn and a save on the save point of its lobby (map 294). US, EU and JP saved there and reload on the save point (screenshots looked at).
 - **Anise, Asch and Van.** `kaitzur-anise.flow` (`jp-` copy) from the inn save: a night at the inn (full heal; the scene flag stays set afterwards until the next scene ends), south to the border bridge, the scene with Anise, Asch and Van, and back to the save point. US, EU and JP saved there and reload; the party list has grown past four (screenshots looked at).
 
-## M36-ps2 findings (PS2: Luke's position, the Cheagle route in one run on US, JP and undub; a stale overlay on JP)
+## M36-ps2 findings (PS2: Luke's position, the Cheagle route on US, JP and undub; a stale overlay on JP)
 
 **Luke's position.** A static pointer of the executable leads to the player's actor: `*(*(0x005e55f0) + 0x104) + 0x18` is x, y, z (US and undub; JP `0x005e7f00`, camera eye `0x005f7870`). Found by diffing memory dumps, read only. The walker now steers by it; the camera (which stops at the edges of some maps) only gives the stick's heading. Where the camera had stopped, route points recorded from it were wrong and were recorded again.
 
-**Route.** `cheagle-liger.walk` runs in one go from save slot 4 to the cavern's save point. JP has no save of its own near there: it was run from a copy of the US card with the save folders renamed to the JP product code (`BISLPS-25586`), which the JP game loads.
+**Route.** `cheagle-liger.walk` runs in one go from save slot 4 to the cavern's save point on US and undub. JP has reached that save point and saved there, but with hand probes at the den's entrance and in the cavern: the final file has not run on JP in one go. JP has no save of its own near there: it was run from a copy of the US card with the save folders renamed to the JP product code (`BISLPS-25586`), which the JP game loads.
 
 **JP stopped at its first battle of the load: cause.** `call to 0x006c6360, which is not the start of a recompiled function`. The battle overlay was loaded over the field overlay by the program's own copy, not by a disc read, so the field overlay stayed in effect; a call to `0x006c6300` in the battle overlay ran the field overlay's function of the same address, which wrote over the battle code, and the battle overlay was then no longer recognised.
 
