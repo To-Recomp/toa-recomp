@@ -1177,3 +1177,14 @@ Confirmed by the user: nothing. Verified by me: the above. Never tested: EU and 
 
 - **Road to St. Binah.** `st-binah.flow` (`jp-` copy) from the save after `camp-talks`: the world map keeps Luke's world position in a global (0x554f98 x, +8 z; JP 0x550330), so the route is a plain `steer` (pad matrix -1 0 0 1). The citadel's prompt is at about (44500, -4200), just east of the camp. The flow saves on the world map beside the gate, enters, and plays the scenes up to free control in the citadel (map 0x1d1), where the System menu has no Save entry. US, EU and JP reached it; each gate save reloads at the prompt (screenshots looked at).
 - **St. Binah inn.** `binah-inn.flow` (`jp-` copy) from the gate save: into the citadel, across the plaza to the inn (map 0x1d3; town positions at *0x4fcf7c+0xd8, JP *0x4f7f04+0xd8) and a save on its save point. US, EU and JP saved there and reload on the save point (screenshots looked at). Not done: the Malkuth base where Anise waits.
+
+## M36-ps2 findings (PS2: Luke's position, the Cheagle route in one run on US, JP and undub; a stale overlay on JP)
+
+**Luke's position.** A static pointer of the executable leads to the player's actor: `*(*(0x005e55f0) + 0x104) + 0x18` is x, y, z (US and undub; JP `0x005e7f00`, camera eye `0x005f7870`). Found by diffing memory dumps, read only. The walker now steers by it; the camera (which stops at the edges of some maps) only gives the stick's heading. Where the camera had stopped, route points recorded from it were wrong and were recorded again.
+
+**Route.** `cheagle-liger.walk` runs in one go from save slot 4 to the cavern's save point. JP has no save of its own near there: it was run from a copy of the US card with the save folders renamed to the JP product code (`BISLPS-25586`), which the JP game loads.
+
+**JP stopped at its first battle of the load: cause.** `call to 0x006c6360, which is not the start of a recompiled function`. The battle overlay was loaded over the field overlay by the program's own copy, not by a disc read, so the field overlay stayed in effect; a call to `0x006c6300` in the battle overlay ran the field overlay's function of the same address, which wrote over the battle code, and the battle overlay was then no longer recognised.
+
+**Fix (`ps2recomp`):** `FlushCache(2)` / `(3)`, which a program issues after it writes code, makes every overlay be identified again by its contents. Test: `test_kernel` (the old code answers with the old overlay).
+

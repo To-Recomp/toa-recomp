@@ -31,7 +31,7 @@ goto -669 -1538
 goto -1056 -1969
 goto -1211 -2120
 goto -1345 -1920
-exit -1494 -1600 myu_d03
+exit -2000 -1750 myu_d03
 scene           # Luke is sure the cheagles did it
 goto -339 -741
 goto -606 -1077
@@ -39,9 +39,7 @@ goto -918 -864
 goto -987 -402
 goto -1307 147
 goto -1894 24
-goto -2454 -378
-press confirm   # "Examine": the apples, the proof
-exit -2454 -378 myu_d04
+exit -2454 -378 myu_d04   # "Examine" on the way (the apples, the proof) is confirmed by the walker
 scene 5         # the den: Mieu and the Sorcerer's Ring
 exit 0 2000 myu_d03
 scene 5         # Mieu's fire
@@ -69,7 +67,7 @@ goto 478 -3549    # over the log
 goto 1092 -3568
 goto 1724 -3479
 goto 2354 -3649
-exit 2354 -3200 myu_d05
+exit 3000 -3600 myu_d05
 wait 3
 goto 2037 -2250
 stick -0.7 -0.7 0.8   # face the ivy across the river
@@ -90,8 +88,9 @@ goto 651 -5079
 goto 650 -5968
 exit 870 -6400 myu_d06
 wait 5
-goto -1052 640
-goto -876 628
+goto -912 417         # down the branches from the way in (the walker works its way round them)
 goto -400 700
-goto 200 750
-goto 900 750      # beside the cavern's save point (the camera stops at x 1053 here: the last steps and the save were by hand)
+goto 172 753
+goto 900 750
+goto 1450 560         # the cavern's save point (the Liger Queen is beyond it)
+shot save-point       # the save prompt at the bottom of the picture
