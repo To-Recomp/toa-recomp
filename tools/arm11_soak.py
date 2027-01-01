@@ -5,8 +5,8 @@ tools/ps2_soak.py (same verdicts, same verdict.txt row, same stall model; its pa
     tools/arm11_soak.py RELEASE FLOW CARD OUTDIR --build DIR [--window] [--stall-every S] [--stall-at S ...] [--hang-s S] [--max-wall S]
     tools/arm11_soak.py --table OUTDIR...
 
-RELEASE is us, eu or jp (the flow parts' `jp-` copies are used for jp). FLOW is a name of FLOWS below: the `--script` that loads a save and the chain of
-`config/3ds-input/flow/*.flow` parts that is `cat`ted into the one control file (a `--control` file's readers run in parallel). DIR is a prepared instance
+RELEASE is us, eu or jp (the flow parts' `jp-` copies are used for jp). FLOW is a name of FLOWS below: the chain of
+`config/3ds-input/flow/*.flow` parts that is `cat`ted into the one control file (a `--control` file's readers run in parallel); `continue.flow` loads the save. DIR is a prepared instance
 (`toa-prepare IMAGE --data DIR`: DIR/bin/3ds-run and DIR/game/title.cxi). CARD is the save directory the run starts from (`hall` saves for the flows that
 start at the title with slot 1, a directory a `engeve` run wrote for the ones that start from slot 2); it is copied to OUTDIR/saves, which the run writes to.
 
@@ -36,15 +36,15 @@ import ps2_soak as common  # noqa: E402  (parse_speed, Watch, stall_thread, dump
 REPO = Path(__file__).resolve().parents[1]
 INPUT = REPO / "config" / "3ds-input"
 FLOWS_DIR = INPUT / "flow"
-# name: (the --script that loads the save, the flow parts in order, which card it starts from, writes the slot 2 save)
+# name: (the flow parts in order, the first one loads the save; which card it starts from; writes the slot 2 save)
 FLOWS = {
-    "load-hall": ("continue", ["load-hall"], "hall", False),
-    "load-slot2": ("continue-slot2", ["load-slot2"], "slot2", False),
-    "to-engeve": ("continue", ["to-engeve"], "hall", False),
-    "engeve": ("continue", ["to-engeve", "engeve-inn", "engeve-night"], "hall", True),
-    "engeve-items": ("continue", ["to-engeve", "engeve-inn", "engeve-items"], "hall", True),
-    "night": ("continue-slot2", ["engeve-night"], "slot2", False),
-    "items": ("continue-slot2", ["engeve-items"], "slot2", False),
+    "load-hall": (["continue", "load-hall"], "hall", False),
+    "load-slot2": (["continue", "load-slot2"], "slot2", False),
+    "to-engeve": (["continue", "to-engeve"], "hall", False),
+    "engeve": (["continue", "to-engeve", "engeve-inn", "engeve-night"], "hall", True),
+    "engeve-items": (["continue", "to-engeve", "engeve-inn", "engeve-items"], "hall", True),
+    "night": (["continue", "engeve-night"], "slot2", False),
+    "items": (["continue", "engeve-items"], "slot2", False),
 }
 HANG_AFTER_TIMEOUT_S = 15
 TIMEOUT = re.compile(r"control: waitmem TIMEOUT after (\d+) frames \(frame (\d+)\): (waitmem [^\n]*?) \(the word is")
@@ -145,7 +145,7 @@ def main(argv=None):
         ap.error("RELEASE FLOW CARD OUTDIR --build are required")
 
     build = Path(a.build).resolve()
-    script, parts, _, wants_slot2 = FLOWS[a.flow]
+    parts, _, wants_slot2 = FLOWS[a.flow]
     out = Path(a.out).resolve()
     shutil.rmtree(out, ignore_errors=True)
     out.mkdir(parents=True)
@@ -153,7 +153,7 @@ def main(argv=None):
     (out / "flow.flow").write_text(flow_text(parts, a.release == "jp"))
     (out / "side.ctl").write_text("")
     cmd = ["nice", "-n", "19", "ionice", "-c3", str(build / "bin" / "3ds-run"), str(build / "game" / "title.cxi"), "--lenient", "--save-dir", str(out / "saves"),
-           "--window", "2", "--log-speed", "--script", str(INPUT / f"{script}.txt"), "--control", str(out / "flow.flow"), "--control", str(out / "side.ctl"),
+           "--window", "2", "--log-speed", "--control", str(out / "flow.flow"), "--control", str(out / "side.ctl"),
            "--timeout", str(int(a.max_wall))]
     env = dict(os.environ)
     if a.window:

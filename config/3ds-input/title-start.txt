@@ -1,0 +1,2 @@
+# START at the title, for flow/continue.flow: skips the movies and picks CONTINUE (under a cursor once a save exists); played by a gate only until the Load screen opens.
+press START 1500f 27f every 600f until 60000f

@@ -1,6 +1,6 @@
 # From the field (JP words), from the save after flow/jp-tartarus-escape.flow (map 0x1f40): south-east round the fire, which blocks the way to the left, into the night camp (map 0x43), its scene, then
 # onto the green save point in front of the party and a save over the loaded slot. The field's position word does not follow Luke on these maps: the field walk is a timed push of the stick; in the camp
-# Luke's place is at 0x8798b64 (x) and 0x8798b6c (z), the same heap words in every run of the scene, and the camera's steer matrix 0.944 0.33 0.33 -0.944.
+# Luke's place is at **0x4cba2c+0xc4+0x2a4 (x) and +0x2ac (z), by pointers from a global, and the camera's steer matrix 0.944 0.33 0.33 -0.944.
 waitmem *0x4f0500+0x3dc 0x1f40 30000f quit
 clear
 gate config/3ds-input/flow/battle-loop.txt 0x506374==6
@@ -102,7 +102,11 @@ wait 150f
 clear
 wait 150f
 # onto the save point: the prompt "A Save" shows only at the middle of the circle
-steer 0x8798b64 0x8798b6c -465 248 8 900f 0.944 0.33 0.33 -0.944 quit
+# the walk can end a step short of the point (seen once on JP): step off and walk in again
+steer **0x4cba2c+0xc4+0x2a4 **0x4cba2c+0xc4+0x2ac -465 248 8 900f 0.944 0.33 0.33 -0.944 *0x4f0500+0x3dc==0x43
+stick 156 0 20f
+wait 40f
+steer **0x4cba2c+0xc4+0x2a4 **0x4cba2c+0xc4+0x2ac -465 248 8 900f 0.944 0.33 0.33 -0.944 quit
 wait 300f
 play config/3ds-input/flow/overwrite-save.txt
 wait 7600f

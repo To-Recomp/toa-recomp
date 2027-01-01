@@ -32,8 +32,9 @@ class ScriptTests(unittest.TestCase):
         root = DIR.parent.parent
         flows = sorted((DIR / "flow").glob("*.flow"))
         self.assertTrue(flows)
-        word = re.compile(r"^(0x[0-9a-fA-F]+|\*0x[0-9a-fA-F]+(\+0x[0-9a-fA-F]+)?)$")
-        cond = r"^(0x[0-9a-fA-F]+|\*0x[0-9a-fA-F]+(\+0x[0-9a-fA-F]+)?)(==|!=|<f|>f|<|>)(0x[0-9a-fA-F]+|-?\d+(\.\d+)?)$"
+        ref = r"(0x[0-9a-fA-F]+|\*0x[0-9a-fA-F]+(\+0x[0-9a-fA-F]+)?|\*\*0x[0-9a-fA-F]+(\+0x[0-9a-fA-F]+){2})"  # a word, *pointer+offset, or **pointer+offset+offset
+        word = re.compile(rf"^{ref}$")
+        cond = rf"^{ref}(==|!=|<f|>f|<|>)(0x[0-9a-fA-F]+|-?\d+(\.\d+)?)$"
         for f in flows:
             waited = 0
             for no, raw in enumerate(f.read_text("utf-8").splitlines(), 1):

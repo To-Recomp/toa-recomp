@@ -1,4 +1,4 @@
-# Flow after the Engeve inn save (US words; entered at the save point of map 0x3f, with engeve-inn.flow before or `continue-slot2.txt` from the slot 2 save): Kelly at the counter starts the night scene
+# Flow after the Engeve inn save (US words; entered at the save point of map 0x3f, with engeve-inn.flow before or flow/continue.flow from the slot 2 save): Kelly at the counter starts the night scene
 # (scene flag 0x50b690 = 1 for about 12 000 frames: scene-a.txt), the inn "A Exit" to the market 0x3b, west to 0x3c ("A To Field" at its west end, near (-1697, 1070)) and the field map 0x1f40 with
 # a random fight in which Luke uses an Apple Gel (battle-items.txt while the mode word is 6: the same flow as engeve-night.flow, with the item fight in place of the plain one).
 # Kelly is talked to from the left end of the counter (330, 728); A taps are played there only while Luke stands at x 300 to 340 and z below 760 of the inn, in control (field-a.txt; the girl who talks first stands in front of the counter at times and the pad stops Luke at z 753 against her, the taps talk to her).

@@ -1,5 +1,5 @@
-# Flow of the Engeve inn load (US/EU words), for tools/arm11_soak.py: `--script config/3ds-input/continue-slot2.txt` from a card whose slot 2 holds the inn save (engeve-inn.flow wrote it) loads it; the map word must read the inn 0x3f.
+# Flow of the Engeve inn load (US/EU words), for tools/arm11_soak.py: after flow/continue.flow from a card whose slot 2 holds the inn save (engeve-inn.flow wrote it) loads it; the map word must read the inn 0x3f.
 watch *0x4f5578+0x3dc
-waitmem *0x4f5578+0x3dc 0x288 6000f quit
 waitmem *0x4f5578+0x3dc 0x3f 9000f quit
+waitmem 0x50b3dc 3 3000f quit
 wait 900f
