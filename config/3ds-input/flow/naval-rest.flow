@@ -1,0 +1,60 @@
+# A night in the naval port's inn and out (US/EU words), from the save after flow/naval-port.flow: examine the bed and rest (full heal), end the talk after it, out of the inn and to
+# "To Field", the engineers' request on the way out, and a save from the menu on the world map (the camera faces east there).
+waitmem *0x4f5578+0x3dc 298 30000f quit
+clear
+wait 900f
+steer **0x4d0a2c+0xc4+0x2a4 **0x4d0a2c+0xc4+0x2ac 100 -800 40 1500f 1 0 0 -1 quit *0x4f5578+0x3dc==298 while 0x50b690==0
+steer **0x4d0a2c+0xc4+0x2a4 **0x4d0a2c+0xc4+0x2ac 100 -720 40 1500f 1 0 0 -1 quit *0x4f5578+0x3dc==298 while 0x50b690==0
+steer **0x4d0a2c+0xc4+0x2a4 **0x4d0a2c+0xc4+0x2ac 240 -735 10 1500f 1 0 0 -1 quit *0x4f5578+0x3dc==298 while 0x50b690==0
+# a step toward the camera: the bed's "Examine" asks for it
+wait 60f
+stick 0 -156 10f
+wait 10f
+wait 120f
+# Examine, "Take a rest?", Rest; the talk about the journey follows
+press A 10f
+wait 300f
+press A 10f
+wait 200f
+press A 10f
+wait 1500f
+# one START ends the talk after the night (a second one would open the skit on offer)
+press START 10f
+wait 1800f
+steer **0x4d0a2c+0xc4+0x2a4 **0x4d0a2c+0xc4+0x2ac 17 -720 40 1500f 1 0 0 -1 quit *0x4f5578+0x3dc==298 while 0x50b690==0
+steer **0x4d0a2c+0xc4+0x2a4 **0x4d0a2c+0xc4+0x2ac 17 -400 40 1500f 1 0 0 -1 quit *0x4f5578+0x3dc==298 while 0x50b690==0
+# the walk stops at the door's step, short of the point, and the steer times out there
+steer **0x4d0a2c+0xc4+0x2a4 **0x4d0a2c+0xc4+0x2ac 0 700 40 400f 1 0 0 -1 while 0x50b690==0
+wait 60f
+press A 10f
+waitmem *0x4f5578+0x3dc 297 9000f quit
+gate config/3ds-input/flow/scene-a.txt 0x50b690==1
+gate config/3ds-input/flow/scene-a.txt 0x51efdc==1
+gate config/3ds-input/flow/battle-loop.txt 0x50b3dc==6
+wait 600f
+steer **0x4d0a2c+0xc4+0x2a4 **0x4d0a2c+0xc4+0x2ac -1142 -445 40 1500f 0.7 0.7 0.7 -0.7 quit *0x4f5578+0x3dc==297 while 0x50b690==0
+steer **0x4d0a2c+0xc4+0x2a4 **0x4d0a2c+0xc4+0x2ac -716 -170 40 1500f 0.7 0.7 0.7 -0.7 quit *0x4f5578+0x3dc==297 while 0x50b690==0
+steer **0x4d0a2c+0xc4+0x2a4 **0x4d0a2c+0xc4+0x2ac -425 -122 40 1500f 0.7 0.7 0.7 -0.7 quit *0x4f5578+0x3dc==297 while 0x50b690==0
+steer **0x4d0a2c+0xc4+0x2a4 **0x4d0a2c+0xc4+0x2ac -700 229 40 1500f 0.7 0.7 0.7 -0.7 quit *0x4f5578+0x3dc==297 while 0x50b690==0
+steer **0x4d0a2c+0xc4+0x2a4 **0x4d0a2c+0xc4+0x2ac -100 229 40 1500f 0.7 0.7 0.7 -0.7 quit *0x4f5578+0x3dc==297 while 0x50b690==0
+steer **0x4d0a2c+0xc4+0x2a4 **0x4d0a2c+0xc4+0x2ac 400 229 40 1500f 0.7 0.7 0.7 -0.7 quit *0x4f5578+0x3dc==297 while 0x50b690==0
+wait 120f
+press A 10f
+waitmem *0x4f5578+0x3dc 0x1f40 60000f quit
+wait 900f
+waitmem 0x50b690 0 30000f quit
+# the gates off for the menu
+clear
+wait 300f
+press X 10f
+wait 200f
+press UP 10f
+wait 60f
+press A 10f
+wait 120f
+play config/3ds-input/flow/overwrite-save.txt
+wait 7600f
+press B 10f
+wait 200f
+press B 10f
+wait 300f
