@@ -1,0 +1,34 @@
+# From the naval port along the south coast to Choral Castle (JP words), from the save after flow/jp-equip-sword.flow (on the world map before the port's "Enter"; the camera faces
+# east): the walk to the castle's door and a save from the menu there. Battles on the way go to the battle gate (the steer pauses meanwhile).
+waitmem *0x4f0500+0x3dc 0x1f40 30000f quit
+clear
+waitmem 0x506618 0 30000f quit
+wait 300f
+gate config/3ds-input/flow/scene-a.txt 0x506618==1
+gate config/3ds-input/flow/scene-a.txt 0x519f68==1
+gate config/3ds-input/flow/battle-loop.txt 0x506374==6
+steer 0x550330 0x550338 38350 29170 150 1500f 0 1 1 0 quit *0x4f0500+0x3dc==0x1f40 while 0x506374==3 0x506618==0
+steer 0x550330 0x550338 40620 28100 150 1500f 0 1 1 0 quit *0x4f0500+0x3dc==0x1f40 while 0x506374==3 0x506618==0
+steer 0x550330 0x550338 44250 28060 150 1500f 0 1 1 0 quit *0x4f0500+0x3dc==0x1f40 while 0x506374==3 0x506618==0
+steer 0x550330 0x550338 44740 27770 150 1500f 0 1 1 0 quit *0x4f0500+0x3dc==0x1f40 while 0x506374==3 0x506618==0
+steer 0x550330 0x550338 45600 29150 150 1500f 0 1 1 0 quit *0x4f0500+0x3dc==0x1f40 while 0x506374==3 0x506618==0
+steer 0x550330 0x550338 47850 28660 150 1500f 0 1 1 0 quit *0x4f0500+0x3dc==0x1f40 while 0x506374==3 0x506618==0
+steer 0x550330 0x550338 48384 28055 150 1500f 0 1 1 0 quit *0x4f0500+0x3dc==0x1f40 while 0x506374==3 0x506618==0
+wait 300f
+waitmem 0x506374 3 30000f quit
+waitmem 0x506618 0 30000f quit
+# the gates off for the menu
+clear
+wait 300f
+press X 10f
+wait 200f
+press UP 10f
+wait 60f
+press A 10f
+wait 120f
+play config/3ds-input/flow/overwrite-save.txt
+wait 7600f
+press B 10f
+wait 200f
+press B 10f
+wait 300f
