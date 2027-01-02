@@ -1,0 +1,2 @@
+# A at a place on the world map (played by `gate` while Luke is at the "Enter" prompt): a fight on arrival eats a single press.
+press A 0f 8f every 150f until 1000000f

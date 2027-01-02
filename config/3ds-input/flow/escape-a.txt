@@ -1,0 +1,2 @@
+# Takes "Escape" (played by `gate` in a fight while the menu cursor is on it).
+press A 20f 8f every 100f until 300000f
