@@ -24,7 +24,8 @@ press confirm
 scene 30
 goto 100 200 60
 goto -100 50 40
-goto -244 -33 25     # the cabin's save point
+goto -250 0 15       # the cabin's save point ("Save" shows around here on every release)
+wait 1
 shot agreed
 press confirm        # Save
 wait 7
