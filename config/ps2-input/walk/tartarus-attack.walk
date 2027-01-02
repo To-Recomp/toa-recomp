@@ -1,0 +1,38 @@
+# Tales of the Abyss PS2 (US): from the cabin save after Luke agreed (tartarus-agree.walk) through the attack on the Tartarus: out of the cabin, the
+# corridor scene, to the deck, up the ladder, along the upper deck and through its door to the save point inside; saved over the loaded slot
+# (tools/ps2_walk.py ... --load 7).
+map sea_d00
+goto -450 300 25
+goto -480 251 20
+press confirm        # "Exit": Anise's question
+scene 5
+exit -480 251 sea_d03
+wait 5
+scene 10             # "Huh? What's that?"
+goto 0 -500 60
+exit 0 1200 sea_d05  # the griffins: the scene to the deck
+scene 10
+goto 5211 1393 50
+goto 5130 1040 25    # the ladder
+press confirm        # "Go Up"
+wait 2
+stick 0 -1 4
+wait 2
+goto 5167 514 60
+goto 4495 367 60
+goto 4673 179 60
+goto 4968 -29 50
+exit 5119 45 sea_d15e   # "Enter"
+wait 3
+goto -34 -20 25      # the save point
+shot deck-save-point
+press confirm        # Save
+wait 7
+press confirm
+wait 3
+press up
+press confirm
+wait 10
+press confirm        # "Save complete!"
+wait 3
+shot saved
