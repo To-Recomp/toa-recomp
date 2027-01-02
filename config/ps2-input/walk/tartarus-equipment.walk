@@ -1,0 +1,50 @@
+# Tales of the Abyss PS2 (US): from the save below the bridge (tartarus-shutdown.walk) to the party's equipment: out to the corridor, through the
+# middle door on the left to the room with the green chest, "Examine" (from behind the chest, facing it), back, and a save over the loaded slot
+# (tools/ps2_walk.py ... --load 7).
+map sea_d09
+goto -150 150 30
+goto 150 300 30
+goto 470 300 60
+press confirm        # "Exit"
+map sea_d08
+wait 3
+goto 0 600 40
+goto -200 0 15
+press confirm        # "Enter"
+map sea_d10
+wait 3
+goto 150 150 30
+goto 150 300 30
+goto 130 690 15
+goto 40 690 10       # behind the chest
+stick 0 1 0.1        # turn to it
+wait 1
+shot chest
+press confirm        # "Examine": the party takes its equipment back
+scene 5
+shot recovered
+goto 40 690 30
+goto 150 300 30
+goto 470 300 60
+press confirm        # "Exit"
+map sea_d08
+wait 3
+goto 0 600 40
+goto -200 1200 15
+press confirm        # "Enter"
+map sea_d09
+wait 3
+goto 150 300 30
+goto -150 150 30
+goto -380 -10 25     # the save point
+shot equipped
+press confirm        # Save
+wait 7
+press confirm        # the loaded slot
+wait 3
+press up             # "Overwrite game file?" Yes
+press confirm
+wait 10
+press confirm        # "Save complete!"
+wait 3
+shot saved
