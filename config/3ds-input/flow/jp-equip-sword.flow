@@ -1,0 +1,38 @@
+# Luke's Long Sword (attack 101 to 131; the Wooden Sword was a story scene's) and a save on the world map (JP words), from the save after flow/jp-naval-rest.flow (before the naval
+# port's "Enter"): X, Equip, Luke, the weapon slot, the Long Sword; B four times back to the map; then the menu's Save.
+waitmem *0x4f0500+0x3dc 0x1f40 30000f quit
+clear
+waitmem 0x506618 0 30000f quit
+wait 900f
+press X 10f
+wait 200f
+press DOWN 10f
+wait 60f
+press A 10f
+wait 200f
+press A 10f
+wait 200f
+press A 10f
+wait 200f
+press A 10f
+wait 200f
+press B 10f
+wait 200f
+press B 10f
+wait 200f
+press B 10f
+wait 200f
+press B 10f
+wait 300f
+press X 10f
+wait 200f
+press UP 10f
+wait 60f
+press A 10f
+wait 120f
+play config/3ds-input/flow/overwrite-save.txt
+wait 7600f
+press B 10f
+wait 200f
+press B 10f
+wait 300f
