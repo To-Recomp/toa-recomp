@@ -1,6 +1,5 @@
-# US words: the walk to Choral Castle (flow/choral-road.flow) leaves the party hurt and the Surprise Encounter in the hall can wipe it out, so heal from the menu first,
-# from that flow's save on the world map: Items, the Life Bottle (right column) on Luke; then Tear's First Aid on Luke twice and once on Guy. The menu is closed all the way between the two
-# (B four times), so its cursor is on Artes again when X reopens it.
+# US words: Auto (flow/luke-auto.flow) brings the party along flow/choral-road.flow alive but with Guy knocked out, so heal from the menu before the hall, from that flow's save on
+# the world map: Items, the Orange Gel on Tear and the Life Bottle on Guy; then Tear's First Aid twice on Luke, twice on Jade and once on Guy. The EU and JP parties arrive nearly full.
 waitmem *0x4f5578+0x3dc 0x1f40 30000f quit
 clear
 waitmem 0x50b690 0 30000f quit
@@ -13,21 +12,23 @@ press DOWN 8f
 wait 200f
 press A 8f
 wait 200f
+press A 8f
+wait 200f
 press RIGHT 8f
 wait 200f
 press A 8f
 wait 200f
 press A 8f
 wait 200f
-press B 8f
+press DOWN 8f
+wait 200f
+press A 8f
 wait 200f
 press B 8f
 wait 200f
-press B 8f
+press UP 8f
 wait 200f
-press B 8f
-wait 200f
-press X 8f
+press UP 8f
 wait 200f
 press A 8f
 wait 200f
@@ -35,7 +36,7 @@ press DOWN 8f
 wait 200f
 press A 8f
 wait 200f
-press DOWN 8f
+press A 8f
 wait 200f
 press RIGHT 8f
 wait 200f
@@ -45,6 +46,18 @@ press A 8f
 wait 200f
 press A 8f
 wait 200f
+press RIGHT 8f
+wait 200f
+press RIGHT 8f
+wait 200f
+press A 8f
+wait 200f
+press A 8f
+wait 200f
+press LEFT 8f
+wait 200f
+press LEFT 8f
+wait 200f
 press DOWN 8f
 wait 200f
 press A 8f
@@ -57,5 +70,4 @@ press B 8f
 wait 200f
 press B 8f
 wait 200f
-wait 300f
-waitmem 0x50b3dc 3 9000f quit
+wait 100f

@@ -1,6 +1,6 @@
 # Into Choral Castle (US/EU words), from the save after flow/choral-road.flow (on the world map at the castle's door): in (map 106, the courtyard),
 # through the arch and along the stone path into the hall (map 107), the scene with the Surprise Encounter notices, and a save on the hall's save point.
-# The scene in the hall is a battle: run the region's choral-heal flow (choral-heal, eu-choral-heal or jp-choral-heal) in front.
+# The scene in the hall is a battle: Luke is on Auto (flow/luke-auto.flow before choral-road), and on US flow/choral-heal.flow runs in front.
 waitmem *0x4f5578+0x3dc 0x1f40 30000f quit
 clear
 waitmem 0x50b690 0 30000f quit
@@ -26,7 +26,7 @@ steer **0x4d0a2c+0xc4+0x2a4 **0x4d0a2c+0xc4+0x2ac 2330 -340 40 900f 0.88 0.48 0.
 steer **0x4d0a2c+0xc4+0x2a4 **0x4d0a2c+0xc4+0x2ac 2877 -589 40 900f 0.88 0.48 0.48 -0.88 quit *0x4f5578+0x3dc==106 while 0x50b3dc==3 0x50b690==0 0x51efdc==0
 steer **0x4d0a2c+0xc4+0x2a4 **0x4d0a2c+0xc4+0x2ac 3428 -868 40 900f 0.88 0.48 0.48 -0.88 quit *0x4f5578+0x3dc==106 while 0x50b3dc==3 0x50b690==0 0x51efdc==0
 steer **0x4d0a2c+0xc4+0x2a4 **0x4d0a2c+0xc4+0x2ac 3860 -1060 40 900f 0.88 0.48 0.48 -0.88 quit *0x4f5578+0x3dc==106 while 0x50b3dc==3 0x50b690==0 0x51efdc==0
-steer **0x4d0a2c+0xc4+0x2a4 **0x4d0a2c+0xc4+0x2ac 3890 -977 20 900f 0.88 0.48 0.48 -0.88 quit *0x4f5578+0x3dc==106 while 0x50b3dc==3 0x50b690==0 0x51efdc==0
+steer **0x4d0a2c+0xc4+0x2a4 **0x4d0a2c+0xc4+0x2ac 3890 -977 14 900f 0.88 0.48 0.48 -0.88 quit *0x4f5578+0x3dc==106 while 0x50b3dc==3 0x50b690==0 0x51efdc==0
 # the door: one straight push up from the last point, into the next map
 stick 0 156 90f
 waitmem *0x4f5578+0x3dc 107 9000f quit

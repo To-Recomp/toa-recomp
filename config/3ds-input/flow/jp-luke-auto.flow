@@ -1,0 +1,20 @@
+# Luke's control mode to Auto (JP words), from a save on the world map or in a dungeon: X, Artes, Luke, START (Semi-Auto to Auto), B twice back out. The mode is kept in the save.
+# On Auto the party's battles need no input from flow/battle-loop.txt.
+waitmem *0x4f0500+0x3dc 0x1f40 30000f quit
+clear
+waitmem 0x506618 0 30000f quit
+wait 900f
+press X 10f
+wait 200f
+press A 10f
+wait 200f
+press A 10f
+wait 200f
+press START 10f
+wait 200f
+press B 10f
+wait 200f
+press B 10f
+wait 200f
+press B 10f
+wait 300f
