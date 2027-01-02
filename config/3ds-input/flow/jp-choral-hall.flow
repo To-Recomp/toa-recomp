@@ -1,0 +1,168 @@
+# Into Choral Castle (JP words), from the save after flow/jp-choral-road.flow (on the world map at the castle's door): in (map 106, the courtyard),
+# through the arch and along the stone path into the hall (map 107), the scene with the Surprise Encounter notices, and a save on the hall's save point.
+# The scene in the hall is a battle: run the region's choral-heal flow (choral-heal, eu-choral-heal or jp-choral-heal) in front.
+waitmem *0x4f0500+0x3dc 0x1f40 30000f quit
+clear
+waitmem 0x506618 0 30000f quit
+wait 300f
+gate config/3ds-input/flow/scene-a.txt 0x506618==1
+gate config/3ds-input/flow/scene-a.txt 0x519f68==1
+gate config/3ds-input/flow/battle-loop.txt 0x506374==6
+steer 0x550330 0x550338 48600 28000 100 600f 0 1 1 0 quit *0x4f0500+0x3dc==0x1f40
+wait 60f
+press A 10f
+waitmem *0x4f0500+0x3dc 106 9000f quit
+wait 900f
+waitmem 0x506618 0 30000f quit
+wait 900f
+waitmem 0x506618 0 30000f quit
+wait 600f
+steer **0x4cba2c+0xc4+0x2a4 **0x4cba2c+0xc4+0x2ac 224 -260 40 900f 0.88 0.48 0.48 -0.88 quit *0x4f0500+0x3dc==106 while 0x506374==3 0x506618==0 0x519f68==0
+steer **0x4cba2c+0xc4+0x2a4 **0x4cba2c+0xc4+0x2ac 669 -390 40 900f 0.88 0.48 0.48 -0.88 quit *0x4f0500+0x3dc==106 while 0x506374==3 0x506618==0 0x519f68==0
+steer **0x4cba2c+0xc4+0x2a4 **0x4cba2c+0xc4+0x2ac 1015 -463 40 900f 0.88 0.48 0.48 -0.88 quit *0x4f0500+0x3dc==106 while 0x506374==3 0x506618==0 0x519f68==0
+steer **0x4cba2c+0xc4+0x2a4 **0x4cba2c+0xc4+0x2ac 1385 -311 40 900f 0.88 0.48 0.48 -0.88 quit *0x4f0500+0x3dc==106 while 0x506374==3 0x506618==0 0x519f68==0
+steer **0x4cba2c+0xc4+0x2a4 **0x4cba2c+0xc4+0x2ac 1736 -165 40 900f 0.88 0.48 0.48 -0.88 quit *0x4f0500+0x3dc==106 while 0x506374==3 0x506618==0 0x519f68==0
+steer **0x4cba2c+0xc4+0x2a4 **0x4cba2c+0xc4+0x2ac 2330 -340 40 900f 0.88 0.48 0.48 -0.88 quit *0x4f0500+0x3dc==106 while 0x506374==3 0x506618==0 0x519f68==0
+steer **0x4cba2c+0xc4+0x2a4 **0x4cba2c+0xc4+0x2ac 2877 -589 40 900f 0.88 0.48 0.48 -0.88 quit *0x4f0500+0x3dc==106 while 0x506374==3 0x506618==0 0x519f68==0
+steer **0x4cba2c+0xc4+0x2a4 **0x4cba2c+0xc4+0x2ac 3428 -868 40 900f 0.88 0.48 0.48 -0.88 quit *0x4f0500+0x3dc==106 while 0x506374==3 0x506618==0 0x519f68==0
+steer **0x4cba2c+0xc4+0x2a4 **0x4cba2c+0xc4+0x2ac 3860 -1060 40 900f 0.88 0.48 0.48 -0.88 quit *0x4f0500+0x3dc==106 while 0x506374==3 0x506618==0 0x519f68==0
+steer **0x4cba2c+0xc4+0x2a4 **0x4cba2c+0xc4+0x2ac 3890 -977 20 900f 0.88 0.48 0.48 -0.88 quit *0x4f0500+0x3dc==106 while 0x506374==3 0x506618==0 0x519f68==0
+# the door: one straight push up from the last point, into the next map
+stick 0 156 90f
+waitmem *0x4f0500+0x3dc 107 9000f quit
+wait 600f
+steer **0x4cba2c+0xc4+0x2a4 **0x4cba2c+0xc4+0x2ac 0 -420 40 600f 1 0 0 -1 *0x4f0500+0x3dc==107 while 0x506374==3 0x506618==0 0x519f68==0
+# the scene in the hall, then the notices about Surprise Encounters (no word tells them apart from walking about: A until they are gone)
+wait 2000f
+press A 10f
+wait 400f
+press A 10f
+wait 400f
+press A 10f
+wait 400f
+press A 10f
+wait 400f
+press A 10f
+wait 400f
+press A 10f
+wait 400f
+press A 10f
+wait 400f
+press A 10f
+wait 400f
+press A 10f
+wait 400f
+press A 10f
+wait 400f
+press A 10f
+wait 400f
+press A 10f
+wait 400f
+press A 10f
+wait 400f
+press A 10f
+wait 400f
+press A 10f
+wait 400f
+press A 10f
+wait 400f
+press A 10f
+wait 400f
+press A 10f
+wait 400f
+press A 10f
+wait 400f
+press A 10f
+wait 400f
+press A 10f
+wait 400f
+press A 10f
+wait 400f
+press A 10f
+wait 400f
+press A 10f
+wait 400f
+press A 10f
+wait 400f
+press A 10f
+wait 400f
+press A 10f
+wait 400f
+press A 10f
+wait 400f
+press A 10f
+wait 400f
+press A 10f
+wait 400f
+press A 10f
+wait 400f
+press A 10f
+wait 400f
+press A 10f
+wait 400f
+press A 10f
+wait 400f
+press A 10f
+wait 400f
+press A 10f
+wait 400f
+press A 10f
+wait 400f
+press A 10f
+wait 400f
+press A 10f
+wait 400f
+press A 10f
+wait 400f
+press A 10f
+wait 400f
+press A 10f
+wait 400f
+press A 10f
+wait 400f
+press A 10f
+wait 400f
+press A 10f
+wait 400f
+press A 10f
+wait 400f
+press A 10f
+wait 400f
+press A 10f
+wait 400f
+press A 10f
+wait 400f
+press A 10f
+wait 400f
+press A 10f
+wait 400f
+press A 10f
+wait 400f
+press A 10f
+wait 400f
+press A 10f
+wait 400f
+press A 10f
+wait 400f
+press A 10f
+wait 400f
+press A 10f
+wait 400f
+press A 10f
+wait 400f
+press A 10f
+wait 400f
+press A 10f
+wait 400f
+waitmem 0x506618 0 30000f quit
+wait 300f
+steer **0x4cba2c+0xc4+0x2a4 **0x4cba2c+0xc4+0x2ac 0 -940 40 900f 1 0 0 -1 quit *0x4f0500+0x3dc==107 while 0x506374==3 0x506618==0 0x519f68==0
+steer **0x4cba2c+0xc4+0x2a4 **0x4cba2c+0xc4+0x2ac 270 -940 40 900f 1 0 0 -1 quit *0x4f0500+0x3dc==107 while 0x506374==3 0x506618==0 0x519f68==0
+steer **0x4cba2c+0xc4+0x2a4 **0x4cba2c+0xc4+0x2ac 480 -1500 40 900f 1 0 0 -1 quit *0x4f0500+0x3dc==107 while 0x506374==3 0x506618==0 0x519f68==0
+steer **0x4cba2c+0xc4+0x2a4 **0x4cba2c+0xc4+0x2ac 590 -2250 20 900f 1 0 0 -1 quit *0x4f0500+0x3dc==107 while 0x506374==3 0x506618==0 0x519f68==0
+wait 200f
+# the gates off for the save screen
+clear
+wait 100f
+play config/3ds-input/flow/overwrite-save.txt
+wait 7600f
