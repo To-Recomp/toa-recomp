@@ -1214,3 +1214,9 @@ Confirmed by the user: nothing. Verified by me: the above. Never tested: EU and 
 - Jade's "not the normal route" comes on the way back from the far end of the upper deck; only after it does the tall ladder show "Go Up", and only from a very small spot.
 - A voiced line does not advance with presses one second apart: the walker's `map` step presses every two seconds and waits longer.
 - `tartarus-crates.walk` and `tartarus-escape.walk` run in one process from the save after the chest (the hull has no save point): the cargo room is `sea_d11`, through the last door on the right of the corridor (`sea_d08`, z -1150); its puzzle is the walker's new `grab` step (confirm held while the stick pushes). The escape ends on the world map (East Rugnica Plains, Guy in the party), saved from the menu. The world map has no map line of its own: the walker takes its script's name, `field00`. Replayed on US, undub and JP; each saved card reloads on the world map.
+
+## M38-ps2 findings (PS2: the night camp and the St. Binah inn, US, undub and JP)
+
+**World map.** There is no actor on `field00`; Luke's x, y, z are a static vector (`0x0064b088`, JP `0x0062cac8`, found by diffing memory dumps, read only; x grows to the east, z to the south). The field camera's vectors do not say where the world map's camera looks, so the walker learns which way "up" leads from each step it takes (a camera turned by a battle is picked up the same way).
+
+**Routes** (from save slot 7, each from the save the one before makes): `field-camp.walk` (from `tartarus-escape.walk`'s save, into the night camp), `camp-talks.walk` (Mieu, Tear, sleep, the morning), then `st-binah.walk` and `binah-inn.walk` in one run (the citadel has no save). Replayed on US, undub and JP; each ends on a save that the next one loads.

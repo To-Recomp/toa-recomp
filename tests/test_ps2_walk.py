@@ -57,13 +57,15 @@ class Field:
 
     def read(self, address: int, size: int) -> bytes:
         player, actor, body = ps2_walk.US[1], 0x1000000, 0x1200000
+        if address == ps2_walk.US[2]:
+            return struct.pack("<3f", self.x, 0.0, self.z)
         if address == player:
             return struct.pack("<I", actor)
         if address == actor + ps2_walk.BODY:
             return struct.pack("<I", body)
         if address == body + ps2_walk.POSITION:
             return struct.pack("<3f", self.x, 0.0, self.z)
-        assert address == ps2_walk.US[0]
+        assert address == ps2_walk.US[0] and self.maps[-1] != ps2_walk.WORLD
         # The camera follows him but stops at x 1000, as at a map's edge.
         target = (min(self.x, 1000.0), 87.0, self.z)
         eye = (target[0] - self.fx * 1500, 800.0, target[2] - self.fz * 1500)
@@ -76,6 +78,14 @@ def test_goto_reaches_the_point_under_any_camera(yaw):
     ps2_walk.Walker(field).goto(900.0, -1300.0)
     assert math.hypot(field.x - 900, field.z + 1300) <= 70
     assert field.stick == (0.0, 0.0) and not field.pressed
+
+
+@pytest.mark.parametrize("yaw", [math.pi, 1.0, -2.5])
+def test_goto_on_the_world_map_learns_which_way_up_leads(yaw):
+    field = Field(yaw)
+    field.maps = [ps2_walk.WORLD]
+    ps2_walk.Walker(field).goto(2500.0, -3000.0)
+    assert math.hypot(field.x - 2500, field.z + 3000) <= 70
 
 
 def test_goto_reaches_a_point_the_camera_does_not_follow_to():

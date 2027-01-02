@@ -1,0 +1,19 @@
+# Tales of the Abyss PS2 (US): from save slot 7 on East Rugnica Plains (the end of tartarus-escape.walk): south-west over the world map into the night
+# camp (bas_t00e, then bni_t00e), its scenes, and a save on the camp's save point over the loaded slot (tools/ps2_walk.py ... --load 7).
+map field00
+goto 36000 -7000 150
+exit 35600 -6300 bas_t00e
+map bni_t00e
+scene 3
+goto -500 255 10      # the save point
+shot save-point
+press confirm        # Save
+wait 7
+press confirm        # the loaded slot
+wait 3
+press up             # "Overwrite game file?" Yes
+press confirm
+wait 10
+press confirm        # "Save complete!"
+wait 3
+shot saved

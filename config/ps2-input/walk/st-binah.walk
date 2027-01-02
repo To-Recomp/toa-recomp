@@ -1,0 +1,7 @@
+# Tales of the Abyss PS2 (US): from save slot 7 on East Rugnica Plains (the end of camp-talks.walk): east over the world map into St. Binah, the scenes of
+# the closed gate and the wagon that gets the party in, to free control in the citadel (sai_t00e). The citadel has no save: run binah-inn.walk in the same run.
+map field00
+exit 44300 -4300 sai_t00e
+scene 30
+map sai_t00e
+shot citadel
