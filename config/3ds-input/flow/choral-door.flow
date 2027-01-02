@@ -1,0 +1,35 @@
+# The door with the ball of light (US/EU words), from the save after flow/choral-hall.flow (on the hall's save point): through the
+# doorway at the hall's north (map 111), examine the purple door (the scene about the two colours), back to the hall and a save on the save point.
+waitmem *0x4f5578+0x3dc 107 30000f quit
+clear
+waitmem 0x50b690 0 30000f quit
+gate config/3ds-input/flow/scene-a.txt 0x50b690==1
+gate config/3ds-input/flow/scene-a.txt 0x51efdc==1
+gate config/3ds-input/flow/battle-loop.txt 0x50b3dc==6
+wait 300f
+steer **0x4d0a2c+0xc4+0x2a4 **0x4d0a2c+0xc4+0x2ac 0 -2370 40 900f 1 0 0 -1 quit *0x4f5578+0x3dc==107 while 0x50b3dc==3 0x50b690==0 0x51efdc==0
+steer **0x4d0a2c+0xc4+0x2a4 **0x4d0a2c+0xc4+0x2ac 0 -2380 25 900f 1 0 0 -1 quit *0x4f5578+0x3dc==107 while 0x50b3dc==3 0x50b690==0 0x51efdc==0
+# one push up through the doorway
+stick 0 156 150f
+waitmem *0x4f5578+0x3dc 111 9000f quit
+wait 600f
+steer **0x4d0a2c+0xc4+0x2a4 **0x4d0a2c+0xc4+0x2ac 350 60 40 900f 0.8 0.6 0.6 -0.8 quit *0x4f5578+0x3dc==111 while 0x50b3dc==3 0x50b690==0 0x51efdc==0
+steer **0x4d0a2c+0xc4+0x2a4 **0x4d0a2c+0xc4+0x2ac 441 -29 20 900f 0.8 0.6 0.6 -0.8 quit *0x4f5578+0x3dc==111 while 0x50b3dc==3 0x50b690==0 0x51efdc==0
+wait 120f
+press A 10f
+wait 900f
+waitmem 0x50b690 0 30000f quit
+wait 300f
+steer **0x4d0a2c+0xc4+0x2a4 **0x4d0a2c+0xc4+0x2ac 350 60 40 900f 0.8 0.6 0.6 -0.8 quit *0x4f5578+0x3dc==111 while 0x50b3dc==3 0x50b690==0 0x51efdc==0
+steer **0x4d0a2c+0xc4+0x2a4 **0x4d0a2c+0xc4+0x2ac 104 365 40 900f 0.8 0.6 0.6 -0.8 quit *0x4f5578+0x3dc==111 while 0x50b3dc==3 0x50b690==0 0x51efdc==0
+stick 0 -156 150f
+waitmem *0x4f5578+0x3dc 107 9000f quit
+wait 600f
+steer **0x4d0a2c+0xc4+0x2a4 **0x4d0a2c+0xc4+0x2ac 0 -2300 40 900f 1 0 0 -1 quit *0x4f5578+0x3dc==107 while 0x50b3dc==3 0x50b690==0 0x51efdc==0
+steer **0x4d0a2c+0xc4+0x2a4 **0x4d0a2c+0xc4+0x2ac 590 -2250 20 900f 1 0 0 -1 quit *0x4f5578+0x3dc==107 while 0x50b3dc==3 0x50b690==0 0x51efdc==0
+wait 200f
+# the gates off for the save screen
+clear
+wait 100f
+play config/3ds-input/flow/overwrite-save.txt
+wait 7600f
