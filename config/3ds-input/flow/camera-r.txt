@@ -1,0 +1,2 @@
+# Turns the world map's camera clockwise (played by `gate` while the camera does not face west).
+press R 0f 4f every 8f until 1000000f

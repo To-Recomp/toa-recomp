@@ -1,0 +1,2 @@
+# Moves the battle menu's cursor to the right (played by `gate` in a fight while the cursor is not on Escape: the cursor wraps and stays where it was left).
+stick 156 0 100f 25f every 70f until 300000f

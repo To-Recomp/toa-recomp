@@ -1,0 +1,4 @@
+# Runs from a fight, with escape-push.txt and escape-a.txt (all played by `gate` while mode 0x50b3dc is 6): B closes a menu left open, X opens the command menu (Artes, Strat,
+# Equip, Items, Escape). Again and again: the script's clock only runs in fights, and the menu does not answer while a fight loads.
+press B 0f 8f every 400f until 300000f
+press X 40f 8f every 400f until 300000f
