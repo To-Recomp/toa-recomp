@@ -1,0 +1,53 @@
+# Tales of the Abyss PS2 (US): off the Tartarus, right after tartarus-crates.walk in the same run: up the two ladders, round the top deck to the door at
+# the right back, the escape scenes (Guy joins) to the world map, and a save from the menu over the loaded slot.
+map sea_d05
+stick -0.7 0.7 1.5
+wait 0.5
+stick 0 -1 0.15      # the foot of the first ladder
+wait 0.5
+shot ladder
+press confirm        # "Go Up"
+wait 1
+stick 0 -1 12
+wait 2
+stick -1 0 0.1       # the second ladder
+wait 0.5
+press confirm        # "Go Up"
+wait 1
+stick 0 -1 12
+wait 2
+scene 3              # "...get to the exit."
+goto -1480 900 100
+goto -970 1450 100
+goto 500 1640 100
+goto 1060 1610 100
+goto 1680 220 100
+goto 2700 0 100
+goto 3650 0 100
+goto 4495 367 60
+goto 4968 -29 60
+goto 5119 45 30
+shot door
+press confirm        # "Enter": no way back
+map field00          # the scenes, then the world map (East Rugnica Plains)
+wait 10
+shot world-map
+press triangle       # the menu: one up wraps to System, whose first entry is Save
+wait 2
+press up
+press confirm
+wait 1
+press confirm
+wait 7
+press confirm        # the loaded slot
+wait 3
+press up             # "Overwrite game file?" Yes
+press confirm
+wait 10
+press confirm        # "Save complete!"
+wait 3
+shot saved
+press cancel
+press cancel
+wait 3
+shot off-tartarus
