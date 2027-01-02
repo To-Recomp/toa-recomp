@@ -1,0 +1,77 @@
+# Tales of the Abyss PS2 (US): from the save inside the upper-deck door (tartarus-attack.walk) to the stop of the Tartarus: along the upper deck to Jade's
+# "not the normal route", back to the ladder, over the top deck (griffin fights) to its far door, the scenes, and the save point below, saved over
+# the loaded slot (tools/ps2_walk.py ... --load 7). Luke has to be on Auto (tartarus-agree.walk sets it): on Semi-Auto the party loses the griffin fights.
+map sea_d15e
+press triangle       # the menu: Tear's First Aid on Luke and Jade
+wait 3
+press confirm        # Artes
+press down           # Tear
+press confirm
+wait 2
+press right          # First Aid
+press triangle
+wait 1
+press confirm
+wait 1
+press confirm
+wait 1
+press confirm
+wait 1
+press right
+press right
+press confirm
+wait 1
+press confirm
+wait 1
+press cancel
+press cancel
+press cancel
+wait 2
+exit -100 -330 sea_d05   # "Enter": out to the upper deck
+wait 3
+goto 4495 367 60
+goto 4100 100 80
+goto 3650 0 100
+goto 2600 200 100
+goto 2200 -100 80
+goto 1916 -671 60    # the far end of the walkway
+goto 2400 250 100    # Jade's talk on the way back (the ladder shows "Go Up" only after it)
+goto 3650 0 100
+goto 4300 200 60
+goto 4720 300 8
+stick -1 0 0.2       # "Go Up" shows only from a very small spot
+wait 1
+press confirm
+wait 3
+stick 0 -1 6         # up the ladder to the top deck
+wait 2
+map sea_d06
+goto -785 280 100
+goto -1653 265 100
+goto -2684 282 100
+goto -3400 282 100
+goto -4200 282 100
+exit -6200 282 sea_d09   # the far door
+map sea_d07          # the scenes on the bridge and below
+map sea_d08
+scene 5              # the ship is stopped: Luke in the lower corridor
+goto -180 1270 20
+stick 1 0 0.35       # the door on the right
+wait 1
+press confirm        # "Enter"
+wait 5
+map sea_d09
+goto 150 300 50
+goto -150 150 50
+goto -360 0 25       # the save point
+shot stopped
+press confirm        # Save
+wait 7
+press confirm        # the loaded slot
+wait 3
+press up             # "Overwrite game file?" Yes
+press confirm
+wait 10
+press confirm        # "Save complete!"
+wait 3
+shot saved

@@ -1,0 +1,38 @@
+# Tales of the Abyss PS2 (US): from save slot 7 (the Tartarus cabin, the end of woods-tartarus.walk) Luke agrees to help: Marco at the left of the
+# cabin, "Yeah", the scene, and a save over the loaded slot (tools/ps2_walk.py ... --load 7).
+map sea_d00
+press triangle       # the menu: Luke to Auto (Artes, Luke, SELECT: Semi-Auto to Auto), for the fights that follow
+wait 3
+press confirm
+wait 2
+press confirm
+wait 2
+press select
+wait 1
+press cancel
+press cancel
+press cancel
+wait 2
+goto 330 -20 30
+goto 416 57 25       # coming from the front, "Talk" shows
+press confirm        # Marco: "Do you wish to speak with Colonel Jade?"
+wait 4
+press confirm        # the choice: "Not yet" / "Yeah"
+wait 3
+press down
+press confirm
+scene 30
+goto 100 200 60
+goto -100 50 40
+goto -244 -33 25     # the cabin's save point
+shot agreed
+press confirm        # Save
+wait 7
+press confirm        # the loaded slot
+wait 3
+press up             # "Overwrite game file?" Yes
+press confirm
+wait 10
+press confirm        # "Save complete!"
+wait 3
+shot saved

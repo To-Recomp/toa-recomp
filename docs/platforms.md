@@ -1202,3 +1202,11 @@ Confirmed by the user: nothing. Verified by me: the above. Never tested: EU and 
 
 
 **Story, US (screenshots looked at).** `woods-tartarus.walk` goes in one run from save slot 6 back to the cheagle elder, out of the woods, into the scene aboard the Tartarus and to the save point of its cabin, where the game saves ("Land Dreadnaught Tartarus, Cabin", slot 7). The woods can only be left after the elder is told.
+
+## M37-ps2 findings (PS2: the Tartarus from the cabin to the stopped ship, US)
+
+**Routes** (`config/ps2-input/walk/`, each from the save the one before makes, `tools/ps2_walk.py ... --load 7`): `tartarus-agree.walk` (from the cabin save of `woods-tartarus.walk`), `tartarus-attack.walk`, `tartarus-shutdown.walk`. Replayed in one chain on US: the last save is in the room below the bridge, after the ship is stopped.
+
+- Luke has to be on **Auto**: on Semi-Auto the walker's presses are his only attacks and the party is lost to the griffins of the top deck. `tartarus-agree.walk` sets it in the menu; `tartarus-shutdown.walk` heals with Tear's First Aid first.
+- Jade's "not the normal route" comes on the way back from the far end of the upper deck; only after it does the tall ladder show "Go Up", and only from a very small spot.
+- A voiced line does not advance with presses one second apart: the walker's `map` step presses every two seconds and waits longer.

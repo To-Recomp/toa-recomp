@@ -274,10 +274,10 @@ class Walker:
 
     def do(self, verb: str, args: list) -> None:
         if verb == "map":
-            for _ in range(60):
+            for _ in range(300):
                 if self.map == args[0]:
                     return
-                self.press(self.confirm)
+                self.press(self.confirm, then=2.0)  # a voiced line takes no faster press
             raise WalkError(f"in map {self.map}, not {args[0]}")
         elif verb == "goto":
             self.goto(args[0], args[1], *args[2:])
