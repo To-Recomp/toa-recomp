@@ -1,0 +1,40 @@
+# Tales of the Abyss PS2 (US): from save slot 7 on the night camp's save point (the end of field-camp.walk): Mieu's question, the talk with Tear,
+# "Yeah" to Mieu's "Are you going to sleep now?", the night skit and the morning on the world map, and a save from the menu over the loaded slot.
+map bni_t00e
+goto -10 180 15
+goto -60 60 15        # Mieu: "Talk" shows
+press confirm
+scene 5
+goto 100 0 15
+goto 170 -60 15       # Tear: "Talk" shows
+press confirm
+scene 10
+goto 200 -100 30
+goto 60 -80 15        # Mieu again
+press confirm
+wait 4
+press confirm        # "Are you going to sleep now, Master?": the choice
+wait 3
+press confirm        # "...Yeah"
+map field00
+wait 6
+shot morning
+press triangle       # the menu: one up wraps to System, whose first entry is Save
+wait 2
+press up
+press confirm
+wait 1
+press confirm
+wait 7
+press confirm        # the loaded slot
+wait 3
+press up             # "Overwrite game file?" Yes
+press confirm
+wait 10
+press confirm        # "Save complete!"
+wait 3
+shot saved
+press cancel
+press cancel
+wait 3
+shot after-camp

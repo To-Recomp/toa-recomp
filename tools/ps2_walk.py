@@ -6,7 +6,8 @@
 The runner is started with a FIFO `--control` and the program is held (`run`) between decisions, so the walk does not depend on the host's speed. Each
 step reads Luke's position (the player actor, behind a static pointer of the executable) and the follow camera (eye and target, two static vectors): the
 direction from eye to target is what "up" on the stick means. The camera itself stops at the edges of some maps, so it does not say where Luke is. The stick is pushed towards the next point of the route for a fraction of a second, and the position is
-read again. A Luke who does not move the way he was pushed is in a dialogue, a scene or a battle (the party fights on its own on Auto): the confirm
+read again. On the world map (`field00`) his position is a static vector of its own, and the way "up" leads is learnt from the steps taken.
+A Luke who does not move the way he was pushed is in a dialogue, a scene or a battle (the party fights on its own on Auto): the confirm
 button is pressed (cross; circle with `--jp`) until he walks again, and after some confirms without effect he is taken to stand against something and
 is steered sideways. A map is known by the game's own line `setup mapfile name -----> [map/NAME.pkb]`.
 
@@ -41,9 +42,11 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ps2_continue  # noqa: E402
 
-# Static addresses, the same in every map: the field camera's eye (its target 16 bytes on) and the pointer to the player's actor. The undub has the US ones.
-US = (0x5F4F70, 0x5E55F0)
-JP = (0x5F7870, 0x5E7F00)
+# Static addresses, the same in every map: the field camera's eye (its target 16 bytes on), the pointer to the player's actor, and Luke's x, y, z on the
+# world map. The undub has the US ones.
+US = (0x5F4F70, 0x5E55F0, 0x64B088)
+JP = (0x5F7870, 0x5E7F00, 0x62CAC8)
+WORLD = "field00"  # the world map: no actor, and the field camera's vectors do not say where its camera looks
 BODY = 0x104  # actor + BODY: pointer to its body
 POSITION = 0x18  # body + POSITION: x, y, z
 
@@ -142,9 +145,11 @@ class Game:
 
 
 class Walker:
-    def __init__(self, game, confirm: str = "cross", cancel: str = "circle", say=lambda text: None, addresses: tuple[int, int] = US):
+    def __init__(self, game, confirm: str = "cross", cancel: str = "circle", say=lambda text: None, addresses: tuple[int, int, int] = US):
         self.game, self.confirm, self.cancel, self.say = game, confirm, cancel, say
-        self.eye, self.player = addresses
+        self.eye, self.player, self.world = addresses
+        # Where "up" on the stick leads on the world map (x, z): learnt from each step taken. South after a load.
+        self.heading = (0.0, 1.0)
 
     @property
     def map(self) -> str:
@@ -156,7 +161,9 @@ class Walker:
         return v[0:3], v[4:7]
 
     def position(self) -> tuple[float, float, float] | None:
-        """Where Luke is; None while there is no actor of his (title, world map, loading)."""
+        """Where Luke is; None while there is no actor of his (title, loading)."""
+        if self.map == WORLD:
+            return struct.unpack("<3f", self.game.read(self.world, 12))
         address = self.player
         for offset in (BODY, POSITION):
             address = struct.unpack("<I", self.game.read(address, 4))[0]
@@ -219,9 +226,15 @@ class Walker:
                     self.press(self.confirm)  # an exit that is a prompt to be taken where he stands
                     spent += 1.5
                     continue
-                eye, target = self.camera()
-                sx, sy = stick_for((dx, dz), (eye[0], eye[2]), (target[0], target[2]), TURNS[turn] if turn_left else 0.0)
+                if self.map == WORLD:
+                    eye, target = (0.0, 0.0), self.heading
+                else:
+                    e, t = self.camera()
+                    eye, target = (e[0], e[2]), (t[0], t[2])
+                sx, sy = stick_for((dx, dz), eye, target, TURNS[turn] if turn_left else 0.0)
                 self.hold(sx, sy, STEP)
+                if self.map == WORLD:
+                    self.learn_heading(here_now, sx, sy)
             else:
                 self.run(STEP)
             spent += STEP
@@ -242,6 +255,15 @@ class Walker:
                 turn, turns, turn_left, confirms = turns % len(TURNS), turns + 1, 4, 0
                 self.say(f"blocked at {self.where()}, turning {TURNS[turn]}")
         raise WalkError(f"did not reach {until or (x, z)} in {limit:g} s (at {self.where()} in {self.map})")
+
+    def learn_heading(self, before: tuple, x: float, y: float) -> None:
+        """The world map's heading from the way the stick (x, y) just took Luke from `before`. A short move (turning round, sliding along a slope) tells
+        nothing."""
+        after = self.position()
+        if not after or math.hypot(after[0] - before[0], after[2] - before[2]) < 5 * MOVED:
+            return
+        a = math.atan2(after[2] - before[2], after[0] - before[0]) - math.atan2(x, -y)
+        self.heading = (math.cos(a), math.sin(a))
 
     def where(self) -> str:
         p = self.position()

@@ -1,0 +1,22 @@
+# Tales of the Abyss PS2 (US): in the citadel of St. Binah, right after st-binah.walk in the same run: north off the plaza to the inn, in, and a save on
+# the inn's save point over the loaded slot.
+map sai_t00e
+goto 498 0 40
+goto 420 -450 30
+goto 340 -565 25      # the inn door: "Enter" shows
+press confirm
+wait 6
+map sai_i00
+goto -200 0 30
+goto -300 40 30       # the save point by the counter
+shot save-point
+press confirm        # Save
+wait 7
+press confirm        # the loaded slot
+wait 3
+press up             # "Overwrite game file?" Yes
+press confirm
+wait 10
+press confirm        # "Save complete!"
+wait 3
+shot saved
