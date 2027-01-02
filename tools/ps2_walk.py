@@ -282,7 +282,8 @@ class Walker:
         elif verb == "goto":
             self.goto(args[0], args[1], *args[2:])
         elif verb == "exit":
-            self.goto(args[0], args[1], until=args[2])
+            if self.map != args[2]:  # a scene before it may have gone through already (the cabin door on JP)
+                self.goto(args[0], args[1], until=args[2])
         elif verb == "press":
             self.press(args[0])
         elif verb == "stick":
