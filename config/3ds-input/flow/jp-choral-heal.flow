@@ -1,0 +1,59 @@
+# JP words: the walk to Choral Castle (flow/jp-choral-road.flow) leaves the party hurt and the Surprise Encounter in the hall can wipe it out, so heal from the menu first,
+# from that flow's save on the world map: Items, an Apple Gel on Luke; then Tear's First Aid on Luke twice and once on Guy. The menu is closed all the way between the two
+# (B four times), so its cursor is on Artes again when X reopens it.
+waitmem *0x4f0500+0x3dc 0x1f40 30000f quit
+clear
+waitmem 0x506618 0 30000f quit
+wait 900f
+press X 8f
+wait 200f
+press DOWN 8f
+wait 200f
+press DOWN 8f
+wait 200f
+press A 8f
+wait 200f
+press A 8f
+wait 200f
+press A 8f
+wait 200f
+press B 8f
+wait 200f
+press B 8f
+wait 200f
+press B 8f
+wait 200f
+press B 8f
+wait 200f
+press X 8f
+wait 200f
+press A 8f
+wait 200f
+press DOWN 8f
+wait 200f
+press A 8f
+wait 200f
+press DOWN 8f
+wait 200f
+press RIGHT 8f
+wait 200f
+press X 8f
+wait 200f
+press A 8f
+wait 200f
+press A 8f
+wait 200f
+press DOWN 8f
+wait 200f
+press A 8f
+wait 200f
+press B 8f
+wait 200f
+press B 8f
+wait 200f
+press B 8f
+wait 200f
+press B 8f
+wait 200f
+wait 300f
+waitmem 0x506374 3 9000f quit
