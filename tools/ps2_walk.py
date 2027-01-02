@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Walks Luke through a PS2 field or dungeon by his position in memory, not by timed presses (the PS2 twin of the arm11 `gate`/`steer` control commands).
 
-    tools/ps2_walk.py GAME_RUN EXE ISO CARD OUTDIR ROUTE [--jp] [--load SLOT]
+    tools/ps2_walk.py GAME_RUN EXE ISO CARD OUTDIR ROUTE... [--jp] [--load SLOT]
 
 The runner is started with a FIFO `--control` and the program is held (`run`) between decisions, so the walk does not depend on the host's speed. Each
 step reads Luke's position (the player actor, behind a static pointer of the executable) and the follow camera (eye and target, two static vectors): the
@@ -10,13 +10,14 @@ read again. A Luke who does not move the way he was pushed is in a dialogue, a s
 button is pressed (cross; circle with `--jp`) until he walks again, and after some confirms without effect he is taken to stand against something and
 is steered sideways. A map is known by the game's own line `setup mapfile name -----> [map/NAME.pkb]`.
 
-ROUTE is a text file (`config/ps2-input/walk/*.walk`), one step per line, `#` starts a comment:
+ROUTE is a text file (`config/ps2-input/walk/*.walk`; several are walked one after another in the same run), one step per line, `#` starts a comment:
 
-    map NAME               the walk is (or has to be) in map NAME
+    map NAME               the walk is (or has to be) in map NAME (`field00` is the world map); confirm is pressed until it is loaded
     goto X Z [RADIUS]      walk to the point
     exit X Z NAME          walk towards the point until map NAME is loaded; standing on the point, press confirm (a prompt taken there)
     press BUTTON           one press (`confirm` and `cancel` are the region's buttons), then 1 s
     stick X Y SECONDS      one blind push (y negative is up), for the rare spot where the position is not Luke's
+    grab X Y SECONDS       the same push with confirm held: Luke takes hold of the crate in front of him and moves it
     scene [SECONDS]        let SECONDS of the program's time pass, then press confirm until Luke walks again
     wait SECONDS           let the program run
     shot NAME              a picture, OUTDIR/NAME.png
@@ -46,7 +47,7 @@ JP = (0x5F7870, 0x5E7F00)
 BODY = 0x104  # actor + BODY: pointer to its body
 POSITION = 0x18  # body + POSITION: x, y, z
 
-MAP_LINE = re.compile(r"setup mapfile name -----> \[map/(\w+)\.pkb\]")
+MAP_LINE = re.compile(r"(?:setup mapfile name -----> \[map/|\[(?=field\d+\.sb7\]))(\w+)\.(?:pkb|sb7)\]")  # the world map has only its script
 STEP = 0.25  # seconds of the program's time between two looks at the position
 START = 1.0  # seconds that surely turn a standing Luke and get him going (0.5 s towards behind him do not move him)
 MOVED = 20.0  # units: less than this in one step is standing still (walking covers about 140)
@@ -74,7 +75,7 @@ def stick_for(delta: tuple[float, float], eye: tuple[float, float], target: tupl
 
 def parse_route(text: str) -> list[tuple[str, list]]:
     """[(verb, arguments)] of a route file; numbers are floats. Raises ValueError with the line number."""
-    shapes = {"map": ("s",), "goto": ("f", "f", "f?"), "exit": ("f", "f", "s"), "press": ("s",), "stick": ("f", "f", "f"), "scene": ("f?",), "wait": ("f",), "shot": ("s",)}
+    shapes = {"map": ("s",), "goto": ("f", "f", "f?"), "exit": ("f", "f", "s"), "press": ("s",), "stick": ("f", "f", "f"), "grab": ("f", "f", "f"), "scene": ("f?",), "wait": ("f",), "shot": ("s",)}
     steps = []
     for no, line in enumerate(text.splitlines(), 1):
         words = line.split("#", 1)[0].split()
@@ -187,6 +188,12 @@ class Walker:
         self.hold(x, y, seconds)
         self.release()
 
+    def grab(self, x: float, y: float, seconds: float):
+        """Moves what Luke stands at: confirm held (it takes hold after a second) while the stick pushes."""
+        self.game.send(f"gpress {self.confirm} {seconds + 2:g}", "run 1")
+        self.hold(x, y, seconds)
+        self.release(2.0)
+
     def goto(self, x: float, z: float, radius: float = 70.0, until: str = "", limit: float = 600.0) -> None:
         """Walks to (x, z). With `until`, walks towards it until that map is loaded. Dialogues, scenes and battles on the way are confirmed away.
         Raises WalkError after `limit` seconds of the program's time, or when another map than `until` is loaded."""
@@ -288,6 +295,8 @@ class Walker:
             self.press(args[0])
         elif verb == "stick":
             self.push(args[0], args[1], args[2])
+        elif verb == "grab":
+            self.grab(*args)
         elif verb == "scene":
             self.scene(*args)
         elif verb == "wait":
@@ -306,11 +315,11 @@ def load_save(game, slot: int, jp: bool, out: Path):
 
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    p.add_argument("run"), p.add_argument("exe"), p.add_argument("iso"), p.add_argument("card"), p.add_argument("out"), p.add_argument("route")
+    p.add_argument("run"), p.add_argument("exe"), p.add_argument("iso"), p.add_argument("card"), p.add_argument("out"), p.add_argument("route", nargs="+")
     p.add_argument("--jp", action="store_true")
     p.add_argument("--load", type=int, metavar="SLOT", help="load this save slot from the title first")
     a = p.parse_args(argv)
-    steps = parse_route(Path(a.route).read_text("utf-8"))
+    steps = [step for route in a.route for step in parse_route(Path(route).read_text("utf-8"))]
     out = Path(a.out).resolve()
     out.mkdir(parents=True, exist_ok=True)
     shutil.copy(a.card, out / "card.ps2")

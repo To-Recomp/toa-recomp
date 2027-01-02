@@ -1,0 +1,60 @@
+# Tales of the Abyss PS2 (US): from the save with the equipment back (tartarus-equipment.walk): down the corridor and through its last door on the
+# right to the cargo room, the crate puzzle, Mieu's yellow crate, the Long Sword and out through the hole onto the hull. There is no save point out
+# there: tartarus-escape.walk follows in the same run (tools/ps2_walk.py ... tartarus-crates.walk tartarus-escape.walk --load 7).
+map sea_d09
+goto -150 150 30
+goto 150 300 30
+goto 470 300 60
+press confirm        # "Exit"
+map sea_d08
+wait 3
+goto 0 600 40
+goto 0 -600 40
+goto 0 -1150 30
+goto -200 -1150 15
+press confirm        # "Enter": the cargo room (open since the equipment is back)
+map sea_d11
+scene 3              # Jade's boxes, the notes on moving them
+# The puzzle, by pushes that end against a wall or a crate (on the screen: up is +z, right is -x).
+stick 0 1 1.2
+wait 0.5
+stick 1 0 1.3
+wait 0.5
+stick 0 -1 1.2
+wait 0.5
+grab 0 -1 3          # the middle crate up to the wall
+stick 0 1 2
+wait 0.5
+grab 0 -1 3          # the lower crate: pulled up,
+grab 0 1 1           # back down,
+grab 0 -1 0.5        # and up beside its neighbour
+shot crates
+stick -1 0 1         # round it and along the bottom to the right-hand side
+wait 0.5
+goto 115 100 20
+stick 0 1 1
+wait 0.5
+stick 1 0 0.5
+wait 0.5
+stick 0 1 1
+wait 0.5
+stick 1 0 1
+wait 0.5
+stick 0 1 0.5
+wait 0.5
+scene 3              # the yellow crate: Mieu blows it open
+stick 0 -1 3
+wait 0.5
+shot sword-chest
+press confirm        # "Examine": the Long Sword
+wait 2
+press confirm        # "Found Long Sword."
+wait 2
+stick -1 0 0.15
+wait 0.5
+stick 0 1 0.5
+wait 0.5
+stick 1 0 2          # through the hole
+map sea_d05
+wait 5
+shot hull
